@@ -1,0 +1,36 @@
+from pathlib import Path
+from PIL import Image, ImageFilter
+
+# Input folder: final 20 clean images
+input_dir = Path("data/pilot/final_images")
+
+# Output base folder
+output_base = Path("data/pilot/corruptions/blur")
+
+# Blur levels
+levels = {
+    "mild": 1,
+    "medium": 3,
+    "severe": 5
+}
+
+# Get all jpg images
+image_paths = sorted(input_dir.glob("*.jpg"))
+
+print(f"Found {len(image_paths)} images in {input_dir}")
+
+for image_path in image_paths:
+    img = Image.open(image_path).convert("RGB")
+
+    for level, radius in levels.items():
+        out_dir = output_base / level
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        blurred = img.filter(ImageFilter.GaussianBlur(radius=radius))
+
+        out_path = out_dir / image_path.name
+        blurred.save(out_path)
+
+    print(f"Processed: {image_path.name}")
+
+print("Done. Blur versions created for all images.")
