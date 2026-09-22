@@ -1,0 +1,19 @@
+corruption_name: gaussian_blur
+source: frozen clean GQA pilot images
+
+input_directory: data/pilot/final_images
+output_directory: data/pilot/corruptions/blur
+output_format: png
+
+severity_levels:
+  mild:
+    radius: 1
+  medium:
+    radius: 3
+  severe:
+    radius: 5
+
+generation_rule: >
+  Each severity is generated independently by decoding the original clean
+  image and applying Gaussian blur directly to it. Blur is never applied to
+  a previously blurred or re-encoded image.
