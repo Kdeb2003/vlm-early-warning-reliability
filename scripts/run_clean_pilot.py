@@ -160,6 +160,13 @@ def process_sample(
             "stopping rather than substituting another quantity."
         )
 
+    if outputs.scores is None:
+        raise RuntimeError(
+            "model.generate() returned output_scores=None despite "
+            "output_scores=True being requested. Per project policy, "
+            "stopping rather than substituting another quantity."
+        )
+
     new_tokens_per_sample = [
         output_ids[len(input_ids):]
         for input_ids, output_ids in zip(inputs.input_ids, outputs.sequences)
@@ -173,6 +180,12 @@ def process_sample(
             f"{num_steps} generated tokens vs {len(outputs.logits)} per-step "
             "logits entries. Stopping rather than guessing an alignment."
         )
+    if len(outputs.scores) != num_steps:
+        raise RuntimeError(
+            "Token/scores alignment mismatch: "
+            f"{num_steps} generated tokens vs {len(outputs.scores)} per-step "
+            "scores entries. Stopping rather than guessing an alignment."
+        )
 
     generated_answer = processor.batch_decode(
         new_tokens_per_sample, skip_special_tokens=True, clean_up_tokenization_spaces=True
@@ -185,15 +198,21 @@ def process_sample(
     for step_index in range(num_steps):
         token_id = int(new_token_ids[step_index].item())
         step_logits = outputs.logits[step_index][0].to(torch.float32)
+        step_scores = outputs.scores[step_index][0].to(torch.float32)
 
-        argmax_token_id = int(torch.argmax(step_logits).item())
-        if argmax_token_id != token_id:
+        processed_argmax_token_id = int(torch.argmax(step_scores).item())
+        if processed_argmax_token_id != token_id:
             raise RuntimeError(
                 f"Step {step_index}: generated token id {token_id} does not "
-                f"match argmax(raw_step_logits) = {argmax_token_id}. Under "
-                "do_sample=False, num_beams=1 the generated token must equal "
-                "the raw-logit argmax. Stopping because the raw-logit "
-                "probability interpretation would need review."
+                f"match argmax(processed outputs.scores) = "
+                f"{processed_argmax_token_id}. Under do_sample=False, "
+                "num_beams=1 the generated token must equal the argmax of "
+                "the post-logits-processor scores actually used for "
+                "decoding (raw outputs.logits is used only for the "
+                "uncertainty calculations below, and can legitimately "
+                "differ from outputs.scores once logits processors such as "
+                "repetition_penalty are active). Stopping because the "
+                "decoding-consistency interpretation would need review."
             )
 
         log_probs = torch.log_softmax(step_logits, dim=-1)

@@ -67,6 +67,27 @@ special-token generation steps (e.g. EOS) from answer-level aggregation.
   confidence); lower (closer to 0) corresponds to more confidence.
 - Excludes special tokens.
 
+## Greedy-decoding consistency check vs. uncertainty metrics
+
+Every generation step is validated with a hard-fail assertion:
+`generated_token_id == argmax(outputs.scores[step])`, i.e. against the
+**processed** per-step scores that `model.generate()` actually decodes from
+(post logits-processing, including the checkpoint's inherited
+`repetition_penalty = 1.05` — see `docs/model_selection.md`). This assertion
+exists purely to confirm the decoding path behaved as expected under
+`do_sample=False, num_beams=1`; it is a sanity check, not part of the
+uncertainty methodology.
+
+All uncertainty metrics in this document (`generated_token_probability`,
+`predictive_entropy`, and every aggregate derived from them) are computed
+from **raw** `outputs.logits`, unmodified by `repetition_penalty` or any
+other logits processor, as originally specified. Raw logits and processed
+scores can legitimately differ once a logits processor is active; validating
+the decoding step against processed scores while computing uncertainty from
+raw logits is intentional and keeps the probability/entropy interpretation
+tied to the model's own unprocessed distribution rather than a
+decoding-strategy-dependent one.
+
 ## Important caveats
 
 - **Correctness and uncertainty are different quantities.** These metrics

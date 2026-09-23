@@ -30,6 +30,30 @@ Qwen2.5-VL-3B-Instruct was selected as the initial development VLM because it:
 - Quantization for FAU reference run: none
 - Exact model revision: `c747f21f03e7d0792c30766310bd7d8de17eeeb3`
 
+### Inherited generation parameters (not explicitly overridden)
+
+None of the project's `model.generate()` calls pass `repetition_penalty`,
+`eos_token_id`, `min_new_tokens`, `min_length`, or `logits_processor`. These
+are therefore inherited from the pinned checkpoint's own
+`generation_config.json` (revision `c747f21f03e7d0792c30766310bd7d8de17eeeb3`),
+which specifies:
+
+- `repetition_penalty = 1.05`
+- `eos_token_id = [151645, 151643]` (`<|im_end|>`, `<|endoftext|>`)
+- `pad_token_id = 151643`, `bos_token_id = 151643`
+- `temperature = 0.000001` (not applied — irrelevant under `do_sample=False`)
+- `do_sample = true` in the checkpoint default, but explicitly overridden to
+  `False` by every script in this project via `configs/qwen2_5_vl_3b.yaml`
+
+**`repetition_penalty = 1.05` has been active, unmodified, in every clean and
+blur generation run performed so far, including the existing 20-sample clean
+baseline** — it is not a newly introduced parameter and has not been changed
+to `1.0`. Because it is applied as a logits processor during decoding, the
+token `generate()` actually selects is the argmax of `outputs.scores`
+(post-repetition-penalty), which can differ from the argmax of raw
+`outputs.logits`. See `docs/uncertainty_metrics.md` for how this affects the
+greedy-decoding consistency check versus the uncertainty metrics themselves.
+
 ## Fixed Prompt Template
 
 ```text
