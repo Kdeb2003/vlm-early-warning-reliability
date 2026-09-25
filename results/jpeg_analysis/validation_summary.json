@@ -1,0 +1,608 @@
+{
+  "analysis": "independent_analysis_B_jpeg_trajectories",
+  "script": "scripts/analyze_jpeg_trajectories.py",
+  "source_git_head": "de6bed5746aace889f2b51c44e1361fc06077cbd",
+  "corruption_family": "jpeg_recompression",
+  "stages": [
+    "clean",
+    "mild",
+    "medium",
+    "severe"
+  ],
+  "all_checks_passed": true,
+  "normalization": [
+    "lowercase",
+    "strip leading/trailing whitespace",
+    "delete string.punctuation",
+    "collapse internal whitespace runs to one space",
+    "exact normalized-string comparison"
+  ],
+  "outputs": {
+    "results/jpeg_analysis/trajectory_long.csv": {
+      "sha256": "1f53b486d8d0d58b2e39b883911a6c6ad43bd21db93ef8e8d3307643df7caa68"
+    },
+    "results/jpeg_analysis/trajectory_wide.csv": {
+      "sha256": "46f679e316fa616b47a334fc901b606267d23b99a66dd6db98258d879d0ecd40"
+    }
+  },
+  "results": {
+    "stage_counts": {
+      "clean": 20,
+      "mild": 20,
+      "medium": 20,
+      "severe": 20
+    },
+    "correctness_counts": {
+      "clean": {
+        "correct": 17,
+        "incorrect": 3
+      },
+      "mild": {
+        "correct": 17,
+        "incorrect": 3
+      },
+      "medium": {
+        "correct": 16,
+        "incorrect": 4
+      },
+      "severe": {
+        "correct": 16,
+        "incorrect": 4
+      }
+    },
+    "transition_counts_by_stage": {
+      "clean": {
+        "clean_baseline": 20
+      },
+      "mild": {
+        "failure": 1,
+        "recovery": 1,
+        "stable_correct": 16,
+        "stable_incorrect": 2
+      },
+      "medium": {
+        "failure": 1,
+        "stable_correct": 16,
+        "stable_incorrect": 3
+      },
+      "severe": {
+        "stable_correct": 16,
+        "stable_incorrect": 4
+      }
+    },
+    "corruption_failure_transitions": 2,
+    "recovery_transitions": 1,
+    "recovery_transitions_from_clean_baseline_error_trajectories": 1,
+    "answer_changed_from_clean_count": 5,
+    "answer_changed_from_previous_count": 4,
+    "first_failure_stage_counts": {
+      "clean": 3,
+      "mild": 1,
+      "none": 16
+    },
+    "first_corruption_failure_severity_counts": {
+      "already_incorrect_clean": 3,
+      "mild": 1,
+      "none": 16
+    },
+    "ever_failed_under_corruption_count": 2,
+    "ever_recovered_after_failure_count": 0,
+    "final_severe_correct_count": 16,
+    "delta_validation": {
+      "values_checked": 800,
+      "exact_matches": 800,
+      "failures": 0,
+      "tolerance": 1e-12,
+      "max_abs_error": 0.0
+    }
+  },
+  "source_cross_check_mismatch_fields": {
+    "clean_json_vs_clean_metrics_csv": {},
+    "jpeg_summary_vs_json": {},
+    "jpeg_manifest_vs_json": {}
+  },
+  "checks": [
+    {
+      "check": "input_file_count",
+      "expected": 83,
+      "observed": 83,
+      "passed": true
+    },
+    {
+      "check": "jpeg_summary_git_blob_id",
+      "expected": "d278b2cb85b01764af90c9054dda40fe098fcf02",
+      "observed": "d278b2cb85b01764af90c9054dda40fe098fcf02",
+      "passed": true
+    },
+    {
+      "check": "clean_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "clean_metrics_csv_row_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "clean_json_vs_csv_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "clean_shared_field_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "mild_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "medium_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "severe_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "jpeg_summary_row_count",
+      "expected": 60,
+      "observed": 60,
+      "passed": true
+    },
+    {
+      "check": "jpeg_manifest_row_count",
+      "expected": 60,
+      "observed": 60,
+      "passed": true
+    },
+    {
+      "check": "jpeg_summary_vs_json_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "jpeg_manifest_vs_json_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "jpeg_summary_vs_json_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "jpeg_manifest_vs_json_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "jpeg_quality_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "jpeg_encoder_setting_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "jpeg_corruption_label_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "clean_vs_jpeg_sample_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "long_row_count",
+      "expected": 80,
+      "observed": 80,
+      "passed": true
+    },
+    {
+      "check": "wide_row_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "unique_samples",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "duplicate_trajectory_keys",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "missing_stage_combinations",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "stage_counts",
+      "expected": {
+        "clean": 20,
+        "mild": 20,
+        "medium": 20,
+        "severe": 20
+      },
+      "observed": {
+        "clean": 20,
+        "mild": 20,
+        "medium": 20,
+        "severe": 20
+      },
+      "passed": true
+    },
+    {
+      "check": "unexpected_stage_labels",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "stage_index_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "long_table_sorted",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "corruption_family_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "question_id_leading_zeros_preserved",
+      "expected": [
+        "0121906",
+        "01575935",
+        "05831963",
+        "05925312",
+        "06318632",
+        "06838033",
+        "0689015",
+        "07490126",
+        "08223880",
+        "08771781"
+      ],
+      "observed": [
+        "0121906",
+        "01575935",
+        "05831963",
+        "05925312",
+        "06318632",
+        "06838033",
+        "0689015",
+        "07490126",
+        "08223880",
+        "08771781"
+      ],
+      "passed": true
+    },
+    {
+      "check": "question_mismatches_across_stages",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "ground_truth_mismatches_across_stages",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "output_vs_source_value_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "distinct_model_provenance_tuples",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "check": "clean_rows_with_jpeg_metadata",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "corrupted_rows_missing_jpeg_metadata",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "written_jpeg_quality_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "written_jpeg_encoder_setting_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "nan_or_inf_in_continuous_metrics",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalization_or_correctness_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalized_values_with_outer_whitespace_or_empty",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "correctness_counts",
+      "expected": {
+        "clean": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "mild": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "medium": {
+          "correct": 16,
+          "incorrect": 4
+        },
+        "severe": {
+          "correct": 16,
+          "incorrect": 4
+        }
+      },
+      "observed": {
+        "clean": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "mild": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "medium": {
+          "correct": 16,
+          "incorrect": 4
+        },
+        "severe": {
+          "correct": 16,
+          "incorrect": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "transition_label_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "answer_change_flag_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "delta_values_checked",
+      "expected": 800,
+      "observed": 800,
+      "passed": true
+    },
+    {
+      "check": "delta_validation_failures",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "wide_duplicate_sample_keys",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "wide_sample_set_matches_long",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "wide_table_sorted",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "wide_vs_long_value_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "event_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "recovery_erased_first_failure",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "clean_incorrect_image_ids",
+      "expected": [
+        "2340293",
+        "2385984",
+        "713470"
+      ],
+      "observed": [
+        "2340293",
+        "2385984",
+        "713470"
+      ],
+      "passed": true
+    },
+    {
+      "check": "known_baseline_error_problems",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "smoke_row_mismatched_fields",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "input_files_unchanged_during_run",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "jpeg_summary_git_blob_id_after_run",
+      "expected": "d278b2cb85b01764af90c9054dda40fe098fcf02",
+      "observed": "d278b2cb85b01764af90c9054dda40fe098fcf02",
+      "passed": true
+    }
+  ],
+  "jpeg_summary_git_blob_id": "d278b2cb85b01764af90c9054dda40fe098fcf02",
+  "input_sha256": {
+    "results/clean_analysis/uncertainty_metrics.csv": "29479f5d873ca501e298fd8b56f28fb94d545ecfd3bd0746a54d5f21cddf0cce",
+    "results/jpeg_pilot/summary.csv": "633120fe992f6b6395bf185cee930ef1d36845aebe33bf7fbd814a65fb10fe2d",
+    "data/pilot/jpeg_manifest.csv": "c4bdf7cdd3b08cd864f047c6c3a5ff0208f0bb64b5c49035aac51fbd5e20707f",
+    "results/clean_pilot/2327964_17195070.json": "674d4a6c22c158cbfc44aa6c8a6d20474bd83db02d502d9d17a242ef0a806cbc",
+    "results/clean_pilot/2332903_06318632.json": "c0d8b6a6796436584e8deed0eac2c1bfa3a42dfcb7237a104590df5954795abd",
+    "results/clean_pilot/2334989_11156376.json": "9cea48637d116586d71f96823c116e17c7f2ead36d1a95f7cdd63480fa66bcc6",
+    "results/clean_pilot/2340293_01575935.json": "24ffeb9a998730daf20a9ac51290cda4830e336a77a3a50088ecf123212142a3",
+    "results/clean_pilot/2342823_12947933.json": "3b27159fae21ab4f92c28a204cbfaa94c508d38c218889ea3387232fc50c0084",
+    "results/clean_pilot/2349790_06838033.json": "52e6d1910b7857cbd5e8c0c624fb0d9fd8bb04dea88ab23995574a613ae68b8d",
+    "results/clean_pilot/2352009_05925312.json": "283cf9d7667c480e0461015b16213b2c80e66c2e52e618a954d741db4d8fc261",
+    "results/clean_pilot/2352191_13664499.json": "86ab598509e70538401e94f5f153d75f3218dd98309012bf1704c8cc211adc41",
+    "results/clean_pilot/2353402_0121906.json": "98b6605b6a6c882d2bfb7ccb87c8f5b2ac15fcc5c14da3cd1ff0888b9927e05a",
+    "results/clean_pilot/2353910_08771781.json": "794b36f46500753036227040863bea4304b69ed30b1822a381aa15d1358ce4ee",
+    "results/clean_pilot/2370567_16246462.json": "fea40e09a4d4dda37ade1c4497dce76823c3e7d43bb83017ddf87a7b3e594960",
+    "results/clean_pilot/2372563_14618469.json": "489f8fad309093d623c3121ddadf64c100d9d3037eed719f630a9850c4fca494",
+    "results/clean_pilot/2372873_0689015.json": "1f70818727ee423814471c03f87e882f104e51f43d4a759e24be24a321808b09",
+    "results/clean_pilot/2384946_19834121.json": "490008c0ca642541294c31354c4812f864531b4c604d9e6b17aacbeabfbe7a6f",
+    "results/clean_pilot/2385984_12278988.json": "b0a87b789c643b4a30450412d177b815dae2450c635adecc8d826693e332346c",
+    "results/clean_pilot/2400861_08223880.json": "cacd922f24fb84f28c3a08750b4fb7a83fa3acb8b5865ba12d0913152f3befc9",
+    "results/clean_pilot/2401001_14289605.json": "52791782373f0b185aaba25d90a65ec262694fa024eee381b215cb3817b05b3e",
+    "results/clean_pilot/2406719_07490126.json": "901618b39b8a77c1191d63b4aea73d00d6db55e4679f04ee47b375714305edb4",
+    "results/clean_pilot/2410522_05831963.json": "5e978963a626eabe37a595893873baf6a4fbd66e55c10a0b210804ca489c361a",
+    "results/clean_pilot/713470_141034863.json": "226d6876f17118dfdaba99841ff9f76d77c8f4958aa9caa8a10d1520055a3473",
+    "results/jpeg_pilot/mild/2327964_17195070.json": "274b5e778e4ee216062ac24858d97d614991eb9a3abc19ff0b7a1296060904e4",
+    "results/jpeg_pilot/mild/2332903_06318632.json": "777de1ed35f2b4d584d858cd5bf84e0f788a0bd8accb6cef78d277948a4a9231",
+    "results/jpeg_pilot/mild/2334989_11156376.json": "2910140258ebbd6f20faaa9e46af5bb2a865ca2dd0b3929fddf233de609cdf84",
+    "results/jpeg_pilot/mild/2340293_01575935.json": "1cabece28c8918c3ad0ef4d06abd112dab73d145f543ed55f0312466760ed779",
+    "results/jpeg_pilot/mild/2342823_12947933.json": "5e2805d1d499d1fa1c30ff5f3a207bf34938f18d1f057d0c81dec2144b3bda20",
+    "results/jpeg_pilot/mild/2349790_06838033.json": "112057c032109761f215a2ef0eda32d1e466791aea3f50ca77e34948970b1a6b",
+    "results/jpeg_pilot/mild/2352009_05925312.json": "b51e1dc09199ef40776b6327f458030c2d58ce97c20bc0e4b26252887a171da6",
+    "results/jpeg_pilot/mild/2352191_13664499.json": "87667df662ece45b1acfb9d7ea8c99852b813107e40cdaeff60cd07a8c075bf2",
+    "results/jpeg_pilot/mild/2353402_0121906.json": "b356de9ccdc07a22052f71b329bf664c4aab762ae4d5cffd9cd3292dfa695338",
+    "results/jpeg_pilot/mild/2353910_08771781.json": "d2ed44119fbbc2f86edbd0971537da1a20a3b56525fbcefe06e4bc73b7d7f46b",
+    "results/jpeg_pilot/mild/2370567_16246462.json": "c7c3ec2ce8598e5f316b89c9c921791ef733cc05d44e720d31bf97468fde81f1",
+    "results/jpeg_pilot/mild/2372563_14618469.json": "6873871969170c201fd89a20b6946cd64d7b329cba483a09ee1ab7ed58620cf1",
+    "results/jpeg_pilot/mild/2372873_0689015.json": "be6467b7ac0b0ff348c71b2fb0cae96854fc90e2c96c003c31ab51ed951af4d3",
+    "results/jpeg_pilot/mild/2384946_19834121.json": "521e59e5b89ed8af6e9b5223f55367cced36f45974a25f207cdb8263809236be",
+    "results/jpeg_pilot/mild/2385984_12278988.json": "ceed826ba397a0d3170bde9ee8d054d6f40410a6a512437aa905cd0c1d61e565",
+    "results/jpeg_pilot/mild/2400861_08223880.json": "47cf19290348eb73b379148d15e31403510b46b0fca1aac498da0bf25e7d9c6a",
+    "results/jpeg_pilot/mild/2401001_14289605.json": "0a8c56a578c742df9d5199b72a5758e9be767cf0d86ec589c3819b9c7cf95b93",
+    "results/jpeg_pilot/mild/2406719_07490126.json": "cc5279dbe915e3ab3bc71598079f8da665e8074d00eaa0e9c2e6abe2174b87c1",
+    "results/jpeg_pilot/mild/2410522_05831963.json": "11dafe62d700ad519173d8a9574c1c4ee550a87317691d3be90c10fa64b97ac5",
+    "results/jpeg_pilot/mild/713470_141034863.json": "0d016c1176c8c8169b544d70c30837a75538f6d988fc91b5a332fd909df3cc05",
+    "results/jpeg_pilot/medium/2327964_17195070.json": "def03382bff075ecf697d1f7bad48630c431a8772a47ac96e2478b59cf63db4c",
+    "results/jpeg_pilot/medium/2332903_06318632.json": "75a47b23871440a28b2f7b4fca0f601bdd22e2fa8f19ee0e175f68da0da63e63",
+    "results/jpeg_pilot/medium/2334989_11156376.json": "c60466c77e487ae09741a16b97cc2904e6dadae3118b4ad9f5295d737ef8e78d",
+    "results/jpeg_pilot/medium/2340293_01575935.json": "8547d33d5a3374f3d1a7c66138ec12ca92295199d19d8edbc49f5ae93fe2fb6c",
+    "results/jpeg_pilot/medium/2342823_12947933.json": "f18aee69f3e159812d27209e2cad84079ca6bfbddd939ee485ea2e7b837f16f7",
+    "results/jpeg_pilot/medium/2349790_06838033.json": "683c437738cb8ad1b6a110c9eff02df69e96a314b56947a58fe5444b5cd2ce61",
+    "results/jpeg_pilot/medium/2352009_05925312.json": "9a03c44f09914c67d19c73040486fd9393e60f7908d0d214abf485c3273a4640",
+    "results/jpeg_pilot/medium/2352191_13664499.json": "1f7e6ac07f9bafa751d92ca4884668215c9e86cc00a5a702fbb6d8fb4276fe92",
+    "results/jpeg_pilot/medium/2353402_0121906.json": "b51e30d3915ec380ef903eadf4511b8de985d52e166375244f1c71daab1129d7",
+    "results/jpeg_pilot/medium/2353910_08771781.json": "0edc50894eeca49335c80d27075b45de17daf76836ea4496aa593cd1872e7b86",
+    "results/jpeg_pilot/medium/2370567_16246462.json": "38a614cf2b95d33188fd55ff966e1f16220ab528e329169567e90f198cd38ec0",
+    "results/jpeg_pilot/medium/2372563_14618469.json": "9bc0ab01c02797436fafaf2262c203a668afbe9af46d9b518dcd6d82c63785d8",
+    "results/jpeg_pilot/medium/2372873_0689015.json": "e7c79e41ad842bed13678cbf24fa4aea38866691f840efae5c9f08f18e6910ce",
+    "results/jpeg_pilot/medium/2384946_19834121.json": "9c7f7a4323beb35f88fadd97ec0d637571676fb73a9955f8a4c25f7adac90d39",
+    "results/jpeg_pilot/medium/2385984_12278988.json": "3bac76981b39b9ccc91903d233b1a2ce501122c21620cb64dbfecf514dec998b",
+    "results/jpeg_pilot/medium/2400861_08223880.json": "0987cdf30c1dd2f98f33f87288a6abfa471514f1b3d9e6c4754344737c0eea46",
+    "results/jpeg_pilot/medium/2401001_14289605.json": "10372de485560afa12c7f68add67f08876a988770f4c4b2cc1929564d72dbf95",
+    "results/jpeg_pilot/medium/2406719_07490126.json": "3aed2a635f3e58ae824ea379459b7fb21a66ada2e8cd28c6fb0a6c9c28b6ec15",
+    "results/jpeg_pilot/medium/2410522_05831963.json": "1cd80741024a71057c85e9966561c0dae57d67eda30b030f7f62ed07183c293c",
+    "results/jpeg_pilot/medium/713470_141034863.json": "9cbad5d88cdeb43e157566f7b0793fff8fb70123d0502cb03ba6d0259ea78191",
+    "results/jpeg_pilot/severe/2327964_17195070.json": "417fd53a38cc472d981adf8e254e73b04e0038d9708af68ad36e07bc658d673d",
+    "results/jpeg_pilot/severe/2332903_06318632.json": "0f36d662784da8893c98b721711a2ba5804cf2a187a0b2c96299fc074d778b63",
+    "results/jpeg_pilot/severe/2334989_11156376.json": "3fe794f910be63fb72acaa00bf3033a7456c0d256378269e09a06391524455c1",
+    "results/jpeg_pilot/severe/2340293_01575935.json": "a8fec9a6462eb4d0e3bcc0b8f8c34352b165a3a9e7cb813d615d1c6741291765",
+    "results/jpeg_pilot/severe/2342823_12947933.json": "208c58532e895a60ed488d61ab65fa5b657ac2b944c1a3aeded4b59e13c58330",
+    "results/jpeg_pilot/severe/2349790_06838033.json": "8c8c17749e2c97f81ae116df2925b3ec94a28ce924711330f41d23fba2d76c0b",
+    "results/jpeg_pilot/severe/2352009_05925312.json": "07c1d80be7315760c5066b2601d692a77797a7654f2a1b7992f8d7ff1bc23731",
+    "results/jpeg_pilot/severe/2352191_13664499.json": "b5b2b88225222d1a509a4470470482738cf8c33ecf1c139a46de03a06d545964",
+    "results/jpeg_pilot/severe/2353402_0121906.json": "b0c117e62be4efba056b42f114f0d3e525a2518bca3a194b2f898f411dbd4356",
+    "results/jpeg_pilot/severe/2353910_08771781.json": "e22644165961307e15f00b5363b4f0e6d05d5ef586298b51cdbedf0be0199f0c",
+    "results/jpeg_pilot/severe/2370567_16246462.json": "ef5f8527784af295d272c8040ddd5d62abd51dc6c710afcd412c3c0e202393e9",
+    "results/jpeg_pilot/severe/2372563_14618469.json": "e387dc6b748bbdbe1b8fa199755940042ad5d090575d339cefc80cfa4fbff8fb",
+    "results/jpeg_pilot/severe/2372873_0689015.json": "ca3950a774485b467c5a5463c6dab6af0fc6ab2dc78435d5ea16181716a78f7f",
+    "results/jpeg_pilot/severe/2384946_19834121.json": "bcd491e5cda2da40e8f8c6989b6836c5e765e906132dad8df3a35b096fd2e896",
+    "results/jpeg_pilot/severe/2385984_12278988.json": "47b117eda80c2b66a5a05c89cefea805989e33f3205c92d0743c86ab8d4be642",
+    "results/jpeg_pilot/severe/2400861_08223880.json": "ef7bee51a58f0c72702bb5fd8f282010d75d92bbdb0a58bbd84ba9c6a8d00f04",
+    "results/jpeg_pilot/severe/2401001_14289605.json": "7fe7f9fe2e11b4ef279c407d843a1f312a1dd2039e8d64da5cf35028061abb85",
+    "results/jpeg_pilot/severe/2406719_07490126.json": "753f8b19701f760de871df4ad81e6761189f2e79bd2c62bfcc1815e9a31e8fda",
+    "results/jpeg_pilot/severe/2410522_05831963.json": "8103b5e4c4df555c780bca71029245481061d9455dac0617d87155ff855a3938",
+    "results/jpeg_pilot/severe/713470_141034863.json": "bef2e152ee1320afe82245c045048893cd70b104434270c836959e48a28b22f5"
+  }
+}
