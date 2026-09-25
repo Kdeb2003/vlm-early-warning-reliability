@@ -1,0 +1,893 @@
+{
+  "analysis": "independent_analysis_B_dark_trajectories",
+  "script": "scripts/analyze_dark_trajectories.py",
+  "source_git_head": "f3fa2e59cdd6a5deac5b5a324d8660f889a7c480",
+  "corruption_family": "brightness_reduction",
+  "stages": [
+    "clean",
+    "mild",
+    "medium",
+    "severe"
+  ],
+  "brightness_factor_by_stage": {
+    "clean": null,
+    "mild": 0.75,
+    "medium": 0.5,
+    "severe": 0.25
+  },
+  "all_checks_passed": true,
+  "check_count": 81,
+  "normalization": [
+    "lowercase",
+    "strip leading/trailing whitespace",
+    "delete string.punctuation",
+    "collapse internal whitespace runs to one space",
+    "exact normalized-string comparison"
+  ],
+  "outputs": {
+    "results/dark_analysis/trajectory_long.csv": {
+      "sha256": "648c85ac9dbdbc5145ad714d092e7ec575a01a2f2b2b02ac3c7422e47616e53a"
+    },
+    "results/dark_analysis/trajectory_wide.csv": {
+      "sha256": "138f1e6fd3d44ff1a0638feca610547c339c4e5d38768b7be839ed6d70363ee2"
+    }
+  },
+  "results": {
+    "stage_counts": {
+      "clean": 20,
+      "mild": 20,
+      "medium": 20,
+      "severe": 20
+    },
+    "correctness_counts": {
+      "clean": {
+        "correct": 17,
+        "incorrect": 3
+      },
+      "mild": {
+        "correct": 18,
+        "incorrect": 2
+      },
+      "medium": {
+        "correct": 16,
+        "incorrect": 4
+      },
+      "severe": {
+        "correct": 15,
+        "incorrect": 5
+      }
+    },
+    "transition_counts_by_stage": {
+      "clean": {
+        "clean_baseline": 20
+      },
+      "mild": {
+        "recovery": 1,
+        "stable_correct": 17,
+        "stable_incorrect": 2
+      },
+      "medium": {
+        "failure": 2,
+        "stable_correct": 16,
+        "stable_incorrect": 2
+      },
+      "severe": {
+        "failure": 1,
+        "stable_correct": 15,
+        "stable_incorrect": 4
+      }
+    },
+    "corruption_failure_transitions": 3,
+    "corruption_failure_transitions_by_stage": {
+      "mild": 0,
+      "medium": 2,
+      "severe": 1
+    },
+    "recovery_transitions": 1,
+    "answer_changed_from_clean_count": 4,
+    "answer_changed_from_previous_count": 4,
+    "first_failure_stage_counts": {
+      "clean": 3,
+      "medium": 1,
+      "none": 15,
+      "severe": 1
+    },
+    "first_corruption_failure_severity_counts": {
+      "already_incorrect_clean": 3,
+      "medium": 1,
+      "none": 15,
+      "severe": 1
+    },
+    "ever_failed_under_corruption_count": 3,
+    "ever_recovered_after_failure_count": 0,
+    "final_severe_correct_count": 15,
+    "delta_validation": {
+      "positions_checked": 800,
+      "numeric_positions": 700,
+      "expected_na_positions": 100,
+      "exact_matches": 800,
+      "failures": 0,
+      "tolerance": 1e-12,
+      "max_abs_error": 0.0
+    },
+    "source_consistency_spot_check": {
+      "label": "source consistency spot-check (not independent external validation)",
+      "image_id": "2353402",
+      "stages_checked": [
+        "clean",
+        "mild",
+        "medium",
+        "severe"
+      ],
+      "mismatched_fields": []
+    }
+  },
+  "source_cross_check_mismatch_fields": {
+    "clean_json_vs_clean_metrics_csv": {},
+    "dark_summary_vs_json": {},
+    "dark_manifest_vs_json": {}
+  },
+  "checks": [
+    {
+      "check": "input_file_count",
+      "expected": 83,
+      "observed": 83,
+      "passed": true
+    },
+    {
+      "check": "git_untracked_inputs",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_filtered_blob_mismatches_vs_head",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_diff_head_quiet_for_inputs",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:results/dark_pilot/summary.csv",
+      "expected": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "observed": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:results/dark_pilot/summary.csv",
+      "expected": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "observed": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:data/pilot/dark_manifest.csv",
+      "expected": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "observed": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:data/pilot/dark_manifest.csv",
+      "expected": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "observed": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "passed": true
+    },
+    {
+      "check": "clean_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "clean_metrics_csv_row_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "clean_json_vs_csv_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "clean_shared_field_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "mild_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "medium_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "severe_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "dark_summary_row_count",
+      "expected": 60,
+      "observed": 60,
+      "passed": true
+    },
+    {
+      "check": "dark_manifest_row_count",
+      "expected": 60,
+      "observed": 60,
+      "passed": true
+    },
+    {
+      "check": "dark_summary_vs_json_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "dark_manifest_vs_json_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "dark_summary_vs_json_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "dark_manifest_vs_json_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "brightness_factor_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "dark_corruption_label_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "dark_image_path_not_expected_png",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "clean_vs_dark_sample_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "long_row_count",
+      "expected": 80,
+      "observed": 80,
+      "passed": true
+    },
+    {
+      "check": "wide_row_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "unique_samples",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "duplicate_trajectory_keys",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "missing_stage_combinations",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "clean_vs_dark_sample_key_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "stage_counts",
+      "expected": {
+        "clean": 20,
+        "mild": 20,
+        "medium": 20,
+        "severe": 20
+      },
+      "observed": {
+        "clean": 20,
+        "mild": 20,
+        "medium": 20,
+        "severe": 20
+      },
+      "passed": true
+    },
+    {
+      "check": "unexpected_stage_labels",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "stage_index_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "long_table_sorted",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "corruption_family_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "question_id_leading_zeros_preserved",
+      "expected": [
+        "0121906",
+        "01575935",
+        "05831963",
+        "05925312",
+        "06318632",
+        "06838033",
+        "0689015",
+        "07490126",
+        "08223880",
+        "08771781"
+      ],
+      "observed": [
+        "0121906",
+        "01575935",
+        "05831963",
+        "05925312",
+        "06318632",
+        "06838033",
+        "0689015",
+        "07490126",
+        "08223880",
+        "08771781"
+      ],
+      "passed": true
+    },
+    {
+      "check": "question_mismatches_across_stages",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "ground_truth_mismatches_across_stages",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "output_vs_source_value_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "distinct_model_provenance_tuples",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "check": "clean_rows_with_brightness_factor",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "written_brightness_factor_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "nan_or_inf_in_continuous_metrics",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalization_or_correctness_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalized_values_with_outer_whitespace_or_empty",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "correctness_counts",
+      "expected": {
+        "clean": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "mild": {
+          "correct": 18,
+          "incorrect": 2
+        },
+        "medium": {
+          "correct": 16,
+          "incorrect": 4
+        },
+        "severe": {
+          "correct": 15,
+          "incorrect": 5
+        }
+      },
+      "observed": {
+        "clean": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "mild": {
+          "correct": 18,
+          "incorrect": 2
+        },
+        "medium": {
+          "correct": 16,
+          "incorrect": 4
+        },
+        "severe": {
+          "correct": 15,
+          "incorrect": 5
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "transition_label_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "answer_change_flag_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "delta_positions_checked",
+      "expected": 800,
+      "observed": 800,
+      "passed": true
+    },
+    {
+      "check": "delta_validation_failures",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "wide_duplicate_sample_keys",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "wide_sample_set_matches_long",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "wide_table_sorted",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "wide_vs_long_value_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "event_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "recovery_erased_first_failure",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "failure_transitions_by_stage",
+      "expected": {
+        "mild": 0,
+        "medium": 2,
+        "severe": 1
+      },
+      "observed": {
+        "mild": 0,
+        "medium": 2,
+        "severe": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "recovery_transitions",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "check": "first_failure_stage_counts",
+      "expected": {
+        "clean": 3,
+        "medium": 1,
+        "none": 15,
+        "severe": 1
+      },
+      "observed": {
+        "clean": 3,
+        "medium": 1,
+        "none": 15,
+        "severe": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "first_corruption_failure_severity_counts",
+      "expected": {
+        "already_incorrect_clean": 3,
+        "medium": 1,
+        "none": 15,
+        "severe": 1
+      },
+      "observed": {
+        "already_incorrect_clean": 3,
+        "medium": 1,
+        "none": 15,
+        "severe": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "ever_failed_under_corruption_count",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "check": "ever_recovered_after_failure_count",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "final_severe_correct_count",
+      "expected": 15,
+      "observed": 15,
+      "passed": true
+    },
+    {
+      "check": "failure_transitions_observed_count",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "check": "failure_transitions_exact",
+      "expected": {
+        "2340293": [
+          "medium",
+          "path",
+          "sidewalk"
+        ],
+        "2372873": [
+          "severe",
+          "tongs",
+          "skewer"
+        ],
+        "2384946": [
+          "medium",
+          "girl",
+          "woman"
+        ]
+      },
+      "observed": {
+        "2340293": [
+          "medium",
+          "path",
+          "sidewalk"
+        ],
+        "2372873": [
+          "severe",
+          "tongs",
+          "skewer"
+        ],
+        "2384946": [
+          "medium",
+          "girl",
+          "woman"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "recovery_transitions_observed_count",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "check": "recovery_transitions_exact",
+      "expected": {
+        "2340293": [
+          "mild",
+          "sidewalk",
+          "path"
+        ]
+      },
+      "observed": {
+        "2340293": [
+          "mild",
+          "sidewalk",
+          "path"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "sample_event_expectation_problems",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "clean_incorrect_image_ids",
+      "expected": [
+        "2340293",
+        "2385984",
+        "713470"
+      ],
+      "observed": [
+        "2340293",
+        "2385984",
+        "713470"
+      ],
+      "passed": true
+    },
+    {
+      "check": "known_baseline_error_problems",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalization_special_case_problems",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "source_consistency_spot_check_2353402_mismatched_fields",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "raw_sha256_changed_inputs_during_run",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_untracked_inputs",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_filtered_blob_mismatches_vs_head",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_diff_head_quiet_for_inputs",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:results/dark_pilot/summary.csv",
+      "expected": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "observed": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:results/dark_pilot/summary.csv",
+      "expected": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "observed": "821c5352350cff1f6a736cc108b0577a51e14286",
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:data/pilot/dark_manifest.csv",
+      "expected": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "observed": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:data/pilot/dark_manifest.csv",
+      "expected": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "observed": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+      "passed": true
+    }
+  ],
+  "source_integrity": {
+    "git_repository_integrity": {
+      "purpose": "inputs identical to HEAD, independent of checkout line endings",
+      "before_run": {
+        "method": "git ls-tree HEAD (committed blob) vs git hash-object --path (filter-aware worktree blob)",
+        "files_checked": 83,
+        "untracked_inputs": [],
+        "mismatched_inputs": [],
+        "git_diff_head_quiet": true,
+        "dark_csv_blob_ids": {
+          "results/dark_pilot/summary.csv": {
+            "committed": "821c5352350cff1f6a736cc108b0577a51e14286",
+            "worktree_filtered": "821c5352350cff1f6a736cc108b0577a51e14286"
+          },
+          "data/pilot/dark_manifest.csv": {
+            "committed": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+            "worktree_filtered": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94"
+          }
+        }
+      },
+      "after_run": {
+        "method": "git ls-tree HEAD (committed blob) vs git hash-object --path (filter-aware worktree blob)",
+        "files_checked": 83,
+        "untracked_inputs": [],
+        "mismatched_inputs": [],
+        "git_diff_head_quiet": true,
+        "dark_csv_blob_ids": {
+          "results/dark_pilot/summary.csv": {
+            "committed": "821c5352350cff1f6a736cc108b0577a51e14286",
+            "worktree_filtered": "821c5352350cff1f6a736cc108b0577a51e14286"
+          },
+          "data/pilot/dark_manifest.csv": {
+            "committed": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94",
+            "worktree_filtered": "5c9feec15531a83cb37b9bc6b8fd0a93bdd5dc94"
+          }
+        }
+      }
+    },
+    "runtime_mutation_protection": {
+      "purpose": "raw working-tree bytes identical before and after this run (may legitimately contain CRLF under core.autocrlf=true)",
+      "algorithm": "sha256",
+      "unchanged": true,
+      "raw_sha256": {
+        "results/clean_analysis/uncertainty_metrics.csv": "29479f5d873ca501e298fd8b56f28fb94d545ecfd3bd0746a54d5f21cddf0cce",
+        "results/dark_pilot/summary.csv": "1ad180ac9d8087dfc89f9327df10a01bc78468eccdbe72b27d07370b35913e48",
+        "data/pilot/dark_manifest.csv": "db632d894d864420e87524fddf4112897962d7daadff918111c15cca28fe0c7d",
+        "results/clean_pilot/2327964_17195070.json": "674d4a6c22c158cbfc44aa6c8a6d20474bd83db02d502d9d17a242ef0a806cbc",
+        "results/clean_pilot/2332903_06318632.json": "c0d8b6a6796436584e8deed0eac2c1bfa3a42dfcb7237a104590df5954795abd",
+        "results/clean_pilot/2334989_11156376.json": "9cea48637d116586d71f96823c116e17c7f2ead36d1a95f7cdd63480fa66bcc6",
+        "results/clean_pilot/2340293_01575935.json": "24ffeb9a998730daf20a9ac51290cda4830e336a77a3a50088ecf123212142a3",
+        "results/clean_pilot/2342823_12947933.json": "3b27159fae21ab4f92c28a204cbfaa94c508d38c218889ea3387232fc50c0084",
+        "results/clean_pilot/2349790_06838033.json": "52e6d1910b7857cbd5e8c0c624fb0d9fd8bb04dea88ab23995574a613ae68b8d",
+        "results/clean_pilot/2352009_05925312.json": "283cf9d7667c480e0461015b16213b2c80e66c2e52e618a954d741db4d8fc261",
+        "results/clean_pilot/2352191_13664499.json": "86ab598509e70538401e94f5f153d75f3218dd98309012bf1704c8cc211adc41",
+        "results/clean_pilot/2353402_0121906.json": "98b6605b6a6c882d2bfb7ccb87c8f5b2ac15fcc5c14da3cd1ff0888b9927e05a",
+        "results/clean_pilot/2353910_08771781.json": "794b36f46500753036227040863bea4304b69ed30b1822a381aa15d1358ce4ee",
+        "results/clean_pilot/2370567_16246462.json": "fea40e09a4d4dda37ade1c4497dce76823c3e7d43bb83017ddf87a7b3e594960",
+        "results/clean_pilot/2372563_14618469.json": "489f8fad309093d623c3121ddadf64c100d9d3037eed719f630a9850c4fca494",
+        "results/clean_pilot/2372873_0689015.json": "1f70818727ee423814471c03f87e882f104e51f43d4a759e24be24a321808b09",
+        "results/clean_pilot/2384946_19834121.json": "490008c0ca642541294c31354c4812f864531b4c604d9e6b17aacbeabfbe7a6f",
+        "results/clean_pilot/2385984_12278988.json": "b0a87b789c643b4a30450412d177b815dae2450c635adecc8d826693e332346c",
+        "results/clean_pilot/2400861_08223880.json": "cacd922f24fb84f28c3a08750b4fb7a83fa3acb8b5865ba12d0913152f3befc9",
+        "results/clean_pilot/2401001_14289605.json": "52791782373f0b185aaba25d90a65ec262694fa024eee381b215cb3817b05b3e",
+        "results/clean_pilot/2406719_07490126.json": "901618b39b8a77c1191d63b4aea73d00d6db55e4679f04ee47b375714305edb4",
+        "results/clean_pilot/2410522_05831963.json": "5e978963a626eabe37a595893873baf6a4fbd66e55c10a0b210804ca489c361a",
+        "results/clean_pilot/713470_141034863.json": "226d6876f17118dfdaba99841ff9f76d77c8f4958aa9caa8a10d1520055a3473",
+        "results/dark_pilot/mild/2327964_17195070.json": "12d6d85e4812b0bf181b8ce852e0d8f9a91df39fd1985cff648e4222cbf93949",
+        "results/dark_pilot/mild/2332903_06318632.json": "f7441b912e74815a1ee91a3d5c35a7d59bf3383840f1321a27c2678527998fbf",
+        "results/dark_pilot/mild/2334989_11156376.json": "8c371fc70f7679e862df559a2bb4efea1048b80918ea9ccf0d00e80f4ed3a073",
+        "results/dark_pilot/mild/2340293_01575935.json": "bb52107071697fe8a4e7f9ea740518cc09d0b17b65278a8a6a11c426960cb8ab",
+        "results/dark_pilot/mild/2342823_12947933.json": "bfcfa26e2a922a7fbb9bce24e02dc8223ecabf3de2c4aa680cbfcbe9db1783b9",
+        "results/dark_pilot/mild/2349790_06838033.json": "6179e27bbfcffafa9431f622371dca1c846c64f8aab065e28c6b5082060c9f9e",
+        "results/dark_pilot/mild/2352009_05925312.json": "6d83d09fee0174ee51e71d89db44adab2a1465ff349764883d0f524529f31bc6",
+        "results/dark_pilot/mild/2352191_13664499.json": "e51938dce3ceef45ffe6a0035a464c59e3eb72613d453de0ba657b6a78f49525",
+        "results/dark_pilot/mild/2353402_0121906.json": "d9b1f6d096e00fec7081bf439ad6aba47dbcc1bdcaf2bd8def8e35d8509588c8",
+        "results/dark_pilot/mild/2353910_08771781.json": "da3f2b1f3fd3b73fb4256c411c2c62519b3d203c1d5787f758f7c7c968ecc51a",
+        "results/dark_pilot/mild/2370567_16246462.json": "71db3fa90a4e49c47159d16de739a6c295f0f6806d8fbcbbcd4f1c367d05c52c",
+        "results/dark_pilot/mild/2372563_14618469.json": "08417985cc37b4775bc18e325235f1d71ac5f932567d6d3eeeead329c21534be",
+        "results/dark_pilot/mild/2372873_0689015.json": "718b4622aad854a0fa17f7bf583bc7c4cc4a06b4b0caac19306a901ea076b6da",
+        "results/dark_pilot/mild/2384946_19834121.json": "589631269dfa6632264bef975f614d6834b9a5a4e9709226cbc904cb1f111a34",
+        "results/dark_pilot/mild/2385984_12278988.json": "3baf41eb4c7d36908cdc8fefdc14bd57041678487e85d9fbf5b81d5d67e93bc0",
+        "results/dark_pilot/mild/2400861_08223880.json": "696ed0c0c971d5f09f8735a6ab20c5455a873f55bcdb42218a3c533cef5f9482",
+        "results/dark_pilot/mild/2401001_14289605.json": "a4f0f194f13a91576aa661522938ed1fa9f58eee069fdc5998850a98cc394728",
+        "results/dark_pilot/mild/2406719_07490126.json": "75865e5af40dd266793449d9e942c85b0f7a9025e2f8e9fa55f97af5128a0069",
+        "results/dark_pilot/mild/2410522_05831963.json": "8c42d7183075502d5abbadeccc90b2f10cd4229e6b1741d90734150da628d338",
+        "results/dark_pilot/mild/713470_141034863.json": "27a2a9f1389323f7bca6b0fc319ef85787df4c77ecf637484aede76f6ade7743",
+        "results/dark_pilot/medium/2327964_17195070.json": "c319755fb1fa9be4ddd11c53a9f751d058c1a36e3bbac3fcaa479f8cb7c5c981",
+        "results/dark_pilot/medium/2332903_06318632.json": "412d238d272ea12008310139038f8ddab87ab9058b79fdd8410b6c8049861ed2",
+        "results/dark_pilot/medium/2334989_11156376.json": "5339bda61bd1982ed45957c234d2749e6594f7e76d47a638e618e65e65ca0419",
+        "results/dark_pilot/medium/2340293_01575935.json": "2c4b8f8263822294cebc1de82950ef5043284a279b201def25fa50776e93142d",
+        "results/dark_pilot/medium/2342823_12947933.json": "25aa693a6e71045f10183040e910021a09a9a2d7a018c8d8b792543a853d74a2",
+        "results/dark_pilot/medium/2349790_06838033.json": "b6dcf870c3759aa2ec03d72f2797a1870547ea4fba6236f116c3e86da1a5b8e7",
+        "results/dark_pilot/medium/2352009_05925312.json": "5114711252b78ed9fc00b2039f2af30d497997ca0a9fb2f27149fbf1303972d0",
+        "results/dark_pilot/medium/2352191_13664499.json": "cf8b819806fe413f5d7385f24d8a9e89a2f8d41e1c8163c404a5639e447af7c4",
+        "results/dark_pilot/medium/2353402_0121906.json": "a7f019e808d5c93f26fc6f5175b6b64d8066c270e76148bdcc291bff6586f1db",
+        "results/dark_pilot/medium/2353910_08771781.json": "665bbb4057a59e9f814e282f5a0781d10289ae62560e38b8deb7028dc67aa273",
+        "results/dark_pilot/medium/2370567_16246462.json": "eee7fd44bf4307dbacadee14195740c4268b5c121ad633b965ab9dd0fe8e5c06",
+        "results/dark_pilot/medium/2372563_14618469.json": "5024c411f5ef50f38d880ff273e335cc73210454225b7589ebbf9f13489fdf6a",
+        "results/dark_pilot/medium/2372873_0689015.json": "f4db4a4778b6df143ba15d7c0962cf1166a1ee35c588b90e582c609fb4221905",
+        "results/dark_pilot/medium/2384946_19834121.json": "34513ac92cb98ac4076f05a0306282a53cdd9a03c369376df326c9d850da1046",
+        "results/dark_pilot/medium/2385984_12278988.json": "fa7ace128d32a895e1caa322560d709ba95a276804c11b64176f8fe9672e1b19",
+        "results/dark_pilot/medium/2400861_08223880.json": "6a0d3ad65249d1ac42b60b16c28ab9e68555415ea4aabdcb08a298483ca5e630",
+        "results/dark_pilot/medium/2401001_14289605.json": "22063665122d14358fd0daf784b880bd8e9b8a39a6a78ced60a9b5885b15c51f",
+        "results/dark_pilot/medium/2406719_07490126.json": "802a061f1d570b4ec85fec33a6c075ca51bea7dbd3d82fccf1c365ae524c63b6",
+        "results/dark_pilot/medium/2410522_05831963.json": "b9a326a98ebdf5c10ff2094e43e64127d26c641b9a8d5a31e2e7734fbb13ffbd",
+        "results/dark_pilot/medium/713470_141034863.json": "23cbd410bcbe16c8507312f70547fe4c8a66a7b3af525c39368608aba9c3eec7",
+        "results/dark_pilot/severe/2327964_17195070.json": "5b3a2fc0db3eb2f9cdf4f9fb5c04ff9e08a618fd0f8587ffe45bda759a224ce8",
+        "results/dark_pilot/severe/2332903_06318632.json": "fc48c7cac90d7af760213e469b1367ea5b6b685b86b215518a51e3d73b4186ce",
+        "results/dark_pilot/severe/2334989_11156376.json": "a22d8b7fa086f6b0ecf7a0d9ff65ce04d0d6338853b64d0372cdeb39d65885b2",
+        "results/dark_pilot/severe/2340293_01575935.json": "be2895136cc10978685eee8cf9a37aa3f0b3721a396eadeb02bcd18565430ccf",
+        "results/dark_pilot/severe/2342823_12947933.json": "8a2209b78457b911fae2c823279036aafa3ae34de718520543c824a400dd914f",
+        "results/dark_pilot/severe/2349790_06838033.json": "64564ea4abd564b48ef84b9ad84b063c87aa5454fd8bf87d5b6930d9261f8b82",
+        "results/dark_pilot/severe/2352009_05925312.json": "3d1343b5c8c6bbef3e7e0e572748b7c25e390df7b5b40b693aaa03b6eb8af7e8",
+        "results/dark_pilot/severe/2352191_13664499.json": "20299ce7293d20a39a43faf31bd43a7ba93bff93a405fd2bece058ce2e6a75e7",
+        "results/dark_pilot/severe/2353402_0121906.json": "19e4b909d19586ad56eb856a3a3538f2c6686e99c5369c5f288c212fb168e7bd",
+        "results/dark_pilot/severe/2353910_08771781.json": "2cb8a270565981ed6ac77a3f1220532d3ea9cebcf70de43a08ed410894ea5e94",
+        "results/dark_pilot/severe/2370567_16246462.json": "792cb101372644f95fa39a7e90b91509404552d575cc312b69406e276c71d21a",
+        "results/dark_pilot/severe/2372563_14618469.json": "9f4595d433bb027f4561ea3b6ee8d5c955eda3e3ded25659de0c2314b00435ae",
+        "results/dark_pilot/severe/2372873_0689015.json": "f12013069384f268634047b5576e41fc0b54c8aaa29c158a0a35ba0fbd4b0d23",
+        "results/dark_pilot/severe/2384946_19834121.json": "80b7f3e4da165b3ee9175e57e2850e0bc2e97ae1c3cd0edde4e52ca9a2d92c83",
+        "results/dark_pilot/severe/2385984_12278988.json": "d00abce4e05bced489ddd126a3e6302958cb5c7138161a1eee21d8728f286289",
+        "results/dark_pilot/severe/2400861_08223880.json": "86e2d5b6afab243c16680807af5f2151bc637b9f9a8dc9acb88321b27c07ecea",
+        "results/dark_pilot/severe/2401001_14289605.json": "77106b56de01dd367ae2904d16247048f0243284137fe8b7c5f7478030281cf3",
+        "results/dark_pilot/severe/2406719_07490126.json": "1db1663af54dfb8bdc9aac48cf4dcfd432587541ad60c2c79bc7e7a62cfdac39",
+        "results/dark_pilot/severe/2410522_05831963.json": "3677c200a1cd3445ebd4ddc797576fbe81ed71d1744b323114c3714ea2c98f8e",
+        "results/dark_pilot/severe/713470_141034863.json": "1b6ac50ae6a51e0a95da46fad96a5170f4e37932f3f82d53ab096edc809f1b03"
+      }
+    }
+  }
+}
