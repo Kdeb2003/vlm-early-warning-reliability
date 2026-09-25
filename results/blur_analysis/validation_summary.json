@@ -1,0 +1,912 @@
+{
+  "analysis": "independent_analysis_B_blur_trajectories",
+  "script": "scripts/analyze_blur_trajectories.py",
+  "source_git_head": "1b955384720bc7cac374d2be51b3ee964880db85",
+  "corruption_family": "gaussian_blur",
+  "stages": [
+    "clean",
+    "mild",
+    "medium",
+    "severe"
+  ],
+  "blur_radius_by_stage": {
+    "clean": null,
+    "mild": 1,
+    "medium": 3,
+    "severe": 5
+  },
+  "all_checks_passed": true,
+  "check_count": 78,
+  "normalization": [
+    "lowercase",
+    "strip leading/trailing whitespace",
+    "delete string.punctuation",
+    "collapse internal whitespace runs to one space",
+    "exact normalized-string comparison"
+  ],
+  "outputs": {
+    "results/blur_analysis/trajectory_long.csv": {
+      "sha256": "976cd8ee4fa178485d69385fc1d3678bc805d94b64ebe78d1109f55de67e4cd5"
+    },
+    "results/blur_analysis/trajectory_wide.csv": {
+      "sha256": "166ecf1725376364f777b93d560f588e39c0dd43b3d1c027ec793b236bd30f6f"
+    }
+  },
+  "results": {
+    "stage_counts": {
+      "clean": 20,
+      "mild": 20,
+      "medium": 20,
+      "severe": 20
+    },
+    "correctness_counts": {
+      "clean": {
+        "correct": 17,
+        "incorrect": 3
+      },
+      "mild": {
+        "correct": 17,
+        "incorrect": 3
+      },
+      "medium": {
+        "correct": 13,
+        "incorrect": 7
+      },
+      "severe": {
+        "correct": 9,
+        "incorrect": 11
+      }
+    },
+    "transition_counts_by_stage": {
+      "clean": {
+        "clean_baseline": 20
+      },
+      "mild": {
+        "stable_correct": 17,
+        "stable_incorrect": 3
+      },
+      "medium": {
+        "failure": 4,
+        "stable_correct": 13,
+        "stable_incorrect": 3
+      },
+      "severe": {
+        "failure": 4,
+        "stable_correct": 9,
+        "stable_incorrect": 7
+      }
+    },
+    "corruption_failure_transitions": 8,
+    "corruption_failure_transitions_by_stage": {
+      "mild": 0,
+      "medium": 4,
+      "severe": 4
+    },
+    "recovery_transitions": 0,
+    "answer_changed_from_clean_count": 15,
+    "answer_changed_from_previous_count": 12,
+    "first_failure_stage_counts": {
+      "clean": 3,
+      "medium": 4,
+      "none": 9,
+      "severe": 4
+    },
+    "first_corruption_failure_severity_counts": {
+      "already_incorrect_clean": 3,
+      "medium": 4,
+      "none": 9,
+      "severe": 4
+    },
+    "ever_failed_under_corruption_count": 8,
+    "ever_recovered_after_failure_count": 0,
+    "final_severe_correct_count": 9,
+    "delta_validation": {
+      "positions_checked": 800,
+      "numeric_positions": 700,
+      "expected_na_positions": 100,
+      "exact_matches": 800,
+      "failures": 0,
+      "tolerance": 1e-12,
+      "max_abs_error": 0.0
+    },
+    "source_consistency_spot_check": {
+      "label": "source consistency spot-check (not independent external validation)",
+      "image_id": "2353402",
+      "stages_checked": [
+        "clean",
+        "mild",
+        "medium",
+        "severe"
+      ],
+      "mismatched_fields": []
+    }
+  },
+  "source_cross_check_mismatch_fields": {
+    "clean_json_vs_clean_metrics_csv": {},
+    "blur_summary_vs_json": {},
+    "blur_manifest_vs_json": {}
+  },
+  "checks": [
+    {
+      "check": "input_file_count",
+      "expected": 83,
+      "observed": 83,
+      "passed": true
+    },
+    {
+      "check": "git_untracked_inputs",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_filtered_blob_mismatches_vs_head",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_diff_head_quiet_for_inputs",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:results/blur_pilot/summary.csv",
+      "expected": "c78789820121840446407428b05e24de7814549b",
+      "observed": "c78789820121840446407428b05e24de7814549b",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:results/blur_pilot/summary.csv",
+      "expected": "c78789820121840446407428b05e24de7814549b",
+      "observed": "c78789820121840446407428b05e24de7814549b",
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:data/pilot/blur_manifest.csv",
+      "expected": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "observed": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:data/pilot/blur_manifest.csv",
+      "expected": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "observed": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "passed": true
+    },
+    {
+      "check": "clean_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "clean_metrics_csv_row_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "clean_json_vs_csv_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "clean_shared_field_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "mild_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "medium_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "severe_json_file_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "blur_summary_row_count",
+      "expected": 60,
+      "observed": 60,
+      "passed": true
+    },
+    {
+      "check": "blur_manifest_row_count",
+      "expected": 60,
+      "observed": 60,
+      "passed": true
+    },
+    {
+      "check": "blur_summary_vs_json_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "blur_manifest_vs_json_key_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "blur_summary_vs_json_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "blur_manifest_vs_json_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "blur_radius_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "blur_corruption_label_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "blur_image_path_not_expected_png",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "clean_vs_blur_sample_set_equal",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "long_row_count",
+      "expected": 80,
+      "observed": 80,
+      "passed": true
+    },
+    {
+      "check": "wide_row_count",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "unique_samples",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "check": "duplicate_trajectory_keys",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "missing_stage_combinations",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "clean_vs_blur_sample_key_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "stage_counts",
+      "expected": {
+        "clean": 20,
+        "mild": 20,
+        "medium": 20,
+        "severe": 20
+      },
+      "observed": {
+        "clean": 20,
+        "mild": 20,
+        "medium": 20,
+        "severe": 20
+      },
+      "passed": true
+    },
+    {
+      "check": "unexpected_stage_labels",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "stage_index_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "long_table_sorted",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "corruption_family_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "question_id_leading_zeros_preserved",
+      "expected": [
+        "0121906",
+        "01575935",
+        "05831963",
+        "05925312",
+        "06318632",
+        "06838033",
+        "0689015",
+        "07490126",
+        "08223880",
+        "08771781"
+      ],
+      "observed": [
+        "0121906",
+        "01575935",
+        "05831963",
+        "05925312",
+        "06318632",
+        "06838033",
+        "0689015",
+        "07490126",
+        "08223880",
+        "08771781"
+      ],
+      "passed": true
+    },
+    {
+      "check": "question_mismatches_across_stages",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "ground_truth_mismatches_across_stages",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "output_vs_source_value_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "distinct_model_provenance_tuples",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "check": "clean_rows_with_blur_radius",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "written_blur_radius_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "nan_or_inf_in_continuous_metrics",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalization_or_correctness_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalized_values_with_outer_whitespace_or_empty",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "correctness_counts",
+      "expected": {
+        "clean": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "mild": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "medium": {
+          "correct": 13,
+          "incorrect": 7
+        },
+        "severe": {
+          "correct": 9,
+          "incorrect": 11
+        }
+      },
+      "observed": {
+        "clean": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "mild": {
+          "correct": 17,
+          "incorrect": 3
+        },
+        "medium": {
+          "correct": 13,
+          "incorrect": 7
+        },
+        "severe": {
+          "correct": 9,
+          "incorrect": 11
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "transition_label_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "answer_change_flag_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "delta_positions_checked",
+      "expected": 800,
+      "observed": 800,
+      "passed": true
+    },
+    {
+      "check": "delta_validation_failures",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "wide_duplicate_sample_keys",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "wide_sample_set_matches_long",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "wide_table_sorted",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "wide_vs_long_value_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "event_mismatches",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "recovery_erased_first_failure",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "failure_transitions_by_stage",
+      "expected": {
+        "mild": 0,
+        "medium": 4,
+        "severe": 4
+      },
+      "observed": {
+        "mild": 0,
+        "medium": 4,
+        "severe": 4
+      },
+      "passed": true
+    },
+    {
+      "check": "recovery_transitions",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "first_failure_stage_counts",
+      "expected": {
+        "clean": 3,
+        "medium": 4,
+        "none": 9,
+        "severe": 4
+      },
+      "observed": {
+        "clean": 3,
+        "medium": 4,
+        "none": 9,
+        "severe": 4
+      },
+      "passed": true
+    },
+    {
+      "check": "first_corruption_failure_severity_counts",
+      "expected": {
+        "already_incorrect_clean": 3,
+        "medium": 4,
+        "none": 9,
+        "severe": 4
+      },
+      "observed": {
+        "already_incorrect_clean": 3,
+        "medium": 4,
+        "none": 9,
+        "severe": 4
+      },
+      "passed": true
+    },
+    {
+      "check": "ever_failed_under_corruption_count",
+      "expected": 8,
+      "observed": 8,
+      "passed": true
+    },
+    {
+      "check": "ever_recovered_after_failure_count",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "final_severe_correct_count",
+      "expected": 9,
+      "observed": 9,
+      "passed": true
+    },
+    {
+      "check": "failure_transitions_observed_count",
+      "expected": 8,
+      "observed": 8,
+      "passed": true
+    },
+    {
+      "check": "failure_transitions_exact",
+      "expected": {
+        "2332903": [
+          "medium",
+          "white",
+          "Black"
+        ],
+        "2353402": [
+          "severe",
+          "Train",
+          "Tractor"
+        ],
+        "2370567": [
+          "severe",
+          "yes",
+          "No"
+        ],
+        "2372563": [
+          "medium",
+          "yes",
+          "no"
+        ],
+        "2372873": [
+          "severe",
+          "Tongs",
+          "Grill"
+        ],
+        "2384946": [
+          "medium",
+          "girl",
+          "Woman"
+        ],
+        "2401001": [
+          "medium",
+          "yes",
+          "no"
+        ],
+        "2410522": [
+          "severe",
+          "Boy",
+          "Child"
+        ]
+      },
+      "observed": {
+        "2332903": [
+          "medium",
+          "white",
+          "Black"
+        ],
+        "2353402": [
+          "severe",
+          "Train",
+          "Tractor"
+        ],
+        "2370567": [
+          "severe",
+          "yes",
+          "No"
+        ],
+        "2372563": [
+          "medium",
+          "yes",
+          "no"
+        ],
+        "2372873": [
+          "severe",
+          "Tongs",
+          "Grill"
+        ],
+        "2384946": [
+          "medium",
+          "girl",
+          "Woman"
+        ],
+        "2401001": [
+          "medium",
+          "yes",
+          "no"
+        ],
+        "2410522": [
+          "severe",
+          "Boy",
+          "Child"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "clean_incorrect_image_ids",
+      "expected": [
+        "2340293",
+        "2385984",
+        "713470"
+      ],
+      "observed": [
+        "2340293",
+        "2385984",
+        "713470"
+      ],
+      "passed": true
+    },
+    {
+      "check": "known_baseline_error_problems",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "normalization_special_case_problems",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "source_consistency_spot_check_2353402_mismatched_fields",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "raw_sha256_changed_inputs_during_run",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_untracked_inputs",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_filtered_blob_mismatches_vs_head",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "git_diff_head_quiet_for_inputs",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:results/blur_pilot/summary.csv",
+      "expected": "c78789820121840446407428b05e24de7814549b",
+      "observed": "c78789820121840446407428b05e24de7814549b",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:results/blur_pilot/summary.csv",
+      "expected": "c78789820121840446407428b05e24de7814549b",
+      "observed": "c78789820121840446407428b05e24de7814549b",
+      "passed": true
+    },
+    {
+      "check": "committed_blob_id:data/pilot/blur_manifest.csv",
+      "expected": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "observed": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "passed": true
+    },
+    {
+      "check": "worktree_filtered_blob_id:data/pilot/blur_manifest.csv",
+      "expected": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "observed": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+      "passed": true
+    }
+  ],
+  "source_integrity": {
+    "git_repository_integrity": {
+      "purpose": "inputs identical to HEAD, independent of checkout line endings",
+      "before_run": {
+        "method": "git ls-tree HEAD (committed blob) vs git hash-object --path (filter-aware worktree blob)",
+        "files_checked": 83,
+        "untracked_inputs": [],
+        "mismatched_inputs": [],
+        "git_diff_head_quiet": true,
+        "blur_csv_blob_ids": {
+          "results/blur_pilot/summary.csv": {
+            "committed": "c78789820121840446407428b05e24de7814549b",
+            "worktree_filtered": "c78789820121840446407428b05e24de7814549b"
+          },
+          "data/pilot/blur_manifest.csv": {
+            "committed": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+            "worktree_filtered": "ced97fac35a562dcff13a0f39979ef1d03af7d61"
+          }
+        }
+      },
+      "after_run": {
+        "method": "git ls-tree HEAD (committed blob) vs git hash-object --path (filter-aware worktree blob)",
+        "files_checked": 83,
+        "untracked_inputs": [],
+        "mismatched_inputs": [],
+        "git_diff_head_quiet": true,
+        "blur_csv_blob_ids": {
+          "results/blur_pilot/summary.csv": {
+            "committed": "c78789820121840446407428b05e24de7814549b",
+            "worktree_filtered": "c78789820121840446407428b05e24de7814549b"
+          },
+          "data/pilot/blur_manifest.csv": {
+            "committed": "ced97fac35a562dcff13a0f39979ef1d03af7d61",
+            "worktree_filtered": "ced97fac35a562dcff13a0f39979ef1d03af7d61"
+          }
+        }
+      }
+    },
+    "runtime_mutation_protection": {
+      "purpose": "raw working-tree bytes identical before and after this run (may legitimately contain CRLF under core.autocrlf=true)",
+      "algorithm": "sha256",
+      "unchanged": true,
+      "raw_sha256": {
+        "results/clean_analysis/uncertainty_metrics.csv": "29479f5d873ca501e298fd8b56f28fb94d545ecfd3bd0746a54d5f21cddf0cce",
+        "results/blur_pilot/summary.csv": "7c091e3775f5e7f20caa486f516e4b1e64f34a6f8e6187ae55eb45bebb5ef223",
+        "data/pilot/blur_manifest.csv": "46574c1a3539cb854bb74e01ce4cb495e33fd078d9cd2f9262db388aae1b132c",
+        "results/clean_pilot/2327964_17195070.json": "674d4a6c22c158cbfc44aa6c8a6d20474bd83db02d502d9d17a242ef0a806cbc",
+        "results/clean_pilot/2332903_06318632.json": "c0d8b6a6796436584e8deed0eac2c1bfa3a42dfcb7237a104590df5954795abd",
+        "results/clean_pilot/2334989_11156376.json": "9cea48637d116586d71f96823c116e17c7f2ead36d1a95f7cdd63480fa66bcc6",
+        "results/clean_pilot/2340293_01575935.json": "24ffeb9a998730daf20a9ac51290cda4830e336a77a3a50088ecf123212142a3",
+        "results/clean_pilot/2342823_12947933.json": "3b27159fae21ab4f92c28a204cbfaa94c508d38c218889ea3387232fc50c0084",
+        "results/clean_pilot/2349790_06838033.json": "52e6d1910b7857cbd5e8c0c624fb0d9fd8bb04dea88ab23995574a613ae68b8d",
+        "results/clean_pilot/2352009_05925312.json": "283cf9d7667c480e0461015b16213b2c80e66c2e52e618a954d741db4d8fc261",
+        "results/clean_pilot/2352191_13664499.json": "86ab598509e70538401e94f5f153d75f3218dd98309012bf1704c8cc211adc41",
+        "results/clean_pilot/2353402_0121906.json": "98b6605b6a6c882d2bfb7ccb87c8f5b2ac15fcc5c14da3cd1ff0888b9927e05a",
+        "results/clean_pilot/2353910_08771781.json": "794b36f46500753036227040863bea4304b69ed30b1822a381aa15d1358ce4ee",
+        "results/clean_pilot/2370567_16246462.json": "fea40e09a4d4dda37ade1c4497dce76823c3e7d43bb83017ddf87a7b3e594960",
+        "results/clean_pilot/2372563_14618469.json": "489f8fad309093d623c3121ddadf64c100d9d3037eed719f630a9850c4fca494",
+        "results/clean_pilot/2372873_0689015.json": "1f70818727ee423814471c03f87e882f104e51f43d4a759e24be24a321808b09",
+        "results/clean_pilot/2384946_19834121.json": "490008c0ca642541294c31354c4812f864531b4c604d9e6b17aacbeabfbe7a6f",
+        "results/clean_pilot/2385984_12278988.json": "b0a87b789c643b4a30450412d177b815dae2450c635adecc8d826693e332346c",
+        "results/clean_pilot/2400861_08223880.json": "cacd922f24fb84f28c3a08750b4fb7a83fa3acb8b5865ba12d0913152f3befc9",
+        "results/clean_pilot/2401001_14289605.json": "52791782373f0b185aaba25d90a65ec262694fa024eee381b215cb3817b05b3e",
+        "results/clean_pilot/2406719_07490126.json": "901618b39b8a77c1191d63b4aea73d00d6db55e4679f04ee47b375714305edb4",
+        "results/clean_pilot/2410522_05831963.json": "5e978963a626eabe37a595893873baf6a4fbd66e55c10a0b210804ca489c361a",
+        "results/clean_pilot/713470_141034863.json": "226d6876f17118dfdaba99841ff9f76d77c8f4958aa9caa8a10d1520055a3473",
+        "results/blur_pilot/mild/2327964_17195070.json": "4f6b275bf2f60417766c69487b51e3f376aac91fe1c00f3a784d32f980edfebc",
+        "results/blur_pilot/mild/2332903_06318632.json": "de363027d17df0efc28dd8d63c92a66268178520ce8a891bef2022b9ea660e95",
+        "results/blur_pilot/mild/2334989_11156376.json": "df942628cacc467125e3dd9e16b35b406d749e10a45d0c6e0e7a4fa24c232afd",
+        "results/blur_pilot/mild/2340293_01575935.json": "d4bfc883fe9f23987cc148f1d8e6cd18e7204a98158dad139d988c562fc45d70",
+        "results/blur_pilot/mild/2342823_12947933.json": "b1327f287cee6dbd5e581fb1f7adc1eff259497177397445234444cbff1e32b9",
+        "results/blur_pilot/mild/2349790_06838033.json": "1c638c6d57bab8bd8463943c0318cb34916673cc655459c8f0f1a4b8d74482ed",
+        "results/blur_pilot/mild/2352009_05925312.json": "2aa29cc75f2b36787dd6daa65d3c4eba9fdbb6799bdfba794dd96f38134ac6ea",
+        "results/blur_pilot/mild/2352191_13664499.json": "9f65136eafb91ce9640cd892058100b1c128e9db0ff00e448e75e07e2c4b5e9a",
+        "results/blur_pilot/mild/2353402_0121906.json": "5d0b5d62f79d88d9a2c68387aadce897d8e32ca8b49104763d1eef0c0de52ed2",
+        "results/blur_pilot/mild/2353910_08771781.json": "b8d17a6dfb9b93ab1aebd4f1acbda1d4e4731781e7b92fd838afc3b321fe5f8f",
+        "results/blur_pilot/mild/2370567_16246462.json": "51885ed3d2f5e793d362be2614e5b9d74993538bc9ff6b2953e4b1d461841ebe",
+        "results/blur_pilot/mild/2372563_14618469.json": "1f68855de3142728a9678151cbe38e2711441583505231ada1a36866dc6b68e4",
+        "results/blur_pilot/mild/2372873_0689015.json": "f7ea54592ef00acf7b6f9fe0f118957cab36ffdc81a8fd0d9afa2915460349ca",
+        "results/blur_pilot/mild/2384946_19834121.json": "a768a4c20098f515938640e2f869cc820ce3cd41c65ea6a12d62ab9c900098fc",
+        "results/blur_pilot/mild/2385984_12278988.json": "11f3c2b9c6de201e2366c9e842d27fa6f6c9d28269b72d20d40777f25315847d",
+        "results/blur_pilot/mild/2400861_08223880.json": "06ef59330b11a3ba9a8c314e73bfaeb3b5ac148c9d2507d930e887596bf04f68",
+        "results/blur_pilot/mild/2401001_14289605.json": "117b430ed1962102cc9c847629dce4bbce167af677335aa54de75fcec50b60cf",
+        "results/blur_pilot/mild/2406719_07490126.json": "419de203b4f770134d2677c9119bc8f2473091f7bb74d19ddf1191615b587bcc",
+        "results/blur_pilot/mild/2410522_05831963.json": "7002490df4eb8a969ae48a15f156e3af09106301307b5fead3d7ab4deffc1c05",
+        "results/blur_pilot/mild/713470_141034863.json": "f8eb3502431cde161337e89b877cf05d52dcca36817af49ae5a567f761b0f238",
+        "results/blur_pilot/medium/2327964_17195070.json": "85e546222c599c1c4faa24723557519c8497fec410aaa4e848253ede997397c0",
+        "results/blur_pilot/medium/2332903_06318632.json": "dbbd649df6c8965e109dc0f6151cd01f46fbd0a346756c81476b5fd9383a4f0a",
+        "results/blur_pilot/medium/2334989_11156376.json": "a672a82f771c6bd2fdd650f867b445888b07cf175e05e602418487bf4227c709",
+        "results/blur_pilot/medium/2340293_01575935.json": "da3a6e84929a920f95a0a544a99cafedb456fd1ae189d2f4ed25aed8bd16318c",
+        "results/blur_pilot/medium/2342823_12947933.json": "716ab023fd42d36278dc2a03a3babe1f6e25d42fd6be61e336cf97e3f2714072",
+        "results/blur_pilot/medium/2349790_06838033.json": "31d90957cca3296d018069a9c91cbb9d247e244e818f43c6b07883244a275ad4",
+        "results/blur_pilot/medium/2352009_05925312.json": "2c0dd1655302801360ded3c6dfbd52f9c31c9fb401ea21af99dde21b35fd00da",
+        "results/blur_pilot/medium/2352191_13664499.json": "4e482b1d04d16605082635cbdba641f0127599c615571ac49083a14ac20774ee",
+        "results/blur_pilot/medium/2353402_0121906.json": "68b7736c1c826300eda4f2b0b5dc1fc90fde512e9bc378747a89555c262870d7",
+        "results/blur_pilot/medium/2353910_08771781.json": "a26c82e8d2fb06842aae6d0e9f2bc9171e4b0e61a9d2bbb1af011ea7260e00c0",
+        "results/blur_pilot/medium/2370567_16246462.json": "8148a08abbb6d62c4d98985ff3ad08b49f2d1c4e41ae924fe1bde9bd1ded7acf",
+        "results/blur_pilot/medium/2372563_14618469.json": "b3518d6dbea2f367fcc313416494db4704125a455c7304aec1799437fe6dba99",
+        "results/blur_pilot/medium/2372873_0689015.json": "ed4d113b1d003f2c8e3ed7af37758738958abc1c31bddbb8acdd4e0f3c5e43a2",
+        "results/blur_pilot/medium/2384946_19834121.json": "bb113f461799f4d58099cf937ee7ff2f856137dd7aef79c418404f82ede36694",
+        "results/blur_pilot/medium/2385984_12278988.json": "2f3be17ad58af927b680ed66d76495a25240039cf3e6d328bbb773418e1a70f1",
+        "results/blur_pilot/medium/2400861_08223880.json": "dcdb0277160323d9833724bc3c6c28b3c97b9c06ad91ab86ab21daf4c2e4849e",
+        "results/blur_pilot/medium/2401001_14289605.json": "000bbc115704f5ce2bdfe27a2ee62d73deef6464e50684aa79b03da484cc9d8f",
+        "results/blur_pilot/medium/2406719_07490126.json": "ac080d5ae832f667db2fee3610ff171e3ac5fb3eea4897f567ea2a6289850600",
+        "results/blur_pilot/medium/2410522_05831963.json": "fd754cb5956ed54dc2039a10a2fe142d1730fc804fa4b0cde33ff8c1ab0dc208",
+        "results/blur_pilot/medium/713470_141034863.json": "f31f0afa6b687c6347ac1c25ffc4189c9a40b83617fdad6b70cc358a5764b193",
+        "results/blur_pilot/severe/2327964_17195070.json": "941935ad60bd6d4ddc251c94b256fb32e6af8b16f5f8ba4d922617b6b4b0e8d4",
+        "results/blur_pilot/severe/2332903_06318632.json": "4ca736522fcbf8246db343fcee96dbca7bf766ca13fbb8c13dbadcc9db46da5e",
+        "results/blur_pilot/severe/2334989_11156376.json": "c3ad8cd1844741d03a9be96d99dff11cdfddbeb4c354a95d3251cbd0f1cb074c",
+        "results/blur_pilot/severe/2340293_01575935.json": "147d12a98490d45968b6ccabdcde5387744f2ac6359b3824a5c30e4fad5ec23c",
+        "results/blur_pilot/severe/2342823_12947933.json": "3efc2ae1a4cfde13bf88cbc3cdc27c41f7ceb5d057b368f541a369ade7610b0b",
+        "results/blur_pilot/severe/2349790_06838033.json": "1a5908b7b32db5bba33ef27cdeb35884aa0fe5812399a81edce5ded9d5bf2b6c",
+        "results/blur_pilot/severe/2352009_05925312.json": "78d539d6eb9ca4c252cf4756231a8c789c874ba8615fa6f7964d2eebf0d5cf98",
+        "results/blur_pilot/severe/2352191_13664499.json": "18477d5065c38417ea3fb48acb126e0c4d142ae84f9f19791b61f0be5565deca",
+        "results/blur_pilot/severe/2353402_0121906.json": "37b574d8f1c9238f487c6592219692ddcd27a00c9db67bce11457d40b7b6ff58",
+        "results/blur_pilot/severe/2353910_08771781.json": "c6c91d1eab44c5274a543cdc27cfa6242e2dbfbf34a798b5ed1b609e2bf68882",
+        "results/blur_pilot/severe/2370567_16246462.json": "116af9f1291c785b4396b4517329c0aeda3c6a7eebe13ae6d386126486cf8ffc",
+        "results/blur_pilot/severe/2372563_14618469.json": "777d45a7d3b5d01d1b1a3f4a7c897b419cf87acb4b9685f412946edda24c0b62",
+        "results/blur_pilot/severe/2372873_0689015.json": "f3d2ba2d766c0b22844b9edd99c8e97f2830db177a26901cebd22bc7139aead0",
+        "results/blur_pilot/severe/2384946_19834121.json": "54a7d1e1d8f807485601540e9030daa0d82ec4f09a79c6d091ae48096c8ff37e",
+        "results/blur_pilot/severe/2385984_12278988.json": "cb414dbb66275a1823dd9a5a2976473a702167da7e78e3f4f83a68f0730cf49a",
+        "results/blur_pilot/severe/2400861_08223880.json": "e593edae02d166a26877218c234a5dc10fbec95e61f49f339b05fc36ae8f106d",
+        "results/blur_pilot/severe/2401001_14289605.json": "f3d5d0902a2b81a124b0daa670dbb5edc4637268ecdac0caf3eebae881c6a3a4",
+        "results/blur_pilot/severe/2406719_07490126.json": "8f5c44f3d1a9af940e8a3ca50addc7f260bf40e0a977c94aeeae042ad1122f30",
+        "results/blur_pilot/severe/2410522_05831963.json": "327b14f76a378e6cc4e9ce3a59455269de603bb674c25636a0bccf56a6c12e11",
+        "results/blur_pilot/severe/713470_141034863.json": "7141ae241123d026803722829f26691b5c287c91e40bb9c4c8e3d9f28549af29"
+      }
+    }
+  }
+}
