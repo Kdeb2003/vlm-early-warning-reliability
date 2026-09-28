@@ -1,0 +1,52 @@
+{
+  "preflight": "qwen2_5_vl_7b 260-condition plan (CPU/read-only; no model weights loaded)",
+  "timestamp": "2026-09-28T11:31:28.893221+00:00",
+  "hostname": "alex1.nhr.fau.de",
+  "git_head": "c4660f19e8b233885539ca36fe6bdcc7be9d2ce8",
+  "git_branch": "kushal-7b-inference",
+  "git_tracked_modifications": "",
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "config": "configs/qwen2_5_vl_7b.yaml",
+  "config_matches_3b_except_model_id_and_revision": true,
+  "clean_manifest": "/home/hpc/v123be/v123be30/vlm-ewr-pilot20/data/manifest.csv",
+  "clean_image_dir": "/home/hpc/v123be/v123be30/vlm-ewr-pilot20/data",
+  "output_dir": "results/qwen2_5_vl_7b",
+  "total_conditions": 260,
+  "family_counts": {
+    "clean": 20,
+    "blur": 60,
+    "dark": 60,
+    "noise": 60,
+    "jpeg": 60
+  },
+  "severity_counts": {
+    "blur/medium": 20,
+    "blur/mild": 20,
+    "blur/severe": 20,
+    "clean/clean": 20,
+    "dark/medium": 20,
+    "dark/mild": 20,
+    "dark/severe": 20,
+    "jpeg/medium": 20,
+    "jpeg/mild": 20,
+    "jpeg/severe": 20,
+    "noise/medium": 20,
+    "noise/mild": 20,
+    "noise/severe": 20
+  },
+  "checks_passed": [
+    "clean manifest: 20 rows, image_ids equal the frozen list in frozen order",
+    "clean images: 20 JPEGs exist; sha256 == jpeg_manifest source_sha256",
+    "blur: frozen 3B manifest validation passed; 60 images sha256-verified against data/pilot/checksums/blur_png_sha256.txt; question/ground truth aligned with clean manifest",
+    "dark: frozen 3B manifest validation passed; 60 images sha256-verified against data/pilot/checksums/dark_png_sha256.txt; question/ground truth aligned with clean manifest",
+    "noise: frozen 3B manifest validation passed; 60 images sha256-verified against data/pilot/checksums/noise_png_sha256.txt; question/ground truth aligned with clean manifest",
+    "jpeg: frozen 3B manifest validation passed; 60 images sha256-verified against manifest output_sha256; question/ground truth aligned with clean manifest",
+    "plan: 260 unique condition keys == expected set; 20 per family/severity; unique output paths"
+  ],
+  "ordering": "clean (frozen clean-manifest order), then blur, dark, noise, jpeg; each family in committed manifest row order",
+  "first_condition": "clean/clean/2401001_14289605",
+  "last_condition": "jpeg/severe/713470_141034863",
+  "plan_sha256": "8f2f5e25a0a9027594c1f6621a29ff2a873a49db7b3dd2d2f8857995d249dd69",
+  "existing_final_results": 0
+}
