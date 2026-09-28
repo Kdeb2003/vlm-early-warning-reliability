@@ -1,0 +1,68 @@
+### Starting TaskPrologue of job 4311309 on a0122 at Thu Sep 24 11:04:59 CEST 2026
+Running on cores 80-95 with governor schedutil
+Thu Sep 24 11:04:59 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:A1:00.0 Off |                  Off |
+|  0%   33C    P8             21W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+================================================================
+Gaussian-noise SMOKE TEST (1 condition)
+Slurm Job ID: 4311309
+Node: a0122
+Start (UTC): 2026-09-24T09:05:00Z
+================================================================
+Git HEAD: 5c14c5b
+
+=== CUDA check ===
+cuda_available True
+gpu NVIDIA A40
+
+=== SMOKE TEST (1 condition: image_id=2353402, severity=mild) ===
+mild	2353402	0121906	Train
+Smoke test complete: processed 1 condition (image_id=2353402, severity=mild). summary.csv was NOT written or overwritten in smoke-test mode.
+Smoke test process exit code: 0
+
+================================================================
+SMOKE TEST COMPLETE. End (UTC): 2026-09-24T09:07:02Z
+No commit or push was performed by this job.
+================================================================
+=== JOB_STATISTICS ===
+=== current date     : Thu Sep 24 11:07:02 CEST 2026
+= Job-ID             : 4311309 on alex
+= Job-Name           : noise_smoke
+= Job-Command        : /home/hpc/v123be/v123be30/vlm-ewr-repo/noise_smoke.sbatch
+= Initial workdir    : /home/hpc/v123be/v123be30/vlm-ewr-repo
+= Queue/Partition    : a40
+= Slurm account      : v123be with QOS=normal
+= Requested resources:  for 00:30:00
+= Elapsed runtime    : 00:02:09
+= Total RAM usage    : 9.8 GiB of assigned  GiB (%)
+= Node list          : a0122
+= Subm/Elig/Start/End: 2026-09-24T11:04:51 / 2026-09-24T11:04:51 / 2026-09-24T11:04:53 / 2026-09-24T11:07:02
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              67.7G   104.9G   209.7G        N/A      91K     500K   1,000K        N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+    /home/atuin             8.0G     0.0K     0.0K        N/A      53K                          N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A40, 00000000:A1:00.0, 2490703, 1 %, 0 %, 7578 MiB, 26951 ms

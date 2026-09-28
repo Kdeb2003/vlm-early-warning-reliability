@@ -1,0 +1,128 @@
+### Starting TaskPrologue of job 4290488 on a0224 at Tue Sep 22 12:27:30 CEST 2026
+Running on cores 16-31 with governor schedutil
+Tue Sep 22 12:27:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:25:00.0 Off |                  Off |
+|  0%   40C    P0             60W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+================================================================
+Gaussian-blur pilot batch job
+Slurm Job ID: 4290488
+Node: a0224
+Start (UTC): 2026-09-22T10:27:30Z
+================================================================
+Git HEAD: 450a0fb17e0df232451ddd07eef5524ac3c66ff8
+
+=== PHASE A: SMOKE TEST ===
+Command: python scripts/run_blur_pilot.py --image-id 2353402 --severity mild
+mild	2353402	0121906	Train
+Smoke test complete: processed 1 condition (image_id=2353402, severity=mild). summary.csv was NOT written or overwritten in smoke-test mode.
+Smoke test process exit code: 0
+
+=== PHASE A: STRUCTURAL VALIDATION ===
+SMOKE VALIDATION: PASS
+  generated_answer = 'Train'
+  mean_generated_token_probability = 0.8041099309921265
+  min_generated_token_probability = 0.8041099309921265
+  mean_predictive_entropy = 0.8233585357666016
+  max_predictive_entropy = 0.8233585357666016
+  mean_token_nll = 0.2180192890601679
+  num_non_special_answer_tokens = 1
+
+=== PHASE A -> PHASE B transition: preserving smoke JSON ===
+Backed up smoke JSON to /home/hpc/v123be/v123be30/vlm-ewr-repo/results/blur_smoke_backup/smoke_2353402_0121906_job4290488.json
+Cleared /home/hpc/v123be/v123be30/vlm-ewr-repo/results/blur_pilot so the full run starts from a clean state.
+
+=== PHASE B: FULL RUN (60 conditions) ===
+Command: python scripts/run_blur_pilot.py
+mild	2401001	14289605	yes
+medium	2401001	14289605	no
+severe	2401001	14289605	no
+mild	2327964	17195070	leaves
+medium	2327964	17195070	leaves
+severe	2327964	17195070	leaves
+mild	2334989	11156376	skiing
+medium	2334989	11156376	skiing
+severe	2334989	11156376	Skiing
+mild	2406719	07490126	no
+medium	2406719	07490126	no
+severe	2406719	07490126	No
+mild	2372563	14618469	yes
+medium	2372563	14618469	no
+severe	2372563	14618469	no
+mild	2372873	0689015	tongs
+medium	2372873	0689015	Tongs
+severe	2372873	0689015	Grill
+mild	2340293	01575935	sidewalk
+medium	2340293	01575935	sidewalk
+severe	2340293	01575935	ground
+mild	2332903	06318632	white
+medium	2332903	06318632	Black
+severe	2332903	06318632	Blue
+mild	2384946	19834121	girl
+medium	2384946	19834121	Woman
+severe	2384946	19834121	Woman
+mild	2349790	06838033	Airport
+medium	2349790	06838033	Airport
+severe	2349790	06838033	Airport
+mild	2370567	16246462	yes
+medium	2370567	16246462	yes
+severe	2370567	16246462	No
+mild	2400861	08223880	wood
+medium	2400861	08223880	wood
+severe	2400861	08223880	wood
+mild	2352191	13664499	restaurant
+medium	2352191	13664499	Restaurant
+severe	2352191	13664499	Restaurant
+mild	2353910	08771781	Yes
+medium	2353910	08771781	Yes
+severe	2353910	08771781	Yes
+mild	2352009	05925312	fire hydrant
+medium	2352009	05925312	fire hydrant
+severe	2352009	05925312	fire hydrant
+mild	2385984	12278988	plant
+Full run process exit code: 1
+FATAL: full run exited non-zero (1).
+=== JOB_STATISTICS ===
+=== current date     : Tue Sep 22 12:29:57 CEST 2026
+= Job-ID             : 4290488 on alex
+= Job-Name           : blur_pilot
+= Job-Command        : /home/hpc/v123be/v123be30/vlm-ewr-repo/blur_pilot_job.sbatch
+= Initial workdir    : /home/hpc/v123be/v123be30/vlm-ewr-repo
+= Queue/Partition    : a40
+= Slurm account      : v123be with QOS=normal
+= Requested resources:  for 01:00:00
+= Elapsed runtime    : 00:02:30
+= Total RAM usage    : 9.9 GiB of assigned  GiB (%)
+= Node list          : a0224
+= Subm/Elig/Start/End: 2026-09-22T12:24:54 / 2026-09-22T12:24:54 / 2026-09-22T12:27:27 / 2026-09-22T12:29:57
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              67.4G   104.9G   209.7G        N/A      90K     500K   1,000K        N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+    /home/atuin             8.0G     0.0K     0.0K        N/A      53K                          N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A40, 00000000:25:00.0, 457997, 0 %, 0 %, 310 MiB, 59998 ms
+NVIDIA A40, 00000000:25:00.0, 458479, 11 %, 0 %, 3168 MiB, 265066 ms
+NVIDIA A40, 00000000:25:00.0, 461434, 1 %, 0 %, 7578 MiB, 25469 ms
+NVIDIA A40, 00000000:25:00.0, 462335, 27 %, 16 %, 7604 MiB, 15718 ms

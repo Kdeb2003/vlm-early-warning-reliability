@@ -1,0 +1,141 @@
+### Starting TaskPrologue of job 4298900 on a0426 at Wed Sep 23 08:30:06 CEST 2026
+Running on cores 0-15 with governor schedutil
+Wed Sep 23 08:30:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:01:00.0 Off |                  Off |
+|  0%   38C    P0             57W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+================================================================
+Gaussian-blur FULL 60-condition pilot batch job
+Slurm Job ID: 4298900
+Node: a0426
+Start (UTC): 2026-09-23T06:30:06Z
+================================================================
+Git HEAD: c684937585e596a73d3f0710be2475c739ce1e21
+
+=== FULL RUN (60 conditions) ===
+Command: python scripts/run_blur_pilot.py
+mild	2401001	14289605	yes
+medium	2401001	14289605	no
+severe	2401001	14289605	no
+mild	2327964	17195070	leaves
+medium	2327964	17195070	leaves
+severe	2327964	17195070	leaves
+mild	2334989	11156376	skiing
+medium	2334989	11156376	skiing
+severe	2334989	11156376	Skiing
+mild	2406719	07490126	no
+medium	2406719	07490126	no
+severe	2406719	07490126	No
+mild	2372563	14618469	yes
+medium	2372563	14618469	no
+severe	2372563	14618469	no
+mild	2372873	0689015	tongs
+medium	2372873	0689015	Tongs
+severe	2372873	0689015	Grill
+mild	2340293	01575935	sidewalk
+medium	2340293	01575935	sidewalk
+severe	2340293	01575935	ground
+mild	2332903	06318632	white
+medium	2332903	06318632	Black
+severe	2332903	06318632	Blue
+mild	2384946	19834121	girl
+medium	2384946	19834121	Woman
+severe	2384946	19834121	Woman
+mild	2349790	06838033	Airport
+medium	2349790	06838033	Airport
+severe	2349790	06838033	Airport
+mild	2370567	16246462	yes
+medium	2370567	16246462	yes
+severe	2370567	16246462	No
+mild	2400861	08223880	wood
+medium	2400861	08223880	wood
+severe	2400861	08223880	wood
+mild	2352191	13664499	restaurant
+medium	2352191	13664499	Restaurant
+severe	2352191	13664499	Restaurant
+mild	2353910	08771781	Yes
+medium	2353910	08771781	Yes
+severe	2353910	08771781	Yes
+mild	2352009	05925312	fire hydrant
+medium	2352009	05925312	fire hydrant
+severe	2352009	05925312	fire hydrant
+mild	2385984	12278988	plant
+medium	2385984	12278988	Succulent plant
+severe	2385984	12278988	Cactus
+mild	2410522	05831963	boy
+medium	2410522	05831963	Boy
+severe	2410522	05831963	Child
+mild	2342823	12947933	No
+medium	2342823	12947933	No
+severe	2342823	12947933	No
+mild	2353402	0121906	Train
+medium	2353402	0121906	Train
+severe	2353402	0121906	Tractor
+mild	713470	141034863	Water.
+medium	713470	141034863	Water
+severe	713470	141034863	Water
+Full run process exit code: 0
+
+=== FINAL VALIDATION ===
+DIAG total_json=60 mild=20 medium=20 severe=20
+DIAG summary_rows=60
+DIAG missing_count=0 duplicate_count=0
+FULL RUN VALIDATION: PASS
+
+=== repo/workspace safety checks ===
+results/clean_pilot and results/clean_analysis: unchanged (git status clean).
+Tracked working tree: clean (no modifications to tracked files).
+Untracked paths present (expected: results/blur_pilot/ new, plus pre-existing archives/logs -- none committed by this job):
+?? blur_pilot_full_run.sbatch
+?? blur_pilot_job.sbatch
+?? results/blur_pilot/
+?? results/blur_pilot_FAILED_4290488/
+?? results/blur_pilot_regression_test_2385984_medium/
+?? results/blur_smoke_backup/
+?? slurm_logs/
+
+================================================================
+ALL PHASES COMPLETE. End (UTC): 2026-09-23T06:31:19Z
+No commit or push was performed by this job.
+================================================================
+=== JOB_STATISTICS ===
+=== current date     : Wed Sep 23 08:31:19 CEST 2026
+= Job-ID             : 4298900 on alex
+= Job-Name           : blur_full
+= Job-Command        : /home/hpc/v123be/v123be30/vlm-ewr-repo/blur_pilot_full_run.sbatch
+= Initial workdir    : /home/hpc/v123be/v123be30/vlm-ewr-repo
+= Queue/Partition    : a40
+= Slurm account      : v123be with QOS=normal
+= Requested resources:  for 01:00:00
+= Elapsed runtime    : 00:01:18
+= Total RAM usage    : 9.8 GiB of assigned  GiB (%)
+= Node list          : a0426
+= Subm/Elig/Start/End: 2026-09-23T08:29:58 / 2026-09-23T08:29:58 / 2026-09-23T08:30:01 / 2026-09-23T08:31:19
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              67.4G   104.9G   209.7G        N/A      90K     500K   1,000K        N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+    /home/atuin             8.0G     0.0K     0.0K        N/A      53K                          N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A40, 00000000:01:00.0, 682603, 14 %, 8 %, 7836 MiB, 41113 ms

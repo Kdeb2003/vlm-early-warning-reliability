@@ -1,0 +1,127 @@
+### Starting TaskPrologue of job 4311405 on a0429 at Thu Sep 24 11:20:23 CEST 2026
+Running on cores 0-15 with governor schedutil
+Thu Sep 24 11:20:23 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:41:00.0 Off |                  Off |
+|  0%   36C    P8             31W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+================================================================
+Gaussian-noise FULL 60-condition pilot batch job
+Slurm Job ID: 4311405
+Node: a0429
+Start (UTC): 2026-09-24T09:20:23Z
+================================================================
+Git HEAD: 911ae49
+
+=== CUDA check ===
+cuda_available True
+gpu NVIDIA A40
+
+=== FULL RUN (60 conditions) ===
+Command: python scripts/run_noise_pilot.py --manifest data/pilot/noise_manifest.csv --output-dir results/noise_pilot
+mild	2401001	14289605	yes
+medium	2401001	14289605	yes
+severe	2401001	14289605	yes
+mild	2327964	17195070	leaves
+medium	2327964	17195070	leaves
+severe	2327964	17195070	leaves
+mild	2334989	11156376	skiing
+medium	2334989	11156376	skiing
+severe	2334989	11156376	skiing
+mild	2406719	07490126	no
+medium	2406719	07490126	no
+severe	2406719	07490126	no
+mild	2372563	14618469	yes
+medium	2372563	14618469	yes
+severe	2372563	14618469	no
+mild	2372873	0689015	tongs
+medium	2372873	0689015	tongs
+severe	2372873	0689015	tongs
+mild	2340293	01575935	path
+medium	2340293	01575935	road
+severe	2340293	01575935	beach
+mild	2332903	06318632	white
+medium	2332903	06318632	white
+severe	2332903	06318632	white
+mild	2384946	19834121	woman
+medium	2384946	19834121	woman
+severe	2384946	19834121	Woman
+mild	2349790	06838033	Airport
+medium	2349790	06838033	Airport
+severe	2349790	06838033	Airport
+mild	2370567	16246462	yes
+medium	2370567	16246462	yes
+severe	2370567	16246462	yes
+mild	2400861	08223880	wood
+medium	2400861	08223880	wood
+severe	2400861	08223880	wood
+mild	2352191	13664499	restaurant
+medium	2352191	13664499	restaurant
+severe	2352191	13664499	restaurant
+mild	2353910	08771781	yes
+medium	2353910	08771781	yes
+severe	2353910	08771781	yes
+mild	2352009	05925312	fire hydrant
+medium	2352009	05925312	fire hydrant
+severe	2352009	05925312	fire hydrant
+mild	2385984	12278988	plant
+medium	2385984	12278988	plant
+severe	2385984	12278988	plant
+mild	2410522	05831963	boy
+medium	2410522	05831963	boy
+severe	2410522	05831963	child
+mild	2342823	12947933	no
+medium	2342823	12947933	no
+severe	2342823	12947933	no
+mild	2353402	0121906	Train
+medium	2353402	0121906	train
+severe	2353402	0121906	train
+mild	713470	141034863	Water
+medium	713470	141034863	Water
+severe	713470	141034863	Water
+Full run process exit code: 0
+
+================================================================
+RUN COMPLETE. End (UTC): 2026-09-24T09:21:53Z
+No commit or push was performed by this job.
+================================================================
+=== JOB_STATISTICS ===
+=== current date     : Thu Sep 24 11:21:53 CEST 2026
+= Job-ID             : 4311405 on alex
+= Job-Name           : noise_full
+= Job-Command        : /home/hpc/v123be/v123be30/vlm-ewr-repo/noise_pilot_full_run.sbatch
+= Initial workdir    : /home/hpc/v123be/v123be30/vlm-ewr-repo
+= Queue/Partition    : a40
+= Slurm account      : v123be with QOS=normal
+= Requested resources:  for 01:00:00
+= Elapsed runtime    : 00:01:36
+= Total RAM usage    : 8.8 GiB of assigned  GiB (%)
+= Node list          : a0429
+= Subm/Elig/Start/End: 2026-09-24T11:20:06 / 2026-09-24T11:20:06 / 2026-09-24T11:20:17 / 2026-09-24T11:21:53
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              67.7G   104.9G   209.7G        N/A      91K     500K   1,000K        N/A    
+    /home/atuin             8.0G     0.0K     0.0K        N/A      53K                          N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A40, 00000000:41:00.0, 388377, 14 %, 8 %, 7836 MiB, 40335 ms
