@@ -1,0 +1,132 @@
+{
+  "image_id": "2327964",
+  "question_id": "17195070",
+  "question": "What is on the tree that is behind the elephant?",
+  "ground_truth": "leaves",
+  "corruption": "gaussian_noise",
+  "severity": "medium",
+  "noise_mean": 0.0,
+  "noise_std": 25.0,
+  "noise_seed": "20260924,2327964",
+  "image_path": "data/pilot/corruptions/noise/medium/2327964.png",
+  "generated_answer": "Leaves.",
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "dtype": "bfloat16",
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 16,
+  "entropy_log_base": "natural",
+  "entropy_unit": "nats",
+  "generated_token_ids": [
+    2304,
+    4693,
+    13,
+    151645
+  ],
+  "per_step": [
+    {
+      "step_index": 0,
+      "token_id": 2304,
+      "token_string": "Le",
+      "is_special_token": false,
+      "generated_token_probability": 0.8305014967918396,
+      "predictive_entropy": 0.6216124296188354
+    },
+    {
+      "step_index": 1,
+      "token_id": 4693,
+      "token_string": "aves",
+      "is_special_token": false,
+      "generated_token_probability": 0.9999984502792358,
+      "predictive_entropy": 2.7985131964669563e-05
+    },
+    {
+      "step_index": 2,
+      "token_id": 13,
+      "token_string": ".",
+      "is_special_token": false,
+      "generated_token_probability": 0.6766952276229858,
+      "predictive_entropy": 0.6543090343475342
+    },
+    {
+      "step_index": 3,
+      "token_id": 151645,
+      "token_string": "<|im_end|>",
+      "is_special_token": true,
+      "generated_token_probability": 0.9999985694885254,
+      "predictive_entropy": 2.8432594262994826e-05
+    }
+  ],
+  "excluded_special_token_steps": [
+    3
+  ],
+  "mean_generated_token_probability": 0.8357317248980204,
+  "min_generated_token_probability": 0.6766952276229858,
+  "mean_predictive_entropy": 0.4253164830327781,
+  "max_predictive_entropy": 0.6543090343475342,
+  "mean_token_nll": 0.19208712852325072,
+  "num_generated_steps": 4,
+  "num_non_special_answer_tokens": 3,
+  "timestamp": "2026-09-28T11:51:53.091101+00:00",
+  "result_schema_version": "qwen2_5_vl_7b_v1",
+  "condition_index": 144,
+  "condition_key": "noise/medium/2327964_17195070",
+  "condition_type": "corrupted",
+  "corruption_family": "noise",
+  "condition_severity": "medium",
+  "corruption_parameters": {
+    "noise_mean": 0.0,
+    "noise_std": 25.0,
+    "noise_seed": "20260924,2327964"
+  },
+  "input_image_path": "data/pilot/corruptions/noise/medium/2327964.png",
+  "image_sha256": "2416e2898d904d2613367378eb48c9724b00dd5af75e60f6142b89614eacaeda",
+  "normalized_generated_answer": "leaves",
+  "normalized_ground_truth": "leaves",
+  "is_correct": true,
+  "normalization": [
+    "lowercase",
+    "strip leading/trailing whitespace",
+    "delete string.punctuation",
+    "collapse internal whitespace runs to one space",
+    "exact normalized-string comparison"
+  ],
+  "generation_kwargs": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 16,
+    "return_dict_in_generate": true,
+    "output_scores": true,
+    "output_logits": true
+  },
+  "checkpoint_generation_config": {
+    "do_sample": true,
+    "temperature": 1e-06,
+    "repetition_penalty": 1.05,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "transformers_version": "5.17.0"
+  },
+  "greedy_validation": "generated token id == argmax(processed outputs.scores) at every generated step, including special/EOS steps (enforced by run_clean_pilot.process_sample; any mismatch stops the run)",
+  "prompt_template": "Answer the following question with only a short answer.\nDo not provide an explanation.\n\nQuestion: {question}\n",
+  "run_provenance": {
+    "slurm_job_id": "4395167",
+    "node": "a1623",
+    "git_head": "47088dcf7b6bdc704767c4164200b6edfaac886e",
+    "git_branch": "kushal-7b-inference",
+    "python_executable": "/home/hpc/v123be/v123be30/venvs/vlm-ewr/bin/python",
+    "python_version": "3.12.0",
+    "torch_version": "2.14.0+cu130",
+    "transformers_version": "5.17.0",
+    "hf_hub_cache": "/home/atuin/v123be/v123be30/hf_cache_vlm_7b/hub",
+    "snapshot_path": "/home/atuin/v123be/v123be30/hf_cache_vlm_7b/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "runner": "scripts/run_qwen2_5_vl_7b.py",
+    "gpu_name": "NVIDIA A40",
+    "model_param_dtype": "torch.bfloat16"
+  }
+}

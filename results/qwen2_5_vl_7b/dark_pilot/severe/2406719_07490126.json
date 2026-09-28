@@ -1,0 +1,110 @@
+{
+  "image_id": "2406719",
+  "question_id": "07490126",
+  "question": "Is this cat on a bench?",
+  "ground_truth": "no",
+  "corruption": "brightness_reduction",
+  "severity": "severe",
+  "brightness_factor": 0.25,
+  "image_path": "data/pilot/corruptions/dark/severe/2406719.png",
+  "generated_answer": "No",
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "dtype": "bfloat16",
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 16,
+  "entropy_log_base": "natural",
+  "entropy_unit": "nats",
+  "generated_token_ids": [
+    2753,
+    151645
+  ],
+  "per_step": [
+    {
+      "step_index": 0,
+      "token_id": 2753,
+      "token_string": "No",
+      "is_special_token": false,
+      "generated_token_probability": 0.9996418952941895,
+      "predictive_entropy": 0.003319594543427229
+    },
+    {
+      "step_index": 1,
+      "token_id": 151645,
+      "token_string": "<|im_end|>",
+      "is_special_token": true,
+      "generated_token_probability": 0.9668088555335999,
+      "predictive_entropy": 0.14656734466552734
+    }
+  ],
+  "excluded_special_token_steps": [
+    1
+  ],
+  "mean_generated_token_probability": 0.9996418952941895,
+  "min_generated_token_probability": 0.9996418952941895,
+  "mean_predictive_entropy": 0.003319594543427229,
+  "max_predictive_entropy": 0.003319594543427229,
+  "mean_token_nll": 0.000358168840612482,
+  "num_generated_steps": 2,
+  "num_non_special_answer_tokens": 1,
+  "timestamp": "2026-09-28T11:51:36.881823+00:00",
+  "result_schema_version": "qwen2_5_vl_7b_v1",
+  "condition_index": 91,
+  "condition_key": "dark/severe/2406719_07490126",
+  "condition_type": "corrupted",
+  "corruption_family": "dark",
+  "condition_severity": "severe",
+  "corruption_parameters": {
+    "brightness_factor": 0.25
+  },
+  "input_image_path": "data/pilot/corruptions/dark/severe/2406719.png",
+  "image_sha256": "ceb7fa1e6a5eb5474cec3bc6a0f0cd5771fc92ee539d5f0bd8da3b191974d8b2",
+  "normalized_generated_answer": "no",
+  "normalized_ground_truth": "no",
+  "is_correct": true,
+  "normalization": [
+    "lowercase",
+    "strip leading/trailing whitespace",
+    "delete string.punctuation",
+    "collapse internal whitespace runs to one space",
+    "exact normalized-string comparison"
+  ],
+  "generation_kwargs": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 16,
+    "return_dict_in_generate": true,
+    "output_scores": true,
+    "output_logits": true
+  },
+  "checkpoint_generation_config": {
+    "do_sample": true,
+    "temperature": 1e-06,
+    "repetition_penalty": 1.05,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "transformers_version": "5.17.0"
+  },
+  "greedy_validation": "generated token id == argmax(processed outputs.scores) at every generated step, including special/EOS steps (enforced by run_clean_pilot.process_sample; any mismatch stops the run)",
+  "prompt_template": "Answer the following question with only a short answer.\nDo not provide an explanation.\n\nQuestion: {question}\n",
+  "run_provenance": {
+    "slurm_job_id": "4395167",
+    "node": "a1623",
+    "git_head": "47088dcf7b6bdc704767c4164200b6edfaac886e",
+    "git_branch": "kushal-7b-inference",
+    "python_executable": "/home/hpc/v123be/v123be30/venvs/vlm-ewr/bin/python",
+    "python_version": "3.12.0",
+    "torch_version": "2.14.0+cu130",
+    "transformers_version": "5.17.0",
+    "hf_hub_cache": "/home/atuin/v123be/v123be30/hf_cache_vlm_7b/hub",
+    "snapshot_path": "/home/atuin/v123be/v123be30/hf_cache_vlm_7b/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "runner": "scripts/run_qwen2_5_vl_7b.py",
+    "gpu_name": "NVIDIA A40",
+    "model_param_dtype": "torch.bfloat16"
+  }
+}

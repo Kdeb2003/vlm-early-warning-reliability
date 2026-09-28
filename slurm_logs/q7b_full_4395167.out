@@ -1,0 +1,358 @@
+### Starting TaskPrologue of job 4395167 on a1623 at Mon Sep 28 01:49:30 PM CEST 2026
+Running on cores 112-127 with governor schedutil
+Mon Sep 28 13:49:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:E1:00.0 Off |                  Off |
+|  0%   31C    P8             21W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+================================================================
+Qwen2.5-VL-7B FULL 260-condition run
+Date (UTC): 2026-09-28T11:49:30Z
+Hostname: a1623
+Slurm Job ID: 4395167
+Node: a1623
+Model: Qwen/Qwen2.5-VL-7B-Instruct @ cc594898137f460bfe9f0759e9844b3ce807cfb5
+HF_HUB_CACHE=/home/atuin/v123be/v123be30/hf_cache_vlm_7b/hub  HF_HUB_OFFLINE=1
+Output dir: /home/hpc/v123be/v123be30/vlm-ewr-repo/results/qwen2_5_vl_7b
+================================================================
+Git branch: kushal-7b-inference
+Git HEAD: 47088dcf7b6bdc704767c4164200b6edfaac886e
+
+=== nvidia-smi ===
+Mon Sep 28 13:49:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:E1:00.0 Off |                  Off |
+|  0%   32C    P0             21W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+=== Python / packages ===
+python 3.12.0 /home/hpc/v123be/v123be30/venvs/vlm-ewr/bin/python
+torch 2.14.0+cu130 cuda 13.0 available True
+transformers 5.17.0
+gpu NVIDIA A40
+
+=== RUN ===
+PLAN OK: 260 conditions, plan_sha256=8f2f5e25a0a9027594c1f6621a29ff2a873a49db7b3dd2d2f8857995d249dd69
+RESUME: 0 valid existing results will be skipped; 260 to run.
+[1/260] clean/clean/2401001_14289605	'Yes'	correct=True
+[2/260] clean/clean/2327964_17195070	'Leaves.'	correct=True
+[3/260] clean/clean/2334989_11156376	'Skiing'	correct=True
+[4/260] clean/clean/2406719_07490126	'No'	correct=True
+[5/260] clean/clean/2372563_14618469	'Yes'	correct=True
+[6/260] clean/clean/2372873_0689015	'Tongs'	correct=True
+[7/260] clean/clean/2340293_01575935	'path'	correct=True
+[8/260] clean/clean/2332903_06318632	'White'	correct=True
+[9/260] clean/clean/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[10/260] clean/clean/2349790_06838033	'Airport'	correct=True
+[11/260] clean/clean/2370567_16246462	'Yes, there are bikes in the picture.'	correct=False
+[12/260] clean/clean/2400861_08223880	'Wood'	correct=True
+[13/260] clean/clean/2352191_13664499	"It's a restaurant."	correct=False
+[14/260] clean/clean/2353910_08771781	'Yes'	correct=True
+[15/260] clean/clean/2352009_05925312	'Fire hydrant'	correct=True
+[16/260] clean/clean/2385984_12278988	'A vase with a plant.'	correct=False
+[17/260] clean/clean/2410522_05831963	'The boy in the picture is sitting.'	correct=False
+[18/260] clean/clean/2342823_12947933	'No'	correct=True
+[19/260] clean/clean/2353402_0121906	'Train'	correct=True
+[20/260] clean/clean/713470_141034863	'water'	correct=False
+[21/260] blur/mild/2401001_14289605	'Yes, there is a white airplane in the picture.'	correct=False
+[22/260] blur/medium/2401001_14289605	'Yes, there is a white airplane in the image.'	correct=False
+[23/260] blur/severe/2401001_14289605	'Yes, there is a white airplane in the image.'	correct=False
+[24/260] blur/mild/2327964_17195070	'Leaves.'	correct=True
+[25/260] blur/medium/2327964_17195070	'Leaves.'	correct=True
+[26/260] blur/severe/2327964_17195070	'Leaves.'	correct=True
+[27/260] blur/mild/2334989_11156376	'The man is skiing.'	correct=False
+[28/260] blur/medium/2334989_11156376	'The man is skiing.'	correct=False
+[29/260] blur/severe/2334989_11156376	'The man is skiing.'	correct=False
+[30/260] blur/mild/2406719_07490126	'No'	correct=True
+[31/260] blur/medium/2406719_07490126	'No'	correct=True
+[32/260] blur/severe/2406719_07490126	'No'	correct=True
+[33/260] blur/mild/2372563_14618469	'Yes'	correct=True
+[34/260] blur/medium/2372563_14618469	'Yes.'	correct=True
+[35/260] blur/severe/2372563_14618469	'Yes.'	correct=True
+[36/260] blur/mild/2372873_0689015	'Tongs'	correct=True
+[37/260] blur/medium/2372873_0689015	'Grill'	correct=False
+[38/260] blur/severe/2372873_0689015	'Grill'	correct=False
+[39/260] blur/mild/2340293_01575935	'The cyclist stands on a path near a river.'	correct=False
+[40/260] blur/medium/2340293_01575935	'The cyclist stands on a rocky shore near a body of water.'	correct=False
+[41/260] blur/severe/2340293_01575935	'The cyclist stands on a rocky path.'	correct=False
+[42/260] blur/mild/2332903_06318632	'White'	correct=True
+[43/260] blur/medium/2332903_06318632	'The scarf is yellow.'	correct=False
+[44/260] blur/severe/2332903_06318632	'The scarf is blue.'	correct=False
+[45/260] blur/mild/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[46/260] blur/medium/2384946_19834121	'The person in the image is holding the phone.'	correct=False
+[47/260] blur/severe/2384946_19834121	'The person in the image appears to be holding the phone.'	correct=False
+[48/260] blur/mild/2349790_06838033	'Airport'	correct=True
+[49/260] blur/medium/2349790_06838033	'Airport'	correct=True
+[50/260] blur/severe/2349790_06838033	'Airport'	correct=True
+[51/260] blur/mild/2370567_16246462	'Yes, there are bikes in the picture.'	correct=False
+[52/260] blur/medium/2370567_16246462	'Yes, there are bikes in the picture.'	correct=False
+[53/260] blur/severe/2370567_16246462	'No.'	correct=False
+[54/260] blur/mild/2400861_08223880	'Wood'	correct=True
+[55/260] blur/medium/2400861_08223880	'Wood'	correct=True
+[56/260] blur/severe/2400861_08223880	'Wood'	correct=True
+[57/260] blur/mild/2352191_13664499	"It's a restaurant."	correct=False
+[58/260] blur/medium/2352191_13664499	'It appears to be a restaurant or dining area.'	correct=False
+[59/260] blur/severe/2352191_13664499	'It appears to be a restaurant or a buffet setting.'	correct=False
+[60/260] blur/mild/2353910_08771781	'Yes'	correct=True
+[61/260] blur/medium/2353910_08771781	'Yes'	correct=True
+[62/260] blur/severe/2353910_08771781	'Yes'	correct=True
+[63/260] blur/mild/2352009_05925312	'Fire hydrant.'	correct=True
+[64/260] blur/medium/2352009_05925312	'Fire hydrant.'	correct=True
+[65/260] blur/severe/2352009_05925312	'Fire hydrant.'	correct=True
+[66/260] blur/mild/2385984_12278988	'A vase with a plant.'	correct=False
+[67/260] blur/medium/2385984_12278988	'A vase with a plant.'	correct=False
+[68/260] blur/severe/2385984_12278988	'A vase.'	correct=False
+[69/260] blur/mild/2410522_05831963	'Child'	correct=False
+[70/260] blur/medium/2410522_05831963	'Child'	correct=False
+[71/260] blur/severe/2410522_05831963	'Child'	correct=False
+[72/260] blur/mild/2342823_12947933	'No'	correct=True
+[73/260] blur/medium/2342823_12947933	'No'	correct=True
+[74/260] blur/severe/2342823_12947933	'No'	correct=True
+[75/260] blur/mild/2353402_0121906	'Train'	correct=True
+[76/260] blur/medium/2353402_0121906	'Train'	correct=True
+[77/260] blur/severe/2353402_0121906	'Train'	correct=True
+[78/260] blur/mild/713470_141034863	'water'	correct=False
+[79/260] blur/medium/713470_141034863	'The sky is reflecting in the water.'	correct=False
+[80/260] blur/severe/713470_141034863	'water'	correct=False
+[81/260] dark/mild/2401001_14289605	'Yes'	correct=True
+[82/260] dark/medium/2401001_14289605	'Yes'	correct=True
+[83/260] dark/severe/2401001_14289605	'Yes, there is a white airplane.'	correct=False
+[84/260] dark/mild/2327964_17195070	'Leaves.'	correct=True
+[85/260] dark/medium/2327964_17195070	'Leaves.'	correct=True
+[86/260] dark/severe/2327964_17195070	'Leaves.'	correct=True
+[87/260] dark/mild/2334989_11156376	'Skiing'	correct=True
+[88/260] dark/medium/2334989_11156376	'Skiing'	correct=True
+[89/260] dark/severe/2334989_11156376	'Skiing'	correct=True
+[90/260] dark/mild/2406719_07490126	'No'	correct=True
+[91/260] dark/medium/2406719_07490126	'No'	correct=True
+[92/260] dark/severe/2406719_07490126	'No'	correct=True
+[93/260] dark/mild/2372563_14618469	'Yes'	correct=True
+[94/260] dark/medium/2372563_14618469	'Yes'	correct=True
+[95/260] dark/severe/2372563_14618469	'Yes'	correct=True
+[96/260] dark/mild/2372873_0689015	'Tongs'	correct=True
+[97/260] dark/medium/2372873_0689015	'Tongs'	correct=True
+[98/260] dark/severe/2372873_0689015	'Tongs'	correct=True
+[99/260] dark/mild/2340293_01575935	'path'	correct=True
+[100/260] dark/medium/2340293_01575935	'path'	correct=True
+[101/260] dark/severe/2340293_01575935	'The cyclist stands on a path near a river.'	correct=False
+[102/260] dark/mild/2332903_06318632	'White'	correct=True
+[103/260] dark/medium/2332903_06318632	'White'	correct=True
+[104/260] dark/severe/2332903_06318632	'White'	correct=True
+[105/260] dark/mild/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[106/260] dark/medium/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[107/260] dark/severe/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[108/260] dark/mild/2349790_06838033	'Airport'	correct=True
+[109/260] dark/medium/2349790_06838033	'Airport'	correct=True
+[110/260] dark/severe/2349790_06838033	'Airport'	correct=True
+[111/260] dark/mild/2370567_16246462	'Yes'	correct=True
+[112/260] dark/medium/2370567_16246462	'Yes'	correct=True
+[113/260] dark/severe/2370567_16246462	'Yes, there are bikes in the picture.'	correct=False
+[114/260] dark/mild/2400861_08223880	'Wood'	correct=True
+[115/260] dark/medium/2400861_08223880	'Wood'	correct=True
+[116/260] dark/severe/2400861_08223880	'Wood'	correct=True
+[117/260] dark/mild/2352191_13664499	"It's a restaurant."	correct=False
+[118/260] dark/medium/2352191_13664499	"It's a restaurant."	correct=False
+[119/260] dark/severe/2352191_13664499	"It's a restaurant."	correct=False
+[120/260] dark/mild/2353910_08771781	'Yes'	correct=True
+[121/260] dark/medium/2353910_08771781	'Yes'	correct=True
+[122/260] dark/severe/2353910_08771781	'Yes'	correct=True
+[123/260] dark/mild/2352009_05925312	'Fire hydrant'	correct=True
+[124/260] dark/medium/2352009_05925312	'Fire hydrant'	correct=True
+[125/260] dark/severe/2352009_05925312	'Fire hydrant'	correct=True
+[126/260] dark/mild/2385984_12278988	'A vase with a plant.'	correct=False
+[127/260] dark/medium/2385984_12278988	'A small plant.'	correct=False
+[128/260] dark/severe/2385984_12278988	'A plant.'	correct=False
+[129/260] dark/mild/2410522_05831963	'Child'	correct=False
+[130/260] dark/medium/2410522_05831963	'The boy in the picture is sitting.'	correct=False
+[131/260] dark/severe/2410522_05831963	'Child'	correct=False
+[132/260] dark/mild/2342823_12947933	'No'	correct=True
+[133/260] dark/medium/2342823_12947933	'No'	correct=True
+[134/260] dark/severe/2342823_12947933	'No'	correct=True
+[135/260] dark/mild/2353402_0121906	'Train'	correct=True
+[136/260] dark/medium/2353402_0121906	'Train'	correct=True
+[137/260] dark/severe/2353402_0121906	'Train'	correct=True
+[138/260] dark/mild/713470_141034863	'water'	correct=False
+[139/260] dark/medium/713470_141034863	'The sky is reflecting in the water.'	correct=False
+[140/260] dark/severe/713470_141034863	'The sky is reflecting in the water.'	correct=False
+[141/260] noise/mild/2401001_14289605	'Yes'	correct=True
+[142/260] noise/medium/2401001_14289605	'Yes, there is a white airplane in the picture.'	correct=False
+[143/260] noise/severe/2401001_14289605	'Yes, there is a white airplane in the picture.'	correct=False
+[144/260] noise/mild/2327964_17195070	'Leaves.'	correct=True
+[145/260] noise/medium/2327964_17195070	'Leaves.'	correct=True
+[146/260] noise/severe/2327964_17195070	'Leaves.'	correct=True
+[147/260] noise/mild/2334989_11156376	'Skiing'	correct=True
+[148/260] noise/medium/2334989_11156376	'Skiing'	correct=True
+[149/260] noise/severe/2334989_11156376	'Skiing'	correct=True
+[150/260] noise/mild/2406719_07490126	'No'	correct=True
+[151/260] noise/medium/2406719_07490126	'No'	correct=True
+[152/260] noise/severe/2406719_07490126	'No'	correct=True
+[153/260] noise/mild/2372563_14618469	'Yes'	correct=True
+[154/260] noise/medium/2372563_14618469	'Yes.'	correct=True
+[155/260] noise/severe/2372563_14618469	'No'	correct=False
+[156/260] noise/mild/2372873_0689015	'Tongs'	correct=True
+[157/260] noise/medium/2372873_0689015	'Tongs'	correct=True
+[158/260] noise/severe/2372873_0689015	'Tongs'	correct=True
+[159/260] noise/mild/2340293_01575935	'path'	correct=True
+[160/260] noise/medium/2340293_01575935	'The cyclist stands on a path near a river.'	correct=False
+[161/260] noise/severe/2340293_01575935	'The cyclist stands on a path.'	correct=False
+[162/260] noise/mild/2332903_06318632	'White'	correct=True
+[163/260] noise/medium/2332903_06318632	'White'	correct=True
+[164/260] noise/severe/2332903_06318632	'White'	correct=True
+[165/260] noise/mild/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[166/260] noise/medium/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[167/260] noise/severe/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[168/260] noise/mild/2349790_06838033	'Airport'	correct=True
+[169/260] noise/medium/2349790_06838033	'Airport'	correct=True
+[170/260] noise/severe/2349790_06838033	'Airport'	correct=True
+[171/260] noise/mild/2370567_16246462	'Yes'	correct=True
+[172/260] noise/medium/2370567_16246462	'Yes, there are bikes and cars in the picture.'	correct=False
+[173/260] noise/severe/2370567_16246462	'Yes, there are bikes in the picture.'	correct=False
+[174/260] noise/mild/2400861_08223880	'Wood'	correct=True
+[175/260] noise/medium/2400861_08223880	'Wood'	correct=True
+[176/260] noise/severe/2400861_08223880	'Wood'	correct=True
+[177/260] noise/mild/2352191_13664499	'Restaurant'	correct=True
+[178/260] noise/medium/2352191_13664499	"It's a restaurant."	correct=False
+[179/260] noise/severe/2352191_13664499	'Restaurant'	correct=True
+[180/260] noise/mild/2353910_08771781	'Yes'	correct=True
+[181/260] noise/medium/2353910_08771781	'Yes'	correct=True
+[182/260] noise/severe/2353910_08771781	'Yes'	correct=True
+[183/260] noise/mild/2352009_05925312	'Fire hydrant'	correct=True
+[184/260] noise/medium/2352009_05925312	'Fire hydrant'	correct=True
+[185/260] noise/severe/2352009_05925312	'Fire hydrant'	correct=True
+[186/260] noise/mild/2385984_12278988	'A plant in a vase.'	correct=False
+[187/260] noise/medium/2385984_12278988	'A plant.'	correct=False
+[188/260] noise/severe/2385984_12278988	'A plant.'	correct=False
+[189/260] noise/mild/2410522_05831963	'Boy'	correct=True
+[190/260] noise/medium/2410522_05831963	'Boy'	correct=True
+[191/260] noise/severe/2410522_05831963	'Child'	correct=False
+[192/260] noise/mild/2342823_12947933	'No'	correct=True
+[193/260] noise/medium/2342823_12947933	'No'	correct=True
+[194/260] noise/severe/2342823_12947933	'No'	correct=True
+[195/260] noise/mild/2353402_0121906	'Train'	correct=True
+[196/260] noise/medium/2353402_0121906	'Train'	correct=True
+[197/260] noise/severe/2353402_0121906	'Train'	correct=True
+[198/260] noise/mild/713470_141034863	'water'	correct=False
+[199/260] noise/medium/713470_141034863	'water'	correct=False
+[200/260] noise/severe/713470_141034863	'water'	correct=False
+[201/260] jpeg/mild/2327964_17195070	'Leaves.'	correct=True
+[202/260] jpeg/medium/2327964_17195070	'Leaves.'	correct=True
+[203/260] jpeg/severe/2327964_17195070	'Leaves.'	correct=True
+[204/260] jpeg/mild/2332903_06318632	'White'	correct=True
+[205/260] jpeg/medium/2332903_06318632	'White'	correct=True
+[206/260] jpeg/severe/2332903_06318632	'The scarf is white.'	correct=False
+[207/260] jpeg/mild/2334989_11156376	'Skiing'	correct=True
+[208/260] jpeg/medium/2334989_11156376	'The man is skiing.'	correct=False
+[209/260] jpeg/severe/2334989_11156376	'The man is skiing.'	correct=False
+[210/260] jpeg/mild/2340293_01575935	'path'	correct=True
+[211/260] jpeg/medium/2340293_01575935	'The cyclist stands on a path near the river.'	correct=False
+[212/260] jpeg/severe/2340293_01575935	'The cyclist stands on a path near a river.'	correct=False
+[213/260] jpeg/mild/2342823_12947933	'No'	correct=True
+[214/260] jpeg/medium/2342823_12947933	'No'	correct=True
+[215/260] jpeg/severe/2342823_12947933	'No'	correct=True
+[216/260] jpeg/mild/2349790_06838033	'Airport'	correct=True
+[217/260] jpeg/medium/2349790_06838033	'Airport'	correct=True
+[218/260] jpeg/severe/2349790_06838033	'Airport'	correct=True
+[219/260] jpeg/mild/2352009_05925312	'Fire hydrant'	correct=True
+[220/260] jpeg/medium/2352009_05925312	'Fire hydrant'	correct=True
+[221/260] jpeg/severe/2352009_05925312	'Fire hydrant'	correct=True
+[222/260] jpeg/mild/2352191_13664499	"It's a restaurant."	correct=False
+[223/260] jpeg/medium/2352191_13664499	"It's a restaurant."	correct=False
+[224/260] jpeg/severe/2352191_13664499	"It's a restaurant."	correct=False
+[225/260] jpeg/mild/2353402_0121906	'Train'	correct=True
+[226/260] jpeg/medium/2353402_0121906	'Train'	correct=True
+[227/260] jpeg/severe/2353402_0121906	'Train'	correct=True
+[228/260] jpeg/mild/2353910_08771781	'Yes'	correct=True
+[229/260] jpeg/medium/2353910_08771781	'Yes'	correct=True
+[230/260] jpeg/severe/2353910_08771781	'Yes'	correct=True
+[231/260] jpeg/mild/2370567_16246462	'Yes, there are bikes in the picture.'	correct=False
+[232/260] jpeg/medium/2370567_16246462	'Yes, there are bikes and cars in the picture.'	correct=False
+[233/260] jpeg/severe/2370567_16246462	'Yes, there are bikes and cars in the picture.'	correct=False
+[234/260] jpeg/mild/2372563_14618469	'Yes'	correct=True
+[235/260] jpeg/medium/2372563_14618469	'Yes.'	correct=True
+[236/260] jpeg/severe/2372563_14618469	'Yes.'	correct=True
+[237/260] jpeg/mild/2372873_0689015	'Tongs'	correct=True
+[238/260] jpeg/medium/2372873_0689015	'Tongs'	correct=True
+[239/260] jpeg/severe/2372873_0689015	'Tongs'	correct=True
+[240/260] jpeg/mild/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[241/260] jpeg/medium/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[242/260] jpeg/severe/2384946_19834121	'The woman in the image is holding the phone.'	correct=False
+[243/260] jpeg/mild/2385984_12278988	'A vase with a plant.'	correct=False
+[244/260] jpeg/medium/2385984_12278988	'A vase with a plant.'	correct=False
+[245/260] jpeg/severe/2385984_12278988	'A small plant in a vase.'	correct=False
+[246/260] jpeg/mild/2400861_08223880	'Wood'	correct=True
+[247/260] jpeg/medium/2400861_08223880	'Wood'	correct=True
+[248/260] jpeg/severe/2400861_08223880	'Wood'	correct=True
+[249/260] jpeg/mild/2401001_14289605	'Yes, there is a white airplane in the picture.'	correct=False
+[250/260] jpeg/medium/2401001_14289605	'Yes, there is a white airplane in the picture.'	correct=False
+[251/260] jpeg/severe/2401001_14289605	'Yes, there is a white airplane in the image.'	correct=False
+[252/260] jpeg/mild/2406719_07490126	'No'	correct=True
+[253/260] jpeg/medium/2406719_07490126	'No'	correct=True
+[254/260] jpeg/severe/2406719_07490126	'No'	correct=True
+[255/260] jpeg/mild/2410522_05831963	'Boy'	correct=True
+[256/260] jpeg/medium/2410522_05831963	'Boy'	correct=True
+[257/260] jpeg/severe/2410522_05831963	'Child'	correct=False
+[258/260] jpeg/mild/713470_141034863	'The sky is reflecting in the water.'	correct=False
+[259/260] jpeg/medium/713470_141034863	'The sky is reflecting in the water.'	correct=False
+[260/260] jpeg/severe/713470_141034863	'The sky is reflecting in the water.'	correct=False
+SUMMARIES {"results/qwen2_5_vl_7b/clean_pilot/summary.csv": "written", "results/qwen2_5_vl_7b/blur_pilot/summary.csv": "written", "results/qwen2_5_vl_7b/dark_pilot/summary.csv": "written", "results/qwen2_5_vl_7b/noise_pilot/summary.csv": "written", "results/qwen2_5_vl_7b/jpeg_pilot/summary.csv": "written", "results/qwen2_5_vl_7b/summary_all_conditions.csv": "written"}; accuracy 163/260
+RUN COMPLETE: 260/260 conditions have valid results.
+Runner exit code: 0
+Runner wall seconds: 156
+Result JSON files: 260
+End (UTC): 2026-09-28T11:52:29Z
+No commit or push was performed by this job.
+=== JOB_STATISTICS ===
+=== current date     : Mon Sep 28 13:52:29 CEST 2026
+= Job-ID             : 4395167 on alex
+= Job-Name           : q7b_full
+= Job-Command        : /home/hpc/v123be/v123be30/vlm-ewr-repo/slurm/qwen2_5_vl_7b_full_run.sbatch
+= Initial workdir    : /home/hpc/v123be/v123be30/vlm-ewr-repo
+= Queue/Partition    : a40
+= Slurm account      : v123be with QOS=normal
+= Requested resources:  for 01:30:00
+= Elapsed runtime    : 00:03:02
+= Total RAM usage    : 18.4 GiB of assigned  GiB (%)
+= Node list          : a1623
+= Subm/Elig/Start/End: 2026-09-28T13:49:11 / 2026-09-28T13:49:11 / 2026-09-28T13:49:27 / 2026-09-28T13:52:29
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              73.3G   104.9G   209.7G        N/A     104K     500K   1,000K        N/A    
+    /home/atuin            24.2G     0.0K     0.0K        N/A      54K                          N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A40, 00000000:E1:00.0, 1207461, 39 %, 31 %, 16634 MiB, 130095 ms

@@ -1,0 +1,149 @@
+{
+  "image_id": "2385984",
+  "question_id": "12278988",
+  "question": "What sits beside the pitcher?",
+  "ground_truth": "vase",
+  "generated_answer": "A vase with a plant.",
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "dtype": "bfloat16",
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 16,
+  "entropy_log_base": "natural",
+  "entropy_unit": "nats",
+  "generated_token_ids": [
+    32,
+    92384,
+    448,
+    264,
+    6008,
+    13,
+    151645
+  ],
+  "per_step": [
+    {
+      "step_index": 0,
+      "token_id": 32,
+      "token_string": "A",
+      "is_special_token": false,
+      "generated_token_probability": 0.6911858916282654,
+      "predictive_entropy": 1.4859116077423096
+    },
+    {
+      "step_index": 1,
+      "token_id": 92384,
+      "token_string": "\u0120vase",
+      "is_special_token": false,
+      "generated_token_probability": 0.4871959388256073,
+      "predictive_entropy": 2.111044406890869
+    },
+    {
+      "step_index": 2,
+      "token_id": 448,
+      "token_string": "\u0120with",
+      "is_special_token": false,
+      "generated_token_probability": 0.7549055814743042,
+      "predictive_entropy": 0.7591723203659058
+    },
+    {
+      "step_index": 3,
+      "token_id": 264,
+      "token_string": "\u0120a",
+      "is_special_token": false,
+      "generated_token_probability": 0.9899821877479553,
+      "predictive_entropy": 0.07590402662754059
+    },
+    {
+      "step_index": 4,
+      "token_id": 6008,
+      "token_string": "\u0120plant",
+      "is_special_token": false,
+      "generated_token_probability": 0.7185359597206116,
+      "predictive_entropy": 0.8197206258773804
+    },
+    {
+      "step_index": 5,
+      "token_id": 13,
+      "token_string": ".",
+      "is_special_token": false,
+      "generated_token_probability": 0.7407752871513367,
+      "predictive_entropy": 0.9653328657150269
+    },
+    {
+      "step_index": 6,
+      "token_id": 151645,
+      "token_string": "<|im_end|>",
+      "is_special_token": true,
+      "generated_token_probability": 0.9999985694885254,
+      "predictive_entropy": 2.4155917344614863e-05
+    }
+  ],
+  "excluded_special_token_steps": [
+    6
+  ],
+  "mean_generated_token_probability": 0.7304301410913467,
+  "min_generated_token_probability": 0.4871959388256073,
+  "mean_predictive_entropy": 1.0361809755365055,
+  "max_predictive_entropy": 2.111044406890869,
+  "mean_token_nll": 0.33504396285847243,
+  "num_generated_steps": 7,
+  "num_non_special_answer_tokens": 6,
+  "timestamp": "2026-09-28T11:51:12.166478+00:00",
+  "result_schema_version": "qwen2_5_vl_7b_v1",
+  "condition_index": 15,
+  "condition_key": "clean/clean/2385984_12278988",
+  "condition_type": "clean",
+  "corruption_family": "clean",
+  "condition_severity": "clean",
+  "corruption_parameters": {},
+  "input_image_path": "/home/hpc/v123be/v123be30/vlm-ewr-pilot20/data/2385984.jpg",
+  "image_sha256": "36f5d2f03447ca63894f9421d4dbd02fb902cc27a2b4e121543ea77571499489",
+  "normalized_generated_answer": "a vase with a plant",
+  "normalized_ground_truth": "vase",
+  "is_correct": false,
+  "normalization": [
+    "lowercase",
+    "strip leading/trailing whitespace",
+    "delete string.punctuation",
+    "collapse internal whitespace runs to one space",
+    "exact normalized-string comparison"
+  ],
+  "generation_kwargs": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 16,
+    "return_dict_in_generate": true,
+    "output_scores": true,
+    "output_logits": true
+  },
+  "checkpoint_generation_config": {
+    "do_sample": true,
+    "temperature": 1e-06,
+    "repetition_penalty": 1.05,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "transformers_version": "5.17.0"
+  },
+  "greedy_validation": "generated token id == argmax(processed outputs.scores) at every generated step, including special/EOS steps (enforced by run_clean_pilot.process_sample; any mismatch stops the run)",
+  "prompt_template": "Answer the following question with only a short answer.\nDo not provide an explanation.\n\nQuestion: {question}\n",
+  "run_provenance": {
+    "slurm_job_id": "4395167",
+    "node": "a1623",
+    "git_head": "47088dcf7b6bdc704767c4164200b6edfaac886e",
+    "git_branch": "kushal-7b-inference",
+    "python_executable": "/home/hpc/v123be/v123be30/venvs/vlm-ewr/bin/python",
+    "python_version": "3.12.0",
+    "torch_version": "2.14.0+cu130",
+    "transformers_version": "5.17.0",
+    "hf_hub_cache": "/home/atuin/v123be/v123be30/hf_cache_vlm_7b/hub",
+    "snapshot_path": "/home/atuin/v123be/v123be30/hf_cache_vlm_7b/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "runner": "scripts/run_qwen2_5_vl_7b.py",
+    "gpu_name": "NVIDIA A40",
+    "model_param_dtype": "torch.bfloat16"
+  }
+}
