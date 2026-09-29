@@ -1,0 +1,556 @@
+{
+  "methods_version": "phase2d-thresholds-v1",
+  "status": "Pre-registered protocol. Frozen before any threshold value or threshold-performance value was calculated.",
+  "branch": "kushal-3b-7b-analysis",
+  "parent_commit": "813296e4546cf39620003f92be4a707baf3bfc10",
+  "phase2d_protocol_commit": "67e77e93eb1fe80a8fa5010f0af9910cf9fcbd28",
+  "phase2d_results_commit": "813296e4546cf39620003f92be4a707baf3bfc10",
+  "pinned_hashes_sha256_lf_bytes": {
+    "phase2c_inputs": {
+      "future_failure_opportunities.csv": "31445c144420429dc5d978e405092d3237f04a2b826b3fcc1263bd98ddcc0f5d",
+      "one_step_opportunities.csv": "62e2d507d9f59c73b75ddd6d3ed3ac9910c8e17bce643dd0c5138ba681707696",
+      "prefailure_events.csv": "e437e25009e5fce39d3d69cb990d6de5267c368d6b2605c99019b8b3b1a04faa",
+      "prefailure_stages.csv": "5e1edcfc512c404e7f33cd5f509f5898f89a1a45c17082468ed02c086958a514"
+    },
+    "phase2d_protocol": {
+      "PHASE2D_METHODS.md": "b54314fcad9e0a32460eb3f869c69b0939a06741fc6145e3599f5455dee0db3f",
+      "evaluation_config.json": "96309abd5f500386c35389c2044e0ae15bb747c6c5d449004f2b15115f246427"
+    },
+    "phase2d_results": {
+      "PHASE2D_RESULTS.md": "92fb0cc0cc6ba84314f85eebcda5246f0ee9e3e7f93e9c660532adb2fff5a4eb",
+      "bootstrap_validity.csv": "1d05edbbf11130c7ba3b99dbefc4dc9a569c673c6d0a612f3ee8825f8506f32a",
+      "cluster_bootstrap_intervals.csv": "57ed57c38a071d485da9586de2be40c54b27010899eba28240176591ba97e9bf",
+      "cross_model_performance_differences.csv": "5ee7aaab0808fc4e6fdfd718e1a272c0df8580696b7e7d38ad50c447d865bb5b",
+      "long_answer_composition.csv": "51152f1998d15e20a2aa73342e0e3d54aca4f83b0c27f7a5faa334feb0f8a3e6",
+      "signal_performance.csv": "55134c8e1837869e8e9b55594c5bec0ea4977e1b42ef3af1dd5e99c2ae517f79",
+      "stage_support.csv": "052e42cb0f97ffff2764b02c23a42849b4ee8f6f2cb6e0d6e7ee88d385b5ee5c"
+    },
+    "phase2d_evaluator": {
+      "scripts/evaluate_3b_7b_early_warning.py": "086d1a4ef258d2c7c6821a2b0b9eeeaf25b67290944671166bdfa6436d5d5826"
+    }
+  },
+  "correctness_protocol": "Frozen exact-match correctness (normalize: lowercase, strip, delete string.punctuation, collapse whitespace; exact equality). No semantic equivalence, substring or synonym matching, LLM judging or manual relabeling.",
+  "bootstrap_seed": 20260929,
+  "bootstrap_replicates": 10000,
+  "draw_matrix_generation": "numpy.random.Generator(numpy.random.PCG64(20260929)).integers(0, 20, size=(10000, 20))",
+  "draw_matrix_hash": "df1ef55900d80f4f011dfbb2c499e2ce67b1173f5a9a17364f468de0dd717754",
+  "draw_matrix_hash_definition": "SHA-256 of numpy.ascontiguousarray(draws, dtype='<i8').tobytes(); equals draw_matrix_sha256 in phase2d_warning/bootstrap_validity.csv",
+  "cluster_sampling_unit": "sample_group_key",
+  "original_cluster_universe_order": "lexicographic string sort of sample_group_key",
+  "original_cluster_universe": [
+    "2327964/17195070",
+    "2332903/06318632",
+    "2334989/11156376",
+    "2340293/01575935",
+    "2342823/12947933",
+    "2349790/06838033",
+    "2352009/05925312",
+    "2352191/13664499",
+    "2353402/0121906",
+    "2353910/08771781",
+    "2370567/16246462",
+    "2372563/14618469",
+    "2372873/0689015",
+    "2384946/19834121",
+    "2385984/12278988",
+    "2400861/08223880",
+    "2401001/14289605",
+    "2406719/07490126",
+    "2410522/05831963",
+    "713470/141034863"
+  ],
+  "target": {
+    "name": "target_next_stage_failure",
+    "table": "results/3b_7b_comparison/phase2c_prefailure/one_step_opportunities.csv",
+    "eligible_population": "currently exact-match-correct FROM stages of adjacent transitions",
+    "positive": "C->W",
+    "negative": "C->C",
+    "excluded": [
+      "W->W",
+      "W->C"
+    ]
+  },
+  "support_counts": {
+    "3b": {
+      "n": 198,
+      "positive": 17,
+      "negative": 181,
+      "eligible_clusters": 18,
+      "clean_rows": 68,
+      "mild_medium_rows": 130
+    },
+    "7b": {
+      "n": 162,
+      "positive": 19,
+      "negative": 143,
+      "eligible_clusters": 17,
+      "clean_rows": 56,
+      "mild_medium_rows": 106
+    }
+  },
+  "models": [
+    "3b",
+    "7b"
+  ],
+  "model_specific_thresholds": true,
+  "pooled_thresholds": false,
+  "metric_order": [
+    "mean_generated_token_probability",
+    "min_generated_token_probability",
+    "mean_predictive_entropy",
+    "max_predictive_entropy",
+    "mean_token_nll"
+  ],
+  "signals": {
+    "family": "raw current-stage metrics only",
+    "source_columns": {
+      "mean_generated_token_probability": "pred_mean_generated_token_probability",
+      "min_generated_token_probability": "pred_min_generated_token_probability",
+      "mean_predictive_entropy": "pred_mean_predictive_entropy",
+      "max_predictive_entropy": "pred_max_predictive_entropy",
+      "mean_token_nll": "pred_mean_token_nll"
+    },
+    "excluded": [
+      "delta_from_clean",
+      "delta_from_previous",
+      "semantic features",
+      "answer-length features"
+    ]
+  },
+  "risk_orientation": {
+    "rule": "risk_score = sign * value; higher risk_score = greater hypothesized failure risk; identical to phase2d evaluation_config raw orientation",
+    "signs": {
+      "mean_generated_token_probability": -1,
+      "min_generated_token_probability": -1,
+      "mean_predictive_entropy": 1,
+      "max_predictive_entropy": 1,
+      "mean_token_nll": 1
+    }
+  },
+  "reference_definition": "unique clean exact-match-correct model/sample observations; the four identical family copies of each clean observation contribute exactly once; reference scores are risk-oriented raw values",
+  "reference_family_copies_identical": true,
+  "reference_values_distinct_within_model_and_metric": true,
+  "reference_n": {
+    "3b": 17,
+    "7b": 14
+  },
+  "reference_sample_keys": {
+    "3b": [
+      "2327964/17195070",
+      "2332903/06318632",
+      "2334989/11156376",
+      "2342823/12947933",
+      "2349790/06838033",
+      "2352009/05925312",
+      "2352191/13664499",
+      "2353402/0121906",
+      "2353910/08771781",
+      "2370567/16246462",
+      "2372563/14618469",
+      "2372873/0689015",
+      "2384946/19834121",
+      "2400861/08223880",
+      "2401001/14289605",
+      "2406719/07490126",
+      "2410522/05831963"
+    ],
+    "7b": [
+      "2327964/17195070",
+      "2332903/06318632",
+      "2334989/11156376",
+      "2340293/01575935",
+      "2342823/12947933",
+      "2349790/06838033",
+      "2352009/05925312",
+      "2353402/0121906",
+      "2353910/08771781",
+      "2372563/14618469",
+      "2372873/0689015",
+      "2400861/08223880",
+      "2401001/14289605",
+      "2406719/07490126"
+    ]
+  },
+  "evaluation_clusters_without_clean_reference": {
+    "keys": {
+      "3b": [
+        "2340293/01575935"
+      ],
+      "7b": [
+        "2352191/13664499",
+        "2370567/16246462",
+        "2410522/05831963"
+      ]
+    },
+    "reason": "clean stage exact-match incorrect; the cluster becomes currently correct only after a W->C recovery"
+  },
+  "quantiles": [
+    0.9,
+    0.95
+  ],
+  "quantile_labels": {
+    "q90": 0.9,
+    "q95": 0.95
+  },
+  "quantile_method": "linear",
+  "quantile_call": "numpy.quantile(np.asarray(reference_scores, dtype=np.float64), [0.90, 0.95], method=\"linear\")",
+  "quantile_definition": "Hyndman-Fan type 7: sorted x; h = (n - 1) * q; j = floor(h); threshold = x[j] + (h - j) * (x[j+1] - x[j])",
+  "quantile_independent_reproduction_required": true,
+  "reference_order_statistic_positions": {
+    "3b": {
+      "q90": {
+        "h": 14.4,
+        "j": 14,
+        "weight_on_x_j_plus_1": 0.4,
+        "lower_order_statistic": "x[14] = rank 3 from the top",
+        "upper_order_statistic": "x[15] = rank 2 from the top",
+        "full_reference_exceedance_count": 2,
+        "full_reference_exceedance": "2/17"
+      },
+      "q95": {
+        "h": 15.2,
+        "j": 15,
+        "weight_on_x_j_plus_1": 0.2,
+        "lower_order_statistic": "x[15] = rank 2 from the top",
+        "upper_order_statistic": "x[16] = rank 1 from the top",
+        "full_reference_exceedance_count": 1,
+        "full_reference_exceedance": "1/17"
+      }
+    },
+    "7b": {
+      "q90": {
+        "h": 11.7,
+        "j": 11,
+        "weight_on_x_j_plus_1": 0.7,
+        "lower_order_statistic": "x[11] = rank 3 from the top",
+        "upper_order_statistic": "x[12] = rank 2 from the top",
+        "full_reference_exceedance_count": 2,
+        "full_reference_exceedance": "2/14"
+      },
+      "q95": {
+        "h": 12.35,
+        "j": 12,
+        "weight_on_x_j_plus_1": 0.35,
+        "lower_order_statistic": "x[12] = rank 2 from the top",
+        "upper_order_statistic": "x[13] = rank 1 from the top",
+        "full_reference_exceedance_count": 1,
+        "full_reference_exceedance": "1/14"
+      }
+    }
+  },
+  "warning_operator": ">",
+  "warning_rule": "warning = risk_score > threshold (strict); risk_score == threshold is not a warning; rows_equal_threshold counted",
+  "operating_points": [
+    {
+      "order": 1,
+      "model": "3b",
+      "metric": "mean_generated_token_probability",
+      "quantile": "q90"
+    },
+    {
+      "order": 2,
+      "model": "3b",
+      "metric": "mean_generated_token_probability",
+      "quantile": "q95"
+    },
+    {
+      "order": 3,
+      "model": "3b",
+      "metric": "min_generated_token_probability",
+      "quantile": "q90"
+    },
+    {
+      "order": 4,
+      "model": "3b",
+      "metric": "min_generated_token_probability",
+      "quantile": "q95"
+    },
+    {
+      "order": 5,
+      "model": "3b",
+      "metric": "mean_predictive_entropy",
+      "quantile": "q90"
+    },
+    {
+      "order": 6,
+      "model": "3b",
+      "metric": "mean_predictive_entropy",
+      "quantile": "q95"
+    },
+    {
+      "order": 7,
+      "model": "3b",
+      "metric": "max_predictive_entropy",
+      "quantile": "q90"
+    },
+    {
+      "order": 8,
+      "model": "3b",
+      "metric": "max_predictive_entropy",
+      "quantile": "q95"
+    },
+    {
+      "order": 9,
+      "model": "3b",
+      "metric": "mean_token_nll",
+      "quantile": "q90"
+    },
+    {
+      "order": 10,
+      "model": "3b",
+      "metric": "mean_token_nll",
+      "quantile": "q95"
+    },
+    {
+      "order": 11,
+      "model": "7b",
+      "metric": "mean_generated_token_probability",
+      "quantile": "q90"
+    },
+    {
+      "order": 12,
+      "model": "7b",
+      "metric": "mean_generated_token_probability",
+      "quantile": "q95"
+    },
+    {
+      "order": 13,
+      "model": "7b",
+      "metric": "min_generated_token_probability",
+      "quantile": "q90"
+    },
+    {
+      "order": 14,
+      "model": "7b",
+      "metric": "min_generated_token_probability",
+      "quantile": "q95"
+    },
+    {
+      "order": 15,
+      "model": "7b",
+      "metric": "mean_predictive_entropy",
+      "quantile": "q90"
+    },
+    {
+      "order": 16,
+      "model": "7b",
+      "metric": "mean_predictive_entropy",
+      "quantile": "q95"
+    },
+    {
+      "order": 17,
+      "model": "7b",
+      "metric": "max_predictive_entropy",
+      "quantile": "q90"
+    },
+    {
+      "order": 18,
+      "model": "7b",
+      "metric": "max_predictive_entropy",
+      "quantile": "q95"
+    },
+    {
+      "order": 19,
+      "model": "7b",
+      "metric": "mean_token_nll",
+      "quantile": "q90"
+    },
+    {
+      "order": 20,
+      "model": "7b",
+      "metric": "mean_token_nll",
+      "quantile": "q95"
+    }
+  ],
+  "operating_point_count": 20,
+  "operating_point_preference": "none; no operating point is designated as preferred",
+  "false_alarm_definition": "warning = True AND target_next_stage_failure = False (warning on a C->C row)",
+  "row_level_metrics": [
+    "threshold",
+    "reference_n",
+    "interpolation_h",
+    "interpolation_j",
+    "interpolation_weight",
+    "reference_exceedance_count",
+    "n",
+    "positives",
+    "negatives",
+    "warnings",
+    "TP",
+    "FP",
+    "TN",
+    "FN",
+    "rows_equal_threshold",
+    "recall",
+    "precision",
+    "specificity",
+    "false_positive_rate",
+    "false_negative_rate",
+    "warning_rate",
+    "prevalence"
+  ],
+  "row_level_metric_definitions": {
+    "recall": "TP / (TP + FN)",
+    "precision": "TP / (TP + FP); undefined (never 0) when TP + FP = 0",
+    "specificity": "TN / (TN + FP)",
+    "false_positive_rate": "FP / (FP + TN)",
+    "false_negative_rate": "FN / (TP + FN)",
+    "warning_rate": "(TP + FP) / n",
+    "prevalence": "(TP + FN) / n"
+  },
+  "excluded_scores": [
+    "F1",
+    "Youden index",
+    "combined score",
+    "optimized score"
+  ],
+  "stage_count_reporting": {
+    "file": "threshold_stage_counts.csv",
+    "keys": [
+      "model",
+      "metric",
+      "quantile",
+      "stage"
+    ],
+    "stages": [
+      "clean",
+      "mild",
+      "medium"
+    ],
+    "fields": [
+      "n",
+      "positives",
+      "negatives",
+      "warnings",
+      "TP",
+      "FP",
+      "TN",
+      "FN"
+    ],
+    "descriptive_only": true,
+    "stage_specific_threshold_selection": false,
+    "intervals": false
+  },
+  "cluster_alarm_reporting": {
+    "file": "cluster_alarm_summary.csv",
+    "keys": [
+      "model",
+      "metric",
+      "quantile",
+      "sample_group_key"
+    ],
+    "clusters": "sample_group_key values with eligible one-step rows for that model",
+    "fields": [
+      "row_count",
+      "warning_row_count",
+      "any_warning",
+      "c_to_w_row_count",
+      "any_c_to_w",
+      "warnings_on_c_to_w_rows",
+      "warnings_on_c_to_c_rows"
+    ],
+    "co_occurrence_summary": "2x2 count of clusters: any_warning x any_c_to_w per model/metric/quantile",
+    "interpretation": "co-occurrence only; warning and C->W need not be in the same row",
+    "cluster_precision": false,
+    "cluster_recall": false
+  },
+  "threshold_bootstrap_rule": "reestimate_per_replicate",
+  "threshold_bootstrap": {
+    "draw_matrix": "the frozen Phase-2D matrix (draw_matrix_hash); no new matrix",
+    "steps": [
+      "draw the 20 original sample clusters of the replicate (one row of the frozen matrix)",
+      "retain every eligible evaluation row of each drawn cluster, once per draw",
+      "construct the replicate clean-correct reference from the drawn clusters that have a clean-correct reference, once per draw",
+      "recompute q90/q95 from the replicate reference with the same linear quantile rule",
+      "apply the replicate-specific threshold, with the strict > rule, to the replicate evaluation rows"
+    ],
+    "full_data_threshold_inside_replicates": false,
+    "captures": [
+      "reference-threshold estimation uncertainty",
+      "evaluation-row sampling uncertainty"
+    ],
+    "point_estimates": "full-data thresholds on the full observed rows",
+    "statistics": [
+      "threshold",
+      "recall",
+      "precision",
+      "specificity",
+      "false_positive_rate",
+      "false_negative_rate",
+      "warning_rate"
+    ],
+    "paired_cross_model_differences": false
+  },
+  "minimum_reference_draws": 5,
+  "bootstrap_validity": {
+    "all_statistics": "replicate reference draws >= 5",
+    "threshold": "replicate reference draws >= 5",
+    "recall": ">= 1 positive row",
+    "false_negative_rate": ">= 1 positive row",
+    "specificity": ">= 1 negative row",
+    "false_positive_rate": ">= 1 negative row",
+    "precision": ">= 1 warning",
+    "warning_rate": ">= 1 evaluation row",
+    "track": [
+      "valid_replicates",
+      "invalid_replicates",
+      "valid_fraction"
+    ]
+  },
+  "minimum_valid_fraction": 0.95,
+  "confidence_level": 0.95,
+  "interval": {
+    "type": "percentile",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "percentile_method": "numpy.percentile(..., method='linear') over valid replicates",
+    "if_valid_fraction_below_minimum": "not estimable"
+  },
+  "long_answer_counts": {
+    "caveat_wording": "Under the frozen exact-match protocol, most 7B failure events coincide with a transition to a 5+ token response.",
+    "7b": {
+      "with_5plus_token_failure_response": 15,
+      "c_to_w_events": 19
+    },
+    "3b": {
+      "with_5plus_token_failure_response": 0,
+      "c_to_w_events": 17
+    },
+    "remove_events": false,
+    "relabel_events": false,
+    "short_answer_only_threshold_estimate": false
+  },
+  "cross_model_interpretation": {
+    "presentation": "3B and 7B side by side only; no paired threshold-performance difference intervals; no ranking",
+    "limitations": [
+      "eligible evaluation rows differ",
+      "prevalence differs",
+      "clean-reference n and content differ",
+      "the same nominal quantile yields different actual clean-reference exceedance rates",
+      "failure composition differs",
+      "positive counts are small"
+    ]
+  },
+  "no_delta_thresholds": true,
+  "no_future_target_thresholds": true,
+  "no_optimization": true,
+  "target_labels_used_for_threshold_selection": false,
+  "future_delta_threshold_requirement": "a separately frozen nested leave-one-sample-group-out procedure; no delta threshold selected and evaluated on the same rows",
+  "planned_outputs": {
+    "evaluator_script": "scripts/evaluate_3b_7b_threshold_rules.py (not created in this checkpoint)",
+    "directory": "results/3b_7b_comparison/phase2d_thresholds/",
+    "files": [
+      "clean_reference_support.csv",
+      "threshold_values.csv",
+      "threshold_performance.csv",
+      "threshold_stage_counts.csv",
+      "cluster_alarm_summary.csv",
+      "threshold_bootstrap_intervals.csv",
+      "THRESHOLD_RESULTS.md"
+    ],
+    "figures": "none planned",
+    "csv_float_format": "Python repr (full precision); markdown tables 3 decimals"
+  }
+}
