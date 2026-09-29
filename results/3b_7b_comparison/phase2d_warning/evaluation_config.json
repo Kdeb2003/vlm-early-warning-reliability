@@ -1,0 +1,903 @@
+{
+  "methods_version": "phase2d-methods-v1",
+  "status": "Pre-registered protocol. Frozen before any warning-performance value was calculated.",
+  "parent_commit": "2d4e0dd7123de0cdf2add77b95604906bbef3620",
+  "branch": "kushal-3b-7b-analysis",
+  "inputs": {
+    "directory": "results/3b_7b_comparison/phase2c_prefailure/",
+    "files": {
+      "future_failure_opportunities.csv": {
+        "rows": 360,
+        "sha256_lf_bytes": "31445c144420429dc5d978e405092d3237f04a2b826b3fcc1263bd98ddcc0f5d"
+      },
+      "one_step_opportunities.csv": {
+        "rows": 360,
+        "sha256_lf_bytes": "62e2d507d9f59c73b75ddd6d3ed3ac9910c8e17bce643dd0c5138ba681707696"
+      },
+      "prefailure_events.csv": {
+        "rows": 36,
+        "sha256_lf_bytes": "e437e25009e5fce39d3d69cb990d6de5267c368d6b2605c99019b8b3b1a04faa"
+      },
+      "prefailure_stages.csv": {
+        "rows": 72,
+        "sha256_lf_bytes": "5e1edcfc512c404e7f33cd5f509f5898f89a1a45c17082468ed02c086958a514"
+      }
+    },
+    "hash_source": "results/3b_7b_comparison/phase2c_prefailure/PHASE2C_VALIDATION.md",
+    "id_columns_read_as_strings": true
+  },
+  "correctness_protocol": "Frozen exact-match correctness (normalize: lowercase, strip, delete string.punctuation, collapse whitespace; exact equality). No semantic equivalence, substring or synonym matching, LLM judging or manual relabeling.",
+  "models": [
+    "3b",
+    "7b"
+  ],
+  "model_separation": {
+    "evaluate_models_separately": true,
+    "pooled_raw_uncertainty_values": false,
+    "common_raw_threshold": false,
+    "cross_model_standardization": false,
+    "cross_model_comparison": "performance statistics only"
+  },
+  "bootstrap_seed": 20260929,
+  "bootstrap_replicates": 10000,
+  "confidence_level": 0.95,
+  "minimum_valid_fraction": 0.95,
+  "cluster_sampling_unit": "sample_group_key",
+  "cluster_universe_size": 20,
+  "cluster_universe_order": "lexicographic string sort of sample_group_key",
+  "cluster_universe": [
+    "2327964/17195070",
+    "2332903/06318632",
+    "2334989/11156376",
+    "2340293/01575935",
+    "2342823/12947933",
+    "2349790/06838033",
+    "2352009/05925312",
+    "2352191/13664499",
+    "2353402/0121906",
+    "2353910/08771781",
+    "2370567/16246462",
+    "2372563/14618469",
+    "2372873/0689015",
+    "2384946/19834121",
+    "2385984/12278988",
+    "2400861/08223880",
+    "2401001/14289605",
+    "2406719/07490126",
+    "2410522/05831963",
+    "713470/141034863"
+  ],
+  "eligible_cluster_counts": {
+    "3b": 18,
+    "7b": 17,
+    "overall_distinct": 18
+  },
+  "clusters_without_eligible_rows": {
+    "3b": [
+      "2385984/12278988",
+      "713470/141034863"
+    ],
+    "7b": [
+      "2384946/19834121",
+      "2385984/12278988",
+      "713470/141034863"
+    ]
+  },
+  "bootstrap": {
+    "method": "nonparametric cluster bootstrap over the full original 20-sample universe",
+    "rng": "numpy.random.Generator(numpy.random.PCG64(20260929))",
+    "draw_matrix": "rng.integers(0, 20, size=(10000, 20)); entries index cluster_universe",
+    "draws_per_replicate": 20,
+    "with_replacement": true,
+    "cluster_selected_k_times": "all eligible rows of the cluster are included k times",
+    "cluster_without_eligible_rows": "contributes zero rows for that model/population",
+    "shared_draw_matrix_for": [
+      "all five metrics",
+      "all signal representations",
+      "AUROC",
+      "AUPRC",
+      "both targets",
+      "all populations",
+      "3b",
+      "7b",
+      "paired cross-model differences"
+    ],
+    "replicate_invalid_if": "either class (positive or negative) is absent from the replicate rows of that estimate",
+    "invalid_replicates": "counted and recorded per estimate; excluded from the interval",
+    "interval": "percentile",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "percentile_method": "numpy.percentile(..., method='linear') over valid replicates",
+    "ci_if_valid_fraction_below_minimum": "not estimable",
+    "point_estimate": "computed on the full observed data (not the bootstrap mean)",
+    "coverage_caveat": "With only 20 clusters, percentile intervals may have less than nominal coverage."
+  },
+  "primary_target": {
+    "name": "target_next_stage_failure",
+    "table": "one_step_opportunities.csv",
+    "eligible_population": "currently exact-match-correct FROM stages of adjacent transitions (clean->mild, mild->medium, medium->severe)",
+    "positive": "C->W",
+    "negative": "C->C",
+    "excluded": [
+      "W->W",
+      "W->C"
+    ],
+    "horizon": "one step"
+  },
+  "secondary_target": {
+    "name": "target_future_c_to_w",
+    "table": "future_failure_opportunities.csv",
+    "eligible_population": "currently exact-match-correct clean/mild/medium stages",
+    "positive": "a later C->W exists in the same trajectory",
+    "negative": "no later C->W exists in the same trajectory",
+    "reason_secondary": "horizons differ by current stage",
+    "horizon_by_stage": {
+      "clean": 3,
+      "mild": 2,
+      "medium": 1
+    },
+    "horizon_column": "ctx_remaining_steps",
+    "preferred_reporting": "stage-stratified (current stage / remaining_steps)",
+    "pooled_result": "secondary; must state that horizons are mixed",
+    "note": "At medium the future target has identical rows and labels to the one-step target."
+  },
+  "metric_order": [
+    "mean_generated_token_probability",
+    "min_generated_token_probability",
+    "mean_predictive_entropy",
+    "max_predictive_entropy",
+    "mean_token_nll"
+  ],
+  "signal_families": {
+    "raw": {
+      "tier": "primary",
+      "column_pattern": "pred_{metric}",
+      "eligible_stages": [
+        "clean",
+        "mild",
+        "medium"
+      ]
+    },
+    "delta_from_clean": {
+      "tier": "secondary_A",
+      "column_pattern": "pred_{metric}_delta_from_clean",
+      "eligible_stages": [
+        "mild",
+        "medium"
+      ],
+      "clean_rows": "never used"
+    },
+    "delta_from_previous": {
+      "tier": "secondary_B",
+      "column_pattern": "pred_{metric}_delta_from_previous",
+      "eligible_stages": [
+        "mild",
+        "medium"
+      ],
+      "clean_rows": "never used; never imputed"
+    },
+    "raw_same_rows_comparator": {
+      "tier": "required_comparator",
+      "column_pattern": "pred_{metric}",
+      "eligible_stages": [
+        "mild",
+        "medium"
+      ],
+      "note": "raw metrics on exactly the rows used by the delta analyses"
+    },
+    "mild_identity": "At mild, delta_from_clean == delta_from_previous for all five metrics; the two delta families differ only at medium."
+  },
+  "risk_orientation": {
+    "rule": "evaluation score = sign * source value; higher score = greater hypothesized failure risk; canonical source values unchanged",
+    "raw": {
+      "mean_generated_token_probability": {
+        "source_column": "pred_mean_generated_token_probability",
+        "sign": -1
+      },
+      "min_generated_token_probability": {
+        "source_column": "pred_min_generated_token_probability",
+        "sign": -1
+      },
+      "mean_predictive_entropy": {
+        "source_column": "pred_mean_predictive_entropy",
+        "sign": 1
+      },
+      "max_predictive_entropy": {
+        "source_column": "pred_max_predictive_entropy",
+        "sign": 1
+      },
+      "mean_token_nll": {
+        "source_column": "pred_mean_token_nll",
+        "sign": 1
+      }
+    },
+    "delta_from_clean": {
+      "mean_generated_token_probability": {
+        "source_column": "pred_mean_generated_token_probability_delta_from_clean",
+        "sign": -1
+      },
+      "min_generated_token_probability": {
+        "source_column": "pred_min_generated_token_probability_delta_from_clean",
+        "sign": -1
+      },
+      "mean_predictive_entropy": {
+        "source_column": "pred_mean_predictive_entropy_delta_from_clean",
+        "sign": 1
+      },
+      "max_predictive_entropy": {
+        "source_column": "pred_max_predictive_entropy_delta_from_clean",
+        "sign": 1
+      },
+      "mean_token_nll": {
+        "source_column": "pred_mean_token_nll_delta_from_clean",
+        "sign": 1
+      }
+    },
+    "delta_from_previous": {
+      "mean_generated_token_probability": {
+        "source_column": "pred_mean_generated_token_probability_delta_from_previous",
+        "sign": -1
+      },
+      "min_generated_token_probability": {
+        "source_column": "pred_min_generated_token_probability_delta_from_previous",
+        "sign": -1
+      },
+      "mean_predictive_entropy": {
+        "source_column": "pred_mean_predictive_entropy_delta_from_previous",
+        "sign": 1
+      },
+      "max_predictive_entropy": {
+        "source_column": "pred_max_predictive_entropy_delta_from_previous",
+        "sign": 1
+      },
+      "mean_token_nll": {
+        "source_column": "pred_mean_token_nll_delta_from_previous",
+        "sign": 1
+      }
+    },
+    "raw_same_rows_comparator": "identical to raw",
+    "delta_definition": "delta = current - reference",
+    "choose_orientation_from_observed_performance": false,
+    "flip_auroc_after_calculation": false,
+    "auroc_below_0_5": "reported as observed (< 0.5)"
+  },
+  "primary_performance_metrics": [
+    "AUROC",
+    "AUPRC"
+  ],
+  "performance_metric_definitions": {
+    "AUROC": "Mann-Whitney probability that a random positive row has a higher evaluation score than a random negative row; tied scores count 0.5 (midrank).",
+    "AUPRC": "Average precision on a step-function precision-recall curve with tied scores grouped: AP = sum_k (R_k - R_{k-1}) * P_k over distinct score thresholds in descending order.",
+    "positive_prevalence": "positive / n; the no-skill PR baseline shown beside every AUPRC",
+    "auprc_cross_model_caution": "AUPRC differences between models are not interpreted without noting their different prevalences."
+  },
+  "reported_with_every_estimate": [
+    "n",
+    "positive",
+    "negative",
+    "positive_prevalence",
+    "eligible_clusters",
+    "positive_clusters",
+    "valid_replicates",
+    "invalid_replicates"
+  ],
+  "stage_support_rule": {
+    "min_positive_rows": 5,
+    "min_negative_rows": 5,
+    "min_positive_clusters": 4,
+    "applies_to": "every estimate (binding for stage-specific populations; all pooled populations meet it)",
+    "if_unmet": "report support only; performance = not estimated",
+    "stage_specific_estimates": "exploratory"
+  },
+  "paired_difference_orientation": "7B_minus_3B",
+  "paired_comparison": {
+    "same_bootstrap_draw_for_both_models": true,
+    "primary": "AUROC difference (P1, five metrics)",
+    "auprc_difference": "descriptive only because prevalence differs",
+    "replicate_valid_only_if": "both model-specific statistics are valid in that replicate",
+    "computed_only_if": "both models meet the stage-support rule for that population",
+    "population_caveat": "3B and 7B eligible populations differ because eligibility is conditioned on each model being currently exact-match correct; cross-model performance differences do not compare identical sets of rows."
+  },
+  "analysis_plan": [
+    {
+      "id": "P1",
+      "tier": "primary",
+      "target": "one_step",
+      "signal_family": "raw",
+      "population": "all_eligible",
+      "stages": [
+        "clean",
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Primary pre-specified family: 5 metrics x 2 models = 10 estimates."
+    },
+    {
+      "id": "S1-clean",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "raw",
+      "population": "clean",
+      "stages": [
+        "clean"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Stage-specific; subject to the stage-support rule."
+    },
+    {
+      "id": "S1-mild",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "raw",
+      "population": "mild",
+      "stages": [
+        "mild"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Stage-specific; subject to the stage-support rule."
+    },
+    {
+      "id": "S1-medium",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "raw",
+      "population": "medium",
+      "stages": [
+        "medium"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Stage-specific; subject to the stage-support rule."
+    },
+    {
+      "id": "S2",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "delta_from_clean",
+      "population": "delta_eligible",
+      "stages": [
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Secondary A."
+    },
+    {
+      "id": "S3",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "delta_from_previous",
+      "population": "delta_eligible",
+      "stages": [
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Secondary B."
+    },
+    {
+      "id": "S4",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "raw_same_rows_comparator",
+      "population": "delta_eligible",
+      "stages": [
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Required comparator for S2/S3 (identical rows)."
+    },
+    {
+      "id": "S5-delta_from_clean-mild",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "delta_from_clean",
+      "population": "mild",
+      "stages": [
+        "mild"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "At mild, delta_from_previous is identical to delta_from_clean by construction."
+    },
+    {
+      "id": "S5-delta_from_clean-medium",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "delta_from_clean",
+      "population": "medium",
+      "stages": [
+        "medium"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Stage-specific."
+    },
+    {
+      "id": "S5-delta_from_previous-mild",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "delta_from_previous",
+      "population": "mild",
+      "stages": [
+        "mild"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "At mild, delta_from_previous is identical to delta_from_clean by construction."
+    },
+    {
+      "id": "S5-delta_from_previous-medium",
+      "tier": "secondary",
+      "target": "one_step",
+      "signal_family": "delta_from_previous",
+      "population": "medium",
+      "stages": [
+        "medium"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Stage-specific."
+    },
+    {
+      "id": "F1-clean",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "raw",
+      "population": "clean",
+      "stages": [
+        "clean"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Horizon: remaining_steps = 3."
+    },
+    {
+      "id": "F1-mild",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "raw",
+      "population": "mild",
+      "stages": [
+        "mild"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Horizon: remaining_steps = 2."
+    },
+    {
+      "id": "F1-medium",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "raw",
+      "population": "medium",
+      "stages": [
+        "medium"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Horizon: remaining_steps = 1; identical rows and labels to S1-medium (not independent)."
+    },
+    {
+      "id": "F2",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "raw",
+      "population": "all_eligible",
+      "stages": [
+        "clean",
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Pooled future target; horizons mixed (remaining_steps 1-3)."
+    },
+    {
+      "id": "F3",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "delta_from_clean",
+      "population": "delta_eligible",
+      "stages": [
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Horizons mixed (remaining_steps 1-2)."
+    },
+    {
+      "id": "F4",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "delta_from_previous",
+      "population": "delta_eligible",
+      "stages": [
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Horizons mixed (remaining_steps 1-2)."
+    },
+    {
+      "id": "F5",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "raw_same_rows_comparator",
+      "population": "delta_eligible",
+      "stages": [
+        "mild",
+        "medium"
+      ],
+      "stage_specific": false,
+      "exploratory": false,
+      "note": "Required comparator for F3/F4; horizons mixed (1-2)."
+    },
+    {
+      "id": "F6-delta_from_clean-mild",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "delta_from_clean",
+      "population": "mild",
+      "stages": [
+        "mild"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "At mild, delta_from_previous is identical to delta_from_clean by construction."
+    },
+    {
+      "id": "F6-delta_from_clean-medium",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "delta_from_clean",
+      "population": "medium",
+      "stages": [
+        "medium"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Identical rows and labels to S5 at medium (not independent)."
+    },
+    {
+      "id": "F6-delta_from_previous-mild",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "delta_from_previous",
+      "population": "mild",
+      "stages": [
+        "mild"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "At mild, delta_from_previous is identical to delta_from_clean by construction."
+    },
+    {
+      "id": "F6-delta_from_previous-medium",
+      "tier": "secondary",
+      "target": "future",
+      "signal_family": "delta_from_previous",
+      "population": "medium",
+      "stages": [
+        "medium"
+      ],
+      "stage_specific": true,
+      "exploratory": true,
+      "note": "Identical rows and labels to S5 at medium (not independent)."
+    }
+  ],
+  "structural_support": {
+    "one_step": {
+      "all_eligible": {
+        "3b": {
+          "n": 198,
+          "positive": 17,
+          "negative": 181,
+          "eligible_clusters": 18,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 162,
+          "positive": 19,
+          "negative": 143,
+          "eligible_clusters": 17,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 15,
+          "support_rule_met": true
+        }
+      },
+      "delta_eligible": {
+        "3b": {
+          "n": 130,
+          "positive": 15,
+          "negative": 115,
+          "eligible_clusters": 18,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 106,
+          "positive": 15,
+          "negative": 91,
+          "eligible_clusters": 17,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 11,
+          "support_rule_met": true
+        }
+      },
+      "clean": {
+        "3b": {
+          "n": 68,
+          "positive": 2,
+          "negative": 66,
+          "eligible_clusters": 17,
+          "positive_clusters": 1,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": false
+        },
+        "7b": {
+          "n": 56,
+          "positive": 4,
+          "negative": 52,
+          "eligible_clusters": 14,
+          "positive_clusters": 3,
+          "positives_with_5plus_token_failure_response": 4,
+          "support_rule_met": false
+        }
+      },
+      "mild": {
+        "3b": {
+          "n": 69,
+          "positive": 8,
+          "negative": 61,
+          "eligible_clusters": 18,
+          "positive_clusters": 5,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 57,
+          "positive": 8,
+          "negative": 49,
+          "eligible_clusters": 17,
+          "positive_clusters": 7,
+          "positives_with_5plus_token_failure_response": 7,
+          "support_rule_met": true
+        }
+      },
+      "medium": {
+        "3b": {
+          "n": 61,
+          "positive": 7,
+          "negative": 54,
+          "eligible_clusters": 16,
+          "positive_clusters": 5,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 49,
+          "positive": 7,
+          "negative": 42,
+          "eligible_clusters": 16,
+          "positive_clusters": 6,
+          "positives_with_5plus_token_failure_response": 4,
+          "support_rule_met": true
+        }
+      }
+    },
+    "future": {
+      "all_eligible": {
+        "3b": {
+          "n": 198,
+          "positive": 36,
+          "negative": 162,
+          "eligible_clusters": 18,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 162,
+          "positive": 36,
+          "negative": 126,
+          "eligible_clusters": 17,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 27,
+          "support_rule_met": true
+        }
+      },
+      "delta_eligible": {
+        "3b": {
+          "n": 130,
+          "positive": 22,
+          "negative": 108,
+          "eligible_clusters": 18,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 106,
+          "positive": 22,
+          "negative": 84,
+          "eligible_clusters": 17,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 15,
+          "support_rule_met": true
+        }
+      },
+      "clean": {
+        "3b": {
+          "n": 68,
+          "positive": 14,
+          "negative": 54,
+          "eligible_clusters": 17,
+          "positive_clusters": 8,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 56,
+          "positive": 14,
+          "negative": 42,
+          "eligible_clusters": 14,
+          "positive_clusters": 6,
+          "positives_with_5plus_token_failure_response": 12,
+          "support_rule_met": true
+        }
+      },
+      "mild": {
+        "3b": {
+          "n": 69,
+          "positive": 15,
+          "negative": 54,
+          "eligible_clusters": 18,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 57,
+          "positive": 15,
+          "negative": 42,
+          "eligible_clusters": 17,
+          "positive_clusters": 9,
+          "positives_with_5plus_token_failure_response": 11,
+          "support_rule_met": true
+        }
+      },
+      "medium": {
+        "3b": {
+          "n": 61,
+          "positive": 7,
+          "negative": 54,
+          "eligible_clusters": 16,
+          "positive_clusters": 5,
+          "positives_with_5plus_token_failure_response": 0,
+          "support_rule_met": true
+        },
+        "7b": {
+          "n": 49,
+          "positive": 7,
+          "negative": 42,
+          "eligible_clusters": 16,
+          "positive_clusters": 6,
+          "positives_with_5plus_token_failure_response": 4,
+          "support_rule_met": true
+        }
+      }
+    }
+  },
+  "long_answer_counts": {
+    "definition": "C->W events whose failure (destination) response has >= 5 non-special answer tokens",
+    "7b": {
+      "with_5plus_token_failure_response": 15,
+      "c_to_w_events": 19
+    },
+    "3b": {
+      "with_5plus_token_failure_response": 0,
+      "c_to_w_events": 17
+    },
+    "by_failure_stage": {
+      "3b": {
+        "mild": {
+          "c_to_w_events": 2,
+          "with_5plus_token_failure_response": 0
+        },
+        "medium": {
+          "c_to_w_events": 8,
+          "with_5plus_token_failure_response": 0
+        },
+        "severe": {
+          "c_to_w_events": 7,
+          "with_5plus_token_failure_response": 0
+        }
+      },
+      "7b": {
+        "mild": {
+          "c_to_w_events": 4,
+          "with_5plus_token_failure_response": 4
+        },
+        "medium": {
+          "c_to_w_events": 8,
+          "with_5plus_token_failure_response": 7
+        },
+        "severe": {
+          "c_to_w_events": 7,
+          "with_5plus_token_failure_response": 4
+        }
+      }
+    },
+    "caveat_wording": "Under the frozen exact-match protocol, most 7B failure events coincide with a transition to a 5+ token response.",
+    "remove_events": false,
+    "relabel_events": false,
+    "semantic_target": false,
+    "short_answer_7b_events": 4,
+    "short_answer_7b_standalone_estimate": false
+  },
+  "threshold_free_first": true,
+  "threshold_analysis": {
+    "status": "deferred planned secondary work; no threshold selected or calculated",
+    "order": "AUROC/AUPRC are evaluated before any threshold-based warning rule",
+    "primary_candidate_raw": "model-specific correct-clean distribution quantile threshold; target-outcome-label-free but conditioned on current exact-match correctness",
+    "quantile": "not selected; candidates such as 0.90 or 0.95 must be frozen before use",
+    "label_selected_thresholds": "nested leave-one-sample-group-out evaluation",
+    "bootstrap_trained_thresholds_as_primary": false
+  },
+  "false_alarm_definitions": {
+    "one_step": "warning at a currently-correct stage AND next stage remains correct (C->C)",
+    "future": "warning at a currently-correct stage AND no later C->W in that trajectory",
+    "levels": [
+      "row",
+      "sample_cluster"
+    ],
+    "reason_for_levels": "clean states are repeated across the four family trajectories of a sample"
+  },
+  "multiplicity": {
+    "primary_family": "5 raw metrics x one-step target x 2 models = 10 model/metric estimates",
+    "primary_family_size": 10,
+    "report_all_metrics_in_metric_order": true,
+    "retrospective_best_metric_selection": false,
+    "p_value_significance_testing": false,
+    "report": "point estimates and cluster-bootstrap uncertainty intervals",
+    "secondary_labelling": "all delta and future-target analyses are labelled secondary",
+    "known_redundancy": "For single-token answers mean probability = min probability and mean entropy = max entropy; agreement between these paired metrics is not independent confirmation."
+  },
+  "known_structural_properties": [
+    "Clean-stage predictor values of a model/sample are repeated across the four family trajectories (tied scores; labels may differ).",
+    "The future target at medium duplicates the one-step target at medium.",
+    "Eligibility is conditioned on current exact-match correctness, which is ground-truth dependent.",
+    "Each model has positives in only 9 sample clusters for the primary target; intervals are expected to be wide."
+  ],
+  "planned_outputs": {
+    "evaluator_script": "scripts/evaluate_3b_7b_early_warning.py (not created in this checkpoint)",
+    "directory": "results/3b_7b_comparison/phase2d_warning/",
+    "files": [
+      "support_counts.csv",
+      "signal_performance.csv",
+      "cluster_bootstrap_intervals.csv",
+      "bootstrap_validity.csv",
+      "cross_model_performance_differences.csv",
+      "long_answer_composition.csv",
+      "PHASE2D_RESULTS.md"
+    ],
+    "figures": "none planned in the first evaluator block",
+    "csv_float_format": "Python repr (full precision); markdown tables 3 decimals"
+  }
+}
