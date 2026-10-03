@@ -1,0 +1,1899 @@
+{
+  "image_id": "2340293",
+  "question_id": "01575935",
+  "question": "Where does the cyclist stand on?",
+  "ground_truth": "path",
+  "generated_answer": "sidewalk",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "c747f21f03e7d0792c30766310bd7d8de17eeeb3",
+  "dtype": "bfloat16",
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 16,
+  "entropy_log_base": "natural",
+  "entropy_unit": "nats",
+  "generated_token_ids": [
+    21027,
+    365,
+    1692,
+    151645
+  ],
+  "per_step": [
+    {
+      "step_index": 0,
+      "token_id": 21027,
+      "token_string": "sid",
+      "is_special_token": false,
+      "generated_token_probability": 0.3104574382305145,
+      "predictive_entropy": 2.7598066329956055
+    },
+    {
+      "step_index": 1,
+      "token_id": 365,
+      "token_string": "ew",
+      "is_special_token": false,
+      "generated_token_probability": 0.9992355108261108,
+      "predictive_entropy": 0.008583291433751583
+    },
+    {
+      "step_index": 2,
+      "token_id": 1692,
+      "token_string": "alk",
+      "is_special_token": false,
+      "generated_token_probability": 0.9995000958442688,
+      "predictive_entropy": 0.00537410331889987
+    },
+    {
+      "step_index": 3,
+      "token_id": 151645,
+      "token_string": "<|im_end|>",
+      "is_special_token": true,
+      "generated_token_probability": 0.9950456619262695,
+      "predictive_entropy": 0.04575217887759209
+    }
+  ],
+  "excluded_special_token_steps": [
+    3
+  ],
+  "mean_generated_token_probability": 0.7697310149669647,
+  "min_generated_token_probability": 0.3104574382305145,
+  "mean_predictive_entropy": 0.924588009249419,
+  "max_predictive_entropy": 2.7598066329956055,
+  "mean_token_nll": 0.39032442421348107,
+  "num_generated_steps": 4,
+  "num_non_special_answer_tokens": 3,
+  "timestamp": "2026-09-29T21:08:52.012013+00:00",
+  "result_schema_version": "token_diagnostics_v1",
+  "condition_index": 6,
+  "condition_key": "clean/clean/2340293_01575935",
+  "condition_type": "clean",
+  "corruption_family": "clean",
+  "condition_severity": "clean",
+  "corruption_parameters": {},
+  "input_image_path": "/home/hpc/v123be/v123be30/vlm-ewr-pilot20/data/2340293.jpg",
+  "image_sha256": "5999ce8d49c49f42e1e33b2a8ad2b297f6c999d5a4c0ecbe853f59cd3cb53045",
+  "normalized_generated_answer": "sidewalk",
+  "normalized_ground_truth": "path",
+  "is_correct": false,
+  "normalization": [
+    "lowercase",
+    "strip leading/trailing whitespace",
+    "delete string.punctuation",
+    "collapse internal whitespace runs to one space",
+    "exact normalized-string comparison"
+  ],
+  "generation_kwargs": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 16,
+    "return_dict_in_generate": true,
+    "output_scores": true,
+    "output_logits": true
+  },
+  "checkpoint_generation_config": {
+    "do_sample": true,
+    "temperature": 1e-06,
+    "repetition_penalty": 1.05,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "transformers_version": "5.17.0"
+  },
+  "greedy_validation": "generated token id == argmax(processed outputs.scores) at every generated step, including special/EOS steps (enforced by run_clean_pilot.process_sample; any mismatch stops the run)",
+  "prompt_template": "Answer the following question with only a short answer.\nDo not provide an explanation.\n\nQuestion: {question}\n",
+  "model_slug": "qwen2_5_vl_3b",
+  "config_path": "configs/qwen2_5_vl_3b.yaml",
+  "config_sha256": "84292ffde00e951a6da8b93e0ef246c33ac50b9cfa3c80c5538915af975fabf6",
+  "prompt_template_sha256": "75da44f77867ba297c72c50bc250e9b3db8ee971600eb16521950664403a8fae",
+  "inherited_repetition_penalty": 1.05,
+  "active_logits_processors": [
+    "RepetitionPenaltyLogitsProcessor(penalty=1.05)"
+  ],
+  "top_k": 20,
+  "run_mode": "production",
+  "output_root": "results/token_diagnostics/qwen2_5_vl_3b",
+  "vocabulary": {
+    "logits_dim": 151936,
+    "tokenizer_len": 151665,
+    "unassigned_id_range": [
+      151665,
+      151935
+    ],
+    "num_unassigned_ids": 271,
+    "added_token_id_range": [
+      151643,
+      151664
+    ],
+    "special_token_ids": [
+      151643,
+      151644,
+      151645,
+      151646,
+      151647,
+      151648,
+      151649,
+      151650,
+      151651,
+      151652,
+      151653,
+      151654,
+      151655,
+      151656
+    ],
+    "eos_token_ids": [
+      151645,
+      151643
+    ]
+  },
+  "eos_reached": true,
+  "hit_max_new_tokens": false,
+  "stop_reason": "eos",
+  "step_diagnostics": [
+    {
+      "step_index": 0,
+      "token_id": 21027,
+      "is_special_token": false,
+      "included_in_answer_aggregates": true,
+      "raw": {
+        "chosen_token_logit": 18.375,
+        "chosen_token_probability": 0.3104574382305145,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "predictive_entropy": 2.7598066329956055,
+        "full_probability_mass": 1.0000005034212547,
+        "top1_probability": 0.3104574382305145,
+        "top2_probability": 0.2417844831943512,
+        "top1_minus_top2_probability_margin": 0.06867295503616333,
+        "top1_logit": 18.375,
+        "top2_logit": 18.125,
+        "top1_minus_top2_logit_margin": 0.25,
+        "top20_probability_mass": 0.8900669077411294,
+        "top_k_boundary_tie": false,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 21027,
+            "token_string": "sid",
+            "token_text": "sid",
+            "token_status": "regular",
+            "logit": 18.375,
+            "probability": 0.3104574382305145
+          },
+          {
+            "rank": 2,
+            "token_id": 2343,
+            "token_string": "path",
+            "token_text": "path",
+            "token_status": "regular",
+            "logit": 18.125,
+            "probability": 0.2417844831943512
+          },
+          {
+            "rank": 3,
+            "token_id": 65,
+            "token_string": "b",
+            "token_text": "b",
+            "token_status": "regular",
+            "logit": 17.125,
+            "probability": 0.08894754201173782
+          },
+          {
+            "rank": 4,
+            "token_id": 8546,
+            "token_string": "road",
+            "token_text": "road",
+            "token_status": "regular",
+            "logit": 17.125,
+            "probability": 0.08894754201173782
+          },
+          {
+            "rank": 5,
+            "token_id": 55155,
+            "token_string": "bike",
+            "token_text": "bike",
+            "token_status": "regular",
+            "logit": 16.75,
+            "probability": 0.06113269180059433
+          },
+          {
+            "rank": 6,
+            "token_id": 1951,
+            "token_string": "ground",
+            "token_text": "ground",
+            "token_status": "regular",
+            "logit": 15.4375,
+            "probability": 0.01645364612340927
+          },
+          {
+            "rank": 7,
+            "token_id": 67,
+            "token_string": "d",
+            "token_text": "d",
+            "token_status": "regular",
+            "logit": 15.125,
+            "probability": 0.01203774381428957
+          },
+          {
+            "rank": 8,
+            "token_id": 2929,
+            "token_string": "side",
+            "token_text": "side",
+            "token_status": "regular",
+            "logit": 14.9375,
+            "probability": 0.009979640133678913
+          },
+          {
+            "rank": 9,
+            "token_id": 6874,
+            "token_string": "ped",
+            "token_text": "ped",
+            "token_status": "regular",
+            "logit": 14.625,
+            "probability": 0.007301260717213154
+          },
+          {
+            "rank": 10,
+            "token_id": 79,
+            "token_string": "p",
+            "token_text": "p",
+            "token_status": "regular",
+            "logit": 14.5625,
+            "probability": 0.006858899258077145
+          },
+          {
+            "rank": 11,
+            "token_id": 21621,
+            "token_string": "cycle",
+            "token_text": "cycle",
+            "token_status": "regular",
+            "logit": 14.5625,
+            "probability": 0.006858899258077145
+          },
+          {
+            "rank": 12,
+            "token_id": 5334,
+            "token_string": "foot",
+            "token_text": "foot",
+            "token_status": "regular",
+            "logit": 14.4375,
+            "probability": 0.006052957847714424
+          },
+          {
+            "rank": 13,
+            "token_id": 66,
+            "token_string": "c",
+            "token_text": "c",
+            "token_status": "regular",
+            "logit": 14.3125,
+            "probability": 0.005341716110706329
+          },
+          {
+            "rank": 14,
+            "token_id": 19059,
+            "token_string": "walk",
+            "token_text": "walk",
+            "token_status": "regular",
+            "logit": 14.3125,
+            "probability": 0.005341716110706329
+          },
+          {
+            "rank": 15,
+            "token_id": 27024,
+            "token_string": "bench",
+            "token_text": "bench",
+            "token_status": "regular",
+            "logit": 14.25,
+            "probability": 0.005018078256398439
+          },
+          {
+            "rank": 16,
+            "token_id": 33,
+            "token_string": "B",
+            "token_text": "B",
+            "token_status": "regular",
+            "logit": 14.1875,
+            "probability": 0.0047140480019152164
+          },
+          {
+            "rank": 17,
+            "token_id": 1820,
+            "token_string": "Path",
+            "token_text": "Path",
+            "token_status": "regular",
+            "logit": 13.9375,
+            "probability": 0.0036713043227791786
+          },
+          {
+            "rank": 18,
+            "token_id": 1782,
+            "token_string": "the",
+            "token_text": "the",
+            "token_status": "regular",
+            "logit": 13.875,
+            "probability": 0.0034488714300096035
+          },
+          {
+            "rank": 19,
+            "token_id": 28736,
+            "token_string": "park",
+            "token_text": "park",
+            "token_status": "regular",
+            "logit": 13.6875,
+            "probability": 0.0028592145536094904
+          },
+          {
+            "rank": 20,
+            "token_id": 77875,
+            "token_string": "trail",
+            "token_text": "trail",
+            "token_status": "regular",
+            "logit": 13.6875,
+            "probability": 0.0028592145536094904
+          }
+        ]
+      },
+      "processed": {
+        "chosen_token_score": 18.375,
+        "chosen_token_probability": 0.31046339869499207,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "full_probability_mass": 1.0000005169945725,
+        "num_nonfinite_scores": 0,
+        "top1_probability": 0.31046339869499207,
+        "top2_probability": 0.24178914725780487,
+        "top1_minus_top2_probability_margin": 0.0686742514371872,
+        "top1_score": 18.375,
+        "top2_score": 18.125,
+        "top1_minus_top2_score_margin": 0.25,
+        "top20_probability_mass": 0.8900840366259217,
+        "top_k_boundary_tie": false,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 21027,
+            "token_string": "sid",
+            "token_text": "sid",
+            "token_status": "regular",
+            "score": 18.375,
+            "probability": 0.31046339869499207,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 2,
+            "token_id": 2343,
+            "token_string": "path",
+            "token_text": "path",
+            "token_status": "regular",
+            "score": 18.125,
+            "probability": 0.24178914725780487,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 3,
+            "token_id": 65,
+            "token_string": "b",
+            "token_text": "b",
+            "token_status": "regular",
+            "score": 17.125,
+            "probability": 0.08894926309585571,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 4,
+            "token_id": 8546,
+            "token_string": "road",
+            "token_text": "road",
+            "token_status": "regular",
+            "score": 17.125,
+            "probability": 0.08894926309585571,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 5,
+            "token_id": 55155,
+            "token_string": "bike",
+            "token_text": "bike",
+            "token_status": "regular",
+            "score": 16.75,
+            "probability": 0.061133868992328644,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 6,
+            "token_id": 1951,
+            "token_string": "ground",
+            "token_text": "ground",
+            "token_status": "regular",
+            "score": 15.4375,
+            "probability": 0.016453959047794342,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 7,
+            "token_id": 67,
+            "token_string": "d",
+            "token_text": "d",
+            "token_status": "regular",
+            "score": 15.125,
+            "probability": 0.0120379738509655,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 8,
+            "token_id": 2929,
+            "token_string": "side",
+            "token_text": "side",
+            "token_status": "regular",
+            "score": 14.9375,
+            "probability": 0.009979830123484135,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 9,
+            "token_id": 6874,
+            "token_string": "ped",
+            "token_text": "ped",
+            "token_status": "regular",
+            "score": 14.625,
+            "probability": 0.007301399949938059,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 10,
+            "token_id": 79,
+            "token_string": "p",
+            "token_text": "p",
+            "token_status": "regular",
+            "score": 14.5625,
+            "probability": 0.006859030574560165,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 11,
+            "token_id": 21621,
+            "token_string": "cycle",
+            "token_text": "cycle",
+            "token_status": "regular",
+            "score": 14.5625,
+            "probability": 0.006859030574560165,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 12,
+            "token_id": 5334,
+            "token_string": "foot",
+            "token_text": "foot",
+            "token_status": "regular",
+            "score": 14.4375,
+            "probability": 0.0060530733317136765,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 13,
+            "token_id": 66,
+            "token_string": "c",
+            "token_text": "c",
+            "token_status": "regular",
+            "score": 14.3125,
+            "probability": 0.00534181809052825,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 14,
+            "token_id": 19059,
+            "token_string": "walk",
+            "token_text": "walk",
+            "token_status": "regular",
+            "score": 14.3125,
+            "probability": 0.00534181809052825,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 15,
+            "token_id": 27024,
+            "token_string": "bench",
+            "token_text": "bench",
+            "token_status": "regular",
+            "score": 14.25,
+            "probability": 0.005018174182623625,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 16,
+            "token_id": 33,
+            "token_string": "B",
+            "token_text": "B",
+            "token_status": "regular",
+            "score": 14.1875,
+            "probability": 0.004714137874543667,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 17,
+            "token_id": 1820,
+            "token_string": "Path",
+            "token_text": "Path",
+            "token_status": "regular",
+            "score": 13.9375,
+            "probability": 0.0036713744048029184,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 18,
+            "token_id": 1782,
+            "token_string": "the",
+            "token_text": "the",
+            "token_status": "regular",
+            "score": 13.875,
+            "probability": 0.0034489368554204702,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 19,
+            "token_id": 28736,
+            "token_string": "park",
+            "token_text": "park",
+            "token_status": "regular",
+            "score": 13.6875,
+            "probability": 0.002859269268810749,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 20,
+            "token_id": 77875,
+            "token_string": "trail",
+            "token_text": "trail",
+            "token_status": "regular",
+            "score": 13.6875,
+            "probability": 0.002859269268810749,
+            "in_repetition_penalty_token_set": false
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 1,
+      "token_id": 365,
+      "is_special_token": false,
+      "included_in_answer_aggregates": true,
+      "raw": {
+        "chosen_token_logit": 23.375,
+        "chosen_token_probability": 0.9992355108261108,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "predictive_entropy": 0.008583291433751583,
+        "full_probability_mass": 0.9999999733495591,
+        "top1_probability": 0.9992355108261108,
+        "top2_probability": 0.00017942293197847903,
+        "top1_minus_top2_probability_margin": 0.9990560878941324,
+        "top1_logit": 23.375,
+        "top2_logit": 14.75,
+        "top1_minus_top2_logit_margin": 8.625,
+        "top20_probability_mass": 0.9999181528160079,
+        "top_k_boundary_tie": true,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 365,
+            "token_string": "ew",
+            "token_text": "ew",
+            "token_status": "regular",
+            "logit": 23.375,
+            "probability": 0.9992355108261108
+          },
+          {
+            "rank": 2,
+            "token_id": 19059,
+            "token_string": "walk",
+            "token_text": "walk",
+            "token_status": "regular",
+            "logit": 14.75,
+            "probability": 0.00017942293197847903
+          },
+          {
+            "rank": 3,
+            "token_id": 24723,
+            "token_string": "eway",
+            "token_text": "eway",
+            "token_status": "regular",
+            "logit": 14.375,
+            "probability": 0.00012331546167843044
+          },
+          {
+            "rank": 4,
+            "token_id": 4834,
+            "token_string": "eline",
+            "token_text": "eline",
+            "token_status": "regular",
+            "logit": 14.125,
+            "probability": 9.603817306924611e-05
+          },
+          {
+            "rank": 5,
+            "token_id": 477,
+            "token_string": "est",
+            "token_text": "est",
+            "token_status": "regular",
+            "logit": 13.9375,
+            "probability": 7.961843948578462e-05
+          },
+          {
+            "rank": 6,
+            "token_id": 17366,
+            "token_string": "etr",
+            "token_text": "etr",
+            "token_status": "regular",
+            "logit": 13.375,
+            "probability": 4.536522101261653e-05
+          },
+          {
+            "rank": 7,
+            "token_id": 24035,
+            "token_string": "eward",
+            "token_text": "eward",
+            "token_status": "regular",
+            "logit": 13.25,
+            "probability": 4.0034665289567783e-05
+          },
+          {
+            "rank": 8,
+            "token_id": 87723,
+            "token_string": "ewe",
+            "token_text": "ewe",
+            "token_status": "regular",
+            "logit": 12.5,
+            "probability": 1.891103784146253e-05
+          },
+          {
+            "rank": 9,
+            "token_id": 295,
+            "token_string": "et",
+            "token_text": "et",
+            "token_status": "regular",
+            "logit": 12.375,
+            "probability": 1.6688931282260455e-05
+          },
+          {
+            "rank": 10,
+            "token_id": 4288,
+            "token_string": "esh",
+            "token_text": "esh",
+            "token_status": "regular",
+            "logit": 12.375,
+            "probability": 1.6688931282260455e-05
+          },
+          {
+            "rank": 11,
+            "token_id": 69271,
+            "token_string": "eways",
+            "token_text": "eways",
+            "token_status": "regular",
+            "logit": 12.3125,
+            "probability": 1.5677800547564402e-05
+          },
+          {
+            "rank": 12,
+            "token_id": 17750,
+            "token_string": "este",
+            "token_text": "este",
+            "token_status": "regular",
+            "logit": 11.75,
+            "probability": 8.932940545491874e-06
+          },
+          {
+            "rank": 13,
+            "token_id": 10999,
+            "token_string": "elines",
+            "token_text": "elines",
+            "token_status": "regular",
+            "logit": 11.5625,
+            "probability": 7.405667929560877e-06
+          },
+          {
+            "rank": 14,
+            "token_id": 4227,
+            "token_string": "\u0120walk",
+            "token_text": " walk",
+            "token_status": "regular",
+            "logit": 11.375,
+            "probability": 6.1395144257403444e-06
+          },
+          {
+            "rank": 15,
+            "token_id": 101178,
+            "token_string": "\u00e9\u0123\u0135\u00e8\u00b7\u00af",
+            "token_text": "\u9053\u8def",
+            "token_status": "regular",
+            "logit": 11.375,
+            "probability": 6.1395144257403444e-06
+          },
+          {
+            "rank": 16,
+            "token_id": 72775,
+            "token_string": "estre",
+            "token_text": "estre",
+            "token_status": "regular",
+            "logit": 11.3125,
+            "probability": 5.767540642409585e-06
+          },
+          {
+            "rank": 17,
+            "token_id": 27744,
+            "token_string": "ews",
+            "token_text": "ews",
+            "token_status": "regular",
+            "logit": 11.125,
+            "probability": 4.7814592107897624e-06
+          },
+          {
+            "rank": 18,
+            "token_id": 1952,
+            "token_string": "ene",
+            "token_text": "ene",
+            "token_status": "regular",
+            "logit": 11.0625,
+            "probability": 4.491765139391646e-06
+          },
+          {
+            "rank": 19,
+            "token_id": 88243,
+            "token_string": "elight",
+            "token_text": "elight",
+            "token_status": "regular",
+            "logit": 10.875,
+            "probability": 3.7238039567455417e-06
+          },
+          {
+            "rank": 20,
+            "token_id": 273,
+            "token_string": "le",
+            "token_text": "le",
+            "token_status": "regular",
+            "logit": 10.8125,
+            "probability": 3.49819015355024e-06
+          }
+        ]
+      },
+      "processed": {
+        "chosen_token_score": 23.375,
+        "chosen_token_probability": 0.9992355108261108,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "full_probability_mass": 0.9999999586988044,
+        "num_nonfinite_scores": 0,
+        "top1_probability": 0.9992355108261108,
+        "top2_probability": 0.00017942293197847903,
+        "top1_minus_top2_probability_margin": 0.9990560878941324,
+        "top1_score": 23.375,
+        "top2_score": 14.75,
+        "top1_minus_top2_score_margin": 8.625,
+        "top20_probability_mass": 0.9999181528160079,
+        "top_k_boundary_tie": true,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 365,
+            "token_string": "ew",
+            "token_text": "ew",
+            "token_status": "regular",
+            "score": 23.375,
+            "probability": 0.9992355108261108,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 2,
+            "token_id": 19059,
+            "token_string": "walk",
+            "token_text": "walk",
+            "token_status": "regular",
+            "score": 14.75,
+            "probability": 0.00017942293197847903,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 3,
+            "token_id": 24723,
+            "token_string": "eway",
+            "token_text": "eway",
+            "token_status": "regular",
+            "score": 14.375,
+            "probability": 0.00012331546167843044,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 4,
+            "token_id": 4834,
+            "token_string": "eline",
+            "token_text": "eline",
+            "token_status": "regular",
+            "score": 14.125,
+            "probability": 9.603817306924611e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 5,
+            "token_id": 477,
+            "token_string": "est",
+            "token_text": "est",
+            "token_status": "regular",
+            "score": 13.9375,
+            "probability": 7.961843948578462e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 6,
+            "token_id": 17366,
+            "token_string": "etr",
+            "token_text": "etr",
+            "token_status": "regular",
+            "score": 13.375,
+            "probability": 4.536522101261653e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 7,
+            "token_id": 24035,
+            "token_string": "eward",
+            "token_text": "eward",
+            "token_status": "regular",
+            "score": 13.25,
+            "probability": 4.0034665289567783e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 8,
+            "token_id": 87723,
+            "token_string": "ewe",
+            "token_text": "ewe",
+            "token_status": "regular",
+            "score": 12.5,
+            "probability": 1.891103784146253e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 9,
+            "token_id": 295,
+            "token_string": "et",
+            "token_text": "et",
+            "token_status": "regular",
+            "score": 12.375,
+            "probability": 1.6688931282260455e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 10,
+            "token_id": 4288,
+            "token_string": "esh",
+            "token_text": "esh",
+            "token_status": "regular",
+            "score": 12.375,
+            "probability": 1.6688931282260455e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 11,
+            "token_id": 69271,
+            "token_string": "eways",
+            "token_text": "eways",
+            "token_status": "regular",
+            "score": 12.3125,
+            "probability": 1.5677800547564402e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 12,
+            "token_id": 17750,
+            "token_string": "este",
+            "token_text": "este",
+            "token_status": "regular",
+            "score": 11.75,
+            "probability": 8.932940545491874e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 13,
+            "token_id": 10999,
+            "token_string": "elines",
+            "token_text": "elines",
+            "token_status": "regular",
+            "score": 11.5625,
+            "probability": 7.405667929560877e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 14,
+            "token_id": 4227,
+            "token_string": "\u0120walk",
+            "token_text": " walk",
+            "token_status": "regular",
+            "score": 11.375,
+            "probability": 6.1395144257403444e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 15,
+            "token_id": 101178,
+            "token_string": "\u00e9\u0123\u0135\u00e8\u00b7\u00af",
+            "token_text": "\u9053\u8def",
+            "token_status": "regular",
+            "score": 11.375,
+            "probability": 6.1395144257403444e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 16,
+            "token_id": 72775,
+            "token_string": "estre",
+            "token_text": "estre",
+            "token_status": "regular",
+            "score": 11.3125,
+            "probability": 5.767540642409585e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 17,
+            "token_id": 27744,
+            "token_string": "ews",
+            "token_text": "ews",
+            "token_status": "regular",
+            "score": 11.125,
+            "probability": 4.7814592107897624e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 18,
+            "token_id": 1952,
+            "token_string": "ene",
+            "token_text": "ene",
+            "token_status": "regular",
+            "score": 11.0625,
+            "probability": 4.491765139391646e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 19,
+            "token_id": 88243,
+            "token_string": "elight",
+            "token_text": "elight",
+            "token_status": "regular",
+            "score": 10.875,
+            "probability": 3.7238039567455417e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 20,
+            "token_id": 273,
+            "token_string": "le",
+            "token_text": "le",
+            "token_status": "regular",
+            "score": 10.8125,
+            "probability": 3.49819015355024e-06,
+            "in_repetition_penalty_token_set": false
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "token_id": 1692,
+      "is_special_token": false,
+      "included_in_answer_aggregates": true,
+      "raw": {
+        "chosen_token_logit": 25.0,
+        "chosen_token_probability": 0.9995000958442688,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "predictive_entropy": 0.00537410331889987,
+        "full_probability_mass": 1.0000000055545655,
+        "top1_probability": 0.9995000958442688,
+        "top2_probability": 0.0002611280360724777,
+        "top1_minus_top2_probability_margin": 0.9992389678081963,
+        "top1_logit": 25.0,
+        "top2_logit": 16.75,
+        "top1_minus_top2_logit_margin": 8.25,
+        "top20_probability_mass": 0.9999651034451063,
+        "top_k_boundary_tie": false,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 1692,
+            "token_string": "alk",
+            "token_text": "alk",
+            "token_status": "regular",
+            "logit": 25.0,
+            "probability": 0.9995000958442688
+          },
+          {
+            "rank": 2,
+            "token_id": 541,
+            "token_string": "all",
+            "token_text": "all",
+            "token_status": "regular",
+            "logit": 16.75,
+            "probability": 0.0002611280360724777
+          },
+          {
+            "rank": 3,
+            "token_id": 36450,
+            "token_string": "ALK",
+            "token_text": "ALK",
+            "token_status": "regular",
+            "logit": 15.5625,
+            "probability": 7.963955431478098e-05
+          },
+          {
+            "rank": 4,
+            "token_id": 352,
+            "token_string": "ay",
+            "token_text": "ay",
+            "token_status": "regular",
+            "logit": 15.0,
+            "probability": 4.5377248170552775e-05
+          },
+          {
+            "rank": 5,
+            "token_id": 29755,
+            "token_string": "alking",
+            "token_text": "alking",
+            "token_status": "regular",
+            "logit": 14.0,
+            "probability": 1.6693356883479282e-05
+          },
+          {
+            "rank": 6,
+            "token_id": 278,
+            "token_string": "al",
+            "token_text": "al",
+            "token_status": "regular",
+            "logit": 13.9375,
+            "probability": 1.5681956938351505e-05
+          },
+          {
+            "rank": 7,
+            "token_id": 41748,
+            "token_string": "lk",
+            "token_text": "lk",
+            "token_status": "regular",
+            "logit": 13.5,
+            "probability": 1.0125032531504985e-05
+          },
+          {
+            "rank": 8,
+            "token_id": 64,
+            "token_string": "a",
+            "token_text": "a",
+            "token_status": "regular",
+            "logit": 13.0,
+            "probability": 6.141142876003869e-06
+          },
+          {
+            "rank": 9,
+            "token_id": 75,
+            "token_string": "l",
+            "token_text": "l",
+            "token_status": "regular",
+            "logit": 12.8125,
+            "probability": 5.0911862672364805e-06
+          },
+          {
+            "rank": 10,
+            "token_id": 1574,
+            "token_string": "ale",
+            "token_text": "ale",
+            "token_status": "regular",
+            "logit": 12.8125,
+            "probability": 5.0911862672364805e-06
+          },
+          {
+            "rank": 11,
+            "token_id": 4747,
+            "token_string": "ald",
+            "token_text": "ald",
+            "token_status": "regular",
+            "logit": 12.5,
+            "probability": 3.724791213244316e-06
+          },
+          {
+            "rank": 12,
+            "token_id": 988,
+            "token_string": "ash",
+            "token_text": "ash",
+            "token_status": "regular",
+            "logit": 12.4375,
+            "probability": 3.4991178381460486e-06
+          },
+          {
+            "rank": 13,
+            "token_id": 36808,
+            "token_string": "alker",
+            "token_text": "alker",
+            "token_status": "regular",
+            "logit": 12.25,
+            "probability": 2.900870413213852e-06
+          },
+          {
+            "rank": 14,
+            "token_id": 7464,
+            "token_string": "allet",
+            "token_text": "allet",
+            "token_status": "regular",
+            "logit": 11.8125,
+            "probability": 1.8729426756181056e-06
+          },
+          {
+            "rank": 15,
+            "token_id": 791,
+            "token_string": "eg",
+            "token_text": "eg",
+            "token_status": "regular",
+            "logit": 11.75,
+            "probability": 1.7594668406673009e-06
+          },
+          {
+            "rank": 16,
+            "token_id": 57898,
+            "token_string": "\u0120alk",
+            "token_text": " alk",
+            "token_status": "regular",
+            "logit": 11.625,
+            "probability": 1.5527240293522482e-06
+          },
+          {
+            "rank": 17,
+            "token_id": 3145,
+            "token_string": "alt",
+            "token_text": "alt",
+            "token_status": "regular",
+            "logit": 11.5625,
+            "probability": 1.4586493080059881e-06
+          },
+          {
+            "rank": 18,
+            "token_id": 1225,
+            "token_string": "ek",
+            "token_text": "ek",
+            "token_status": "regular",
+            "logit": 11.3125,
+            "probability": 1.1359971949786996e-06
+          },
+          {
+            "rank": 19,
+            "token_id": 585,
+            "token_string": "ak",
+            "token_text": "ak",
+            "token_status": "regular",
+            "logit": 11.25,
+            "probability": 1.0671705013010069e-06
+          },
+          {
+            "rank": 20,
+            "token_id": 19059,
+            "token_string": "walk",
+            "token_text": "walk",
+            "token_status": "regular",
+            "logit": 11.25,
+            "probability": 1.0671705013010069e-06
+          }
+        ]
+      },
+      "processed": {
+        "chosen_token_score": 25.0,
+        "chosen_token_probability": 0.9995000958442688,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "full_probability_mass": 0.999999976155929,
+        "num_nonfinite_scores": 0,
+        "top1_probability": 0.9995000958442688,
+        "top2_probability": 0.0002611280360724777,
+        "top1_minus_top2_probability_margin": 0.9992389678081963,
+        "top1_score": 25.0,
+        "top2_score": 16.75,
+        "top1_minus_top2_score_margin": 8.25,
+        "top20_probability_mass": 0.9999651034451063,
+        "top_k_boundary_tie": false,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 1692,
+            "token_string": "alk",
+            "token_text": "alk",
+            "token_status": "regular",
+            "score": 25.0,
+            "probability": 0.9995000958442688,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 2,
+            "token_id": 541,
+            "token_string": "all",
+            "token_text": "all",
+            "token_status": "regular",
+            "score": 16.75,
+            "probability": 0.0002611280360724777,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 3,
+            "token_id": 36450,
+            "token_string": "ALK",
+            "token_text": "ALK",
+            "token_status": "regular",
+            "score": 15.5625,
+            "probability": 7.963955431478098e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 4,
+            "token_id": 352,
+            "token_string": "ay",
+            "token_text": "ay",
+            "token_status": "regular",
+            "score": 15.0,
+            "probability": 4.5377248170552775e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 5,
+            "token_id": 29755,
+            "token_string": "alking",
+            "token_text": "alking",
+            "token_status": "regular",
+            "score": 14.0,
+            "probability": 1.6693356883479282e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 6,
+            "token_id": 278,
+            "token_string": "al",
+            "token_text": "al",
+            "token_status": "regular",
+            "score": 13.9375,
+            "probability": 1.5681956938351505e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 7,
+            "token_id": 41748,
+            "token_string": "lk",
+            "token_text": "lk",
+            "token_status": "regular",
+            "score": 13.5,
+            "probability": 1.0125032531504985e-05,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 8,
+            "token_id": 64,
+            "token_string": "a",
+            "token_text": "a",
+            "token_status": "regular",
+            "score": 13.0,
+            "probability": 6.141142876003869e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 9,
+            "token_id": 75,
+            "token_string": "l",
+            "token_text": "l",
+            "token_status": "regular",
+            "score": 12.8125,
+            "probability": 5.0911862672364805e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 10,
+            "token_id": 1574,
+            "token_string": "ale",
+            "token_text": "ale",
+            "token_status": "regular",
+            "score": 12.8125,
+            "probability": 5.0911862672364805e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 11,
+            "token_id": 4747,
+            "token_string": "ald",
+            "token_text": "ald",
+            "token_status": "regular",
+            "score": 12.5,
+            "probability": 3.724791213244316e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 12,
+            "token_id": 988,
+            "token_string": "ash",
+            "token_text": "ash",
+            "token_status": "regular",
+            "score": 12.4375,
+            "probability": 3.4991178381460486e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 13,
+            "token_id": 36808,
+            "token_string": "alker",
+            "token_text": "alker",
+            "token_status": "regular",
+            "score": 12.25,
+            "probability": 2.900870413213852e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 14,
+            "token_id": 7464,
+            "token_string": "allet",
+            "token_text": "allet",
+            "token_status": "regular",
+            "score": 11.8125,
+            "probability": 1.8729426756181056e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 15,
+            "token_id": 791,
+            "token_string": "eg",
+            "token_text": "eg",
+            "token_status": "regular",
+            "score": 11.75,
+            "probability": 1.7594668406673009e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 16,
+            "token_id": 57898,
+            "token_string": "\u0120alk",
+            "token_text": " alk",
+            "token_status": "regular",
+            "score": 11.625,
+            "probability": 1.5527240293522482e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 17,
+            "token_id": 3145,
+            "token_string": "alt",
+            "token_text": "alt",
+            "token_status": "regular",
+            "score": 11.5625,
+            "probability": 1.4586493080059881e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 18,
+            "token_id": 1225,
+            "token_string": "ek",
+            "token_text": "ek",
+            "token_status": "regular",
+            "score": 11.3125,
+            "probability": 1.1359971949786996e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 19,
+            "token_id": 585,
+            "token_string": "ak",
+            "token_text": "ak",
+            "token_status": "regular",
+            "score": 11.25,
+            "probability": 1.0671705013010069e-06,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 20,
+            "token_id": 19059,
+            "token_string": "walk",
+            "token_text": "walk",
+            "token_status": "regular",
+            "score": 11.25,
+            "probability": 1.0671705013010069e-06,
+            "in_repetition_penalty_token_set": false
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 3,
+      "token_id": 151645,
+      "is_special_token": true,
+      "included_in_answer_aggregates": false,
+      "raw": {
+        "chosen_token_logit": 29.5,
+        "chosen_token_probability": 0.9950456619262695,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "predictive_entropy": 0.04575217887759209,
+        "full_probability_mass": 1.0000002229497378,
+        "top1_probability": 0.9950456619262695,
+        "top2_probability": 0.0019208899466320872,
+        "top1_minus_top2_probability_margin": 0.9931247719796374,
+        "top1_logit": 29.5,
+        "top2_logit": 23.25,
+        "top1_minus_top2_logit_margin": 6.25,
+        "top20_probability_mass": 0.9993130792026932,
+        "top_k_boundary_tie": true,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 151645,
+            "token_string": "<|im_end|>",
+            "token_text": "<|im_end|>",
+            "token_status": "special",
+            "logit": 29.5,
+            "probability": 0.9950456619262695
+          },
+          {
+            "rank": 2,
+            "token_id": 13,
+            "token_string": ".",
+            "token_text": ".",
+            "token_status": "regular",
+            "logit": 23.25,
+            "probability": 0.0019208899466320872
+          },
+          {
+            "rank": 3,
+            "token_id": 82,
+            "token_string": "s",
+            "token_text": "s",
+            "token_status": "regular",
+            "logit": 22.5,
+            "probability": 0.0009073641267605126
+          },
+          {
+            "rank": 4,
+            "token_id": 3143,
+            "token_string": "\u0120near",
+            "token_text": " near",
+            "token_status": "regular",
+            "logit": 22.0,
+            "probability": 0.0005503441207110882
+          },
+          {
+            "rank": 5,
+            "token_id": 11,
+            "token_string": ",",
+            "token_text": ",",
+            "token_status": "regular",
+            "logit": 20.625,
+            "probability": 0.00013914878945797682
+          },
+          {
+            "rank": 6,
+            "token_id": 476,
+            "token_string": "\u0120or",
+            "token_text": " or",
+            "token_status": "regular",
+            "logit": 20.5,
+            "probability": 0.00012279838847462088
+          },
+          {
+            "rank": 7,
+            "token_id": 14,
+            "token_string": "/",
+            "token_text": "/",
+            "token_status": "regular",
+            "logit": 20.125,
+            "probability": 8.439801604254171e-05
+          },
+          {
+            "rank": 8,
+            "token_id": 448,
+            "token_string": "\u0120with",
+            "token_text": " with",
+            "token_status": "regular",
+            "logit": 20.0,
+            "probability": 7.448098040185869e-05
+          },
+          {
+            "rank": 9,
+            "token_id": 220,
+            "token_string": "\u0120",
+            "token_text": " ",
+            "token_status": "regular",
+            "logit": 19.625,
+            "probability": 5.118998160469346e-05
+          },
+          {
+            "rank": 10,
+            "token_id": 1790,
+            "token_string": "\u0120next",
+            "token_text": " next",
+            "token_status": "regular",
+            "logit": 19.625,
+            "probability": 5.118998160469346e-05
+          },
+          {
+            "rank": 11,
+            "token_id": 323,
+            "token_string": "\u0120and",
+            "token_text": " and",
+            "token_status": "regular",
+            "logit": 19.5,
+            "probability": 4.5175002014730126e-05
+          },
+          {
+            "rank": 12,
+            "token_id": 389,
+            "token_string": "\u0120on",
+            "token_text": " on",
+            "token_status": "regular",
+            "logit": 19.5,
+            "probability": 4.5175002014730126e-05
+          },
+          {
+            "rank": 13,
+            "token_id": 315,
+            "token_string": "\u0120of",
+            "token_text": " of",
+            "token_status": "regular",
+            "logit": 19.375,
+            "probability": 3.986679803347215e-05
+          },
+          {
+            "rank": 14,
+            "token_id": 518,
+            "token_string": "\u0120at",
+            "token_text": " at",
+            "token_status": "regular",
+            "logit": 19.375,
+            "probability": 3.986679803347215e-05
+          },
+          {
+            "rank": 15,
+            "token_id": 320,
+            "token_string": "\u0120(",
+            "token_text": " (",
+            "token_status": "regular",
+            "logit": 19.25,
+            "probability": 3.518232551869005e-05
+          },
+          {
+            "rank": 16,
+            "token_id": 608,
+            "token_string": "\u0120/",
+            "token_text": " /",
+            "token_status": "regular",
+            "logit": 19.25,
+            "probability": 3.518232551869005e-05
+          },
+          {
+            "rank": 17,
+            "token_id": 6821,
+            "token_string": "\u0120edge",
+            "token_text": " edge",
+            "token_status": "regular",
+            "logit": 19.25,
+            "probability": 3.518232551869005e-05
+          },
+          {
+            "rank": 18,
+            "token_id": 29388,
+            "token_string": "\u0120beside",
+            "token_text": " beside",
+            "token_status": "regular",
+            "logit": 19.25,
+            "probability": 3.518232551869005e-05
+          },
+          {
+            "rank": 19,
+            "token_id": 304,
+            "token_string": "\u0120in",
+            "token_text": " in",
+            "token_status": "regular",
+            "logit": 19.0,
+            "probability": 2.7400021281209774e-05
+          },
+          {
+            "rank": 20,
+            "token_id": 3156,
+            "token_string": "\u0120along",
+            "token_text": " along",
+            "token_status": "regular",
+            "logit": 19.0,
+            "probability": 2.7400021281209774e-05
+          }
+        ]
+      },
+      "processed": {
+        "chosen_token_score": 28.095237731933594,
+        "chosen_token_probability": 0.9855215549468994,
+        "chosen_token_rank": 1,
+        "chosen_token_num_tied_others": 0,
+        "full_probability_mass": 0.9999999299389112,
+        "num_nonfinite_scores": 0,
+        "top1_probability": 0.9855215549468994,
+        "top2_probability": 0.00366172194480896,
+        "top1_minus_top2_probability_margin": 0.9818598330020905,
+        "top1_score": 28.095237731933594,
+        "top2_score": 22.5,
+        "top1_minus_top2_score_margin": 5.595237731933594,
+        "top20_probability_mass": 0.9972967720896122,
+        "top_k_boundary_tie": false,
+        "top_k": [
+          {
+            "rank": 1,
+            "token_id": 151645,
+            "token_string": "<|im_end|>",
+            "token_text": "<|im_end|>",
+            "token_status": "special",
+            "score": 28.095237731933594,
+            "probability": 0.9855215549468994,
+            "in_repetition_penalty_token_set": true
+          },
+          {
+            "rank": 2,
+            "token_id": 82,
+            "token_string": "s",
+            "token_text": "s",
+            "token_status": "regular",
+            "score": 22.5,
+            "probability": 0.00366172194480896,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 3,
+            "token_id": 13,
+            "token_string": ".",
+            "token_text": ".",
+            "token_status": "regular",
+            "score": 22.14285659790039,
+            "probability": 0.0025620046071708202,
+            "in_repetition_penalty_token_set": true
+          },
+          {
+            "rank": 4,
+            "token_id": 3143,
+            "token_string": "\u0120near",
+            "token_text": " near",
+            "token_status": "regular",
+            "score": 22.0,
+            "probability": 0.0022209465969353914,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 5,
+            "token_id": 11,
+            "token_string": ",",
+            "token_text": ",",
+            "token_status": "regular",
+            "score": 20.625,
+            "probability": 0.0005615432746708393,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 6,
+            "token_id": 476,
+            "token_string": "\u0120or",
+            "token_text": " or",
+            "token_status": "regular",
+            "score": 20.5,
+            "probability": 0.0004955601179972291,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 7,
+            "token_id": 14,
+            "token_string": "/",
+            "token_text": "/",
+            "token_status": "regular",
+            "score": 20.125,
+            "probability": 0.00034059316385537386,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 8,
+            "token_id": 220,
+            "token_string": "\u0120",
+            "token_text": " ",
+            "token_status": "regular",
+            "score": 19.625,
+            "probability": 0.0002065801090793684,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 9,
+            "token_id": 1790,
+            "token_string": "\u0120next",
+            "token_text": " next",
+            "token_status": "regular",
+            "score": 19.625,
+            "probability": 0.0002065801090793684,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 10,
+            "token_id": 323,
+            "token_string": "\u0120and",
+            "token_text": " and",
+            "token_status": "regular",
+            "score": 19.5,
+            "probability": 0.00018230630666948855,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 11,
+            "token_id": 315,
+            "token_string": "\u0120of",
+            "token_text": " of",
+            "token_status": "regular",
+            "score": 19.375,
+            "probability": 0.00016088475240394473,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 12,
+            "token_id": 518,
+            "token_string": "\u0120at",
+            "token_text": " at",
+            "token_status": "regular",
+            "score": 19.375,
+            "probability": 0.00016088475240394473,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 13,
+            "token_id": 320,
+            "token_string": "\u0120(",
+            "token_text": " (",
+            "token_status": "regular",
+            "score": 19.25,
+            "probability": 0.0001419802865711972,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 14,
+            "token_id": 608,
+            "token_string": "\u0120/",
+            "token_text": " /",
+            "token_status": "regular",
+            "score": 19.25,
+            "probability": 0.0001419802865711972,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 15,
+            "token_id": 6821,
+            "token_string": "\u0120edge",
+            "token_text": " edge",
+            "token_status": "regular",
+            "score": 19.25,
+            "probability": 0.0001419802865711972,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 16,
+            "token_id": 29388,
+            "token_string": "\u0120beside",
+            "token_text": " beside",
+            "token_status": "regular",
+            "score": 19.25,
+            "probability": 0.0001419802865711972,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 17,
+            "token_id": 448,
+            "token_string": "\u0120with",
+            "token_text": " with",
+            "token_status": "regular",
+            "score": 19.047618865966797,
+            "probability": 0.0001159671664936468,
+            "in_repetition_penalty_token_set": true
+          },
+          {
+            "rank": 18,
+            "token_id": 304,
+            "token_string": "\u0120in",
+            "token_text": " in",
+            "token_status": "regular",
+            "score": 19.0,
+            "probability": 0.00011057436495320871,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 19,
+            "token_id": 3156,
+            "token_string": "\u0120along",
+            "token_text": " along",
+            "token_status": "regular",
+            "score": 19.0,
+            "probability": 0.00011057436495320871,
+            "in_repetition_penalty_token_set": false
+          },
+          {
+            "rank": 20,
+            "token_id": 4889,
+            "token_string": "\u0120outside",
+            "token_text": " outside",
+            "token_status": "regular",
+            "score": 19.0,
+            "probability": 0.00011057436495320871,
+            "in_repetition_penalty_token_set": false
+          }
+        ]
+      }
+    }
+  ],
+  "answer_level_diagnostics": {
+    "step_set": "non_special_answer_tokens",
+    "num_steps_aggregated": 3,
+    "min_raw_top1_minus_top2_probability_margin": 0.06867295503616333,
+    "mean_raw_top1_minus_top2_probability_margin": 0.6889893369128307,
+    "min_processed_top1_minus_top2_probability_margin": 0.0686742514371872,
+    "mean_processed_top1_minus_top2_probability_margin": 0.6889897690465053,
+    "min_raw_top1_minus_top2_logit_margin": 0.25,
+    "min_processed_top1_minus_top2_score_margin": 0.25
+  },
+  "production_reference": {
+    "path": "results/clean_pilot/2340293_01575935.json",
+    "sha256": "24ffeb9a998730daf20a9ac51290cda4830e336a77a3a50088ecf123212142a3",
+    "comparison": "bitwise",
+    "compared_fields": [
+      "generated_token_ids",
+      "generated_answer",
+      "num_generated_steps",
+      "num_non_special_answer_tokens",
+      "excluded_special_token_steps",
+      "per_step",
+      "mean_generated_token_probability",
+      "min_generated_token_probability",
+      "mean_predictive_entropy",
+      "max_predictive_entropy",
+      "mean_token_nll",
+      "normalized_generated_answer",
+      "is_correct"
+    ],
+    "extra_metrics_source": "derived_from_production_per_step_by_run_blur_pilot.derive_extra_metrics",
+    "all_gates_passed": true
+  },
+  "run_provenance": {
+    "slurm_job_id": "4411612",
+    "node": "a0429",
+    "gpu_name": "NVIDIA A40",
+    "git_head": "722875e83b5cccf41c9911a1db742dc7ef14ae63",
+    "git_branch": "kushal-token-diagnostics",
+    "git_tracked_modifications": "",
+    "python_executable": "/home/hpc/v123be/v123be30/venvs/vlm-ewr/bin/python",
+    "python_version": "3.12.0",
+    "torch_version": "2.14.0+cu130",
+    "torch_cuda_version": "13.0",
+    "transformers_version": "5.17.0",
+    "tokenizers_version": "0.23.2",
+    "hf_home": "/home/hpc/v123be/v123be30/.cache/huggingface",
+    "hf_hub_cache": "/home/hpc/v123be/v123be30/.cache/huggingface/hub",
+    "hf_hub_offline": "1",
+    "snapshot_path": "/home/hpc/v123be/v123be30/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/c747f21f03e7d0792c30766310bd7d8de17eeeb3",
+    "runner": "scripts/run_token_diagnostics.py",
+    "model_param_dtype": "torch.bfloat16",
+    "plan_sha256": "8f2f5e25a0a9027594c1f6621a29ff2a873a49db7b3dd2d2f8857995d249dd69",
+    "run_mode": "production",
+    "output_root": "results/token_diagnostics/qwen2_5_vl_3b"
+  }
+}

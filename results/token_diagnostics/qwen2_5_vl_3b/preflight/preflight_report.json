@@ -1,0 +1,82 @@
+{
+  "preflight": "token diagnostics qwen2_5_vl_3b 260-condition plan (CPU/read-only; no model weights loaded)",
+  "timestamp": "2026-09-29T21:02:14.809422+00:00",
+  "hostname": "alex1.nhr.fau.de",
+  "git_head": "722875e83b5cccf41c9911a1db742dc7ef14ae63",
+  "git_branch": "kushal-token-diagnostics",
+  "git_tracked_modifications": "",
+  "model_slug": "qwen2_5_vl_3b",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "c747f21f03e7d0792c30766310bd7d8de17eeeb3",
+  "result_schema_version": "token_diagnostics_v1",
+  "config_path": "configs/qwen2_5_vl_3b.yaml",
+  "config_sha256": "84292ffde00e951a6da8b93e0ef246c33ac50b9cfa3c80c5538915af975fabf6",
+  "prompt_template_sha256": "75da44f77867ba297c72c50bc250e9b3db8ee971600eb16521950664403a8fae",
+  "inherited_repetition_penalty": 1.05,
+  "active_logits_processors": [
+    "RepetitionPenaltyLogitsProcessor(penalty=1.05)"
+  ],
+  "top_k": 20,
+  "run_mode": "production",
+  "output_root": "results/token_diagnostics/qwen2_5_vl_3b",
+  "clean_manifest": "/home/hpc/v123be/v123be30/vlm-ewr-pilot20/data/manifest.csv",
+  "clean_image_dir": "/home/hpc/v123be/v123be30/vlm-ewr-pilot20/data",
+  "output_dir": "results/token_diagnostics/qwen2_5_vl_3b",
+  "total_conditions": 260,
+  "family_counts": {
+    "clean": 20,
+    "blur": 60,
+    "dark": 60,
+    "noise": 60,
+    "jpeg": 60
+  },
+  "severity_counts": {
+    "blur/medium": 20,
+    "blur/mild": 20,
+    "blur/severe": 20,
+    "clean/clean": 20,
+    "dark/medium": 20,
+    "dark/mild": 20,
+    "dark/severe": 20,
+    "jpeg/medium": 20,
+    "jpeg/mild": 20,
+    "jpeg/severe": 20,
+    "noise/medium": 20,
+    "noise/mild": 20,
+    "noise/severe": 20
+  },
+  "checks_passed": [
+    "clean manifest: 20 rows, image_ids equal the frozen list in frozen order",
+    "clean images: 20 JPEGs exist; sha256 == jpeg_manifest source_sha256",
+    "blur: frozen 3B manifest validation passed; 60 images sha256-verified against data/pilot/checksums/blur_png_sha256.txt; question/ground truth aligned with clean manifest",
+    "dark: frozen 3B manifest validation passed; 60 images sha256-verified against data/pilot/checksums/dark_png_sha256.txt; question/ground truth aligned with clean manifest",
+    "noise: frozen 3B manifest validation passed; 60 images sha256-verified against data/pilot/checksums/noise_png_sha256.txt; question/ground truth aligned with clean manifest",
+    "jpeg: frozen 3B manifest validation passed; 60 images sha256-verified against manifest output_sha256; question/ground truth aligned with clean manifest",
+    "plan: 260 unique condition keys == expected set; 20 per family/severity; unique output paths",
+    "plan_sha256 equals the frozen plan 8f2f5e25a0a9027594c1f6621a29ff2a873a49db7b3dd2d2f8857995d249dd69",
+    "pinned snapshot: shard count, index, config vocab_size, generation_config repetition_penalty=1.05 and eos_token_id",
+    "all 260 production counterparts present; identity/model/generation fields match the plan"
+  ],
+  "first_condition": "clean/clean/2401001_14289605",
+  "last_condition": "jpeg/severe/713470_141034863",
+  "plan_sha256": "8f2f5e25a0a9027594c1f6621a29ff2a873a49db7b3dd2d2f8857995d249dd69",
+  "snapshot_path": "/home/hpc/v123be/v123be30/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/c747f21f03e7d0792c30766310bd7d8de17eeeb3",
+  "weight_shards": 2,
+  "config_vocab_size": 151936,
+  "checkpoint_generation_config_file": {
+    "bos_token_id": 151643,
+    "pad_token_id": 151643,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "repetition_penalty": 1.05,
+    "temperature": 1e-06,
+    "transformers_version": "4.49.0"
+  },
+  "production_root": "results",
+  "production_results_found": 260,
+  "production_digest_sha256": "9a18ba60d4ab30f96db09c87567836960747817e6b9e9e2bc030d949d1fb0ba3",
+  "existing_results_in_output_root": 0
+}
